@@ -1,0 +1,102 @@
+---
+title: "Quiz — Customer Handover"
+description: "10 questions on the Customer Handover group. Answer key with citations at the end."
+---
+
+import { Applicability } from '/snippets/applicability.mdx';
+
+Ten questions from the [Customer Handover](/handover/explaining-the-system) group. Attempt all
+ten before checking the key. Suggested pass mark: **8/10**.
+
+<Applicability labels={["Common", "Kent M1 Hybrid Inverter", "Kent G3 Hybrid Inverter", "Kent Lithium Battery"]} />
+
+## Questions
+
+**1.** Kent M1 backup loads are sized to:
+
+- A. Rated power plus 25 % headroom
+- B. Whatever started during the black-start test
+- C. Rated power (3300/5500/6600 VA) only — no motor-start headroom is promised
+- D. Twice rated power for compressors
+
+**2.** When a customer asks "how fast is the switchover?" on a Kent M1, you quote:
+
+- A. Under 10 milliseconds
+- B. The pass criterion — "your essential loads ride through" — and no milliseconds figure
+- C. Exactly 20 milliseconds
+- D. Half a second
+
+**3.** With unbalanced output ON, a single Kent G3 phase can carry:
+
+- A. 100 % of the total rating
+- B. Whatever the breaker allows
+- C. 33 % of total, fixed
+- D. Up to 50 % of the total rating — and never promise beyond 100 % of the per-phase rating
+
+**4.** If a fault code appears after handover, the customer should:
+
+- A. Restart the inverter up to three times
+- B. Photograph the display and call Kent service — restarts are the technician's step
+- C. Open the cover and check connections
+- D. Toggle the battery switch
+
+**5.** The cleaning guidance left with the customer is:
+
+- A. Soft brush for the heatsink, cloth for screen/LEDs — never solvents or abrasives; unit off and cool first
+- B. Damp mop weekly
+- C. Solvent wipes monthly
+- D. Pressure wash each monsoon
+
+**6.** Inside the inverter enclosure there are:
+
+- A. Two user-replaceable fuses
+- B. A user-serviceable fan filter
+- C. No user-serviceable parts at all
+- D. Battery balancing leads the customer may check
+
+**7.** After a deep discharge or long outage, the battery should be:
+
+- A. Left flat until the next service visit
+- B. Recharged as soon as practical — never leave a pack flat, never store one empty
+- C. Discharged fully once more to calibrate
+- D. Disconnected at the breaker
+
+**8.** The Kent M1 owner's routine maintenance rhythm is:
+
+- A. None — fit and forget
+- B. Monthly internal inspection
+- C. Six-monthly care: radiator vents cleaned, connections checked, per the routine table
+- D. Annual firmware updates by the customer
+
+**9.** On an outage-first home, Kent M1 grid-charge should be:
+
+- A. Left at the OFF default
+- B. Set by the customer seasonally
+- C. Always OFF to save money
+- D. Enabled deliberately at commissioning so the pack is full when the first cut comes
+
+**10.** When calling Kent service, the customer keeps ready:
+
+- A. Only their phone number
+- B. The information list from the handover pack — model, serial, alarm/fault message and time, per the keep-ready guidance
+- C. The installer's personal number
+- D. Their electricity bill only
+
+## Answer key
+
+1. **C** {/* CITE: KNB-VAL-02 — M1 surge/LRA under confirmation; size to rated power only per Q-38 §10 p.83(print)/p.88(PDF) */}
+2. **B** {/* CITE: KNB-VAL-03 — no ms figure for Kent M1; ride-through is the pass criterion */}
+3. **D** {/* CITE: Q-37 §5.5.1 unbalanced note p.43-44(print)/p.47-48(PDF); cap discipline per KNB-VAL-06 */}
+4. **B** {/* CITE: Q-37 §7 note p.72(print)/p.76(PDF) — one-restart discipline is the technician's step */}
+5. **A** {/* CITE: Q-37 §6 maintenance p.66-67(print)/p.70-71(PDF); Q-38 §4.1 no-spray note p.18(print)/p.22(PDF) */}
+6. **C** {/* CITE: Q-37 §2.2 p.12(print)/p.16(PDF) */}
+7. **B** {/* CITE: KNB-VAL-20 — recharge window under confirmation; storage band confirmed per Q-38 §4.1 p.18(print)/p.22(PDF) */}
+8. **C** {/* CITE: Q-38 §9.4 routine table p.76(print)/p.81(PDF) */}
+9. **D** {/* CITE: Q-38 §6.3.4 p.59(print)/p.64(PDF) — grid-charge default OFF (workbook TP-88, official); enable deliberately */}
+10. **B** {/* CITE: Q-37 §7 keep-ready guidance p.72(print)/p.76(PDF) */}
+
+## Related pages
+
+- [Explaining the System](/handover/explaining-the-system)
+- [Backup — Can and Can't](/handover/backup-can-and-cant)
+- [Warranty-Safe Usage](/handover/warranty-safe-usage)

@@ -1,0 +1,95 @@
+---
+title: "CT की बेसिक्स"
+description: "Hybrid सिस्टम के लिए CT क्या करता है, clamp का नियम, ratio का अनुशासन और lead-length की सीमाएँ।"
+---
+
+import { SITE_NAME } from '/snippets/site.mdx';
+import { Applicability } from '/snippets/applicability-hi.mdx';
+import { Escalate } from '/snippets/escalation-hi.mdx';
+
+CT hybrid की grid connection पर आँखें है। हर smart चीज़ — self-use, export limiting, energy
+display — बस उतनी ही सही है जितना यह एक clamp।
+
+<Applicability labels={["Common"]} />
+
+<Warning>
+**सिर्फ़ trained/authorized installers के लिए।** किसी भी conductor के गिर्द कुछ clamp करने से
+पहले AC conductor isolate करें। {/* CITE: Q-37 §3.9 caution p.26(print)/p.30(PDF) */}
+</Warning>
+
+## CT किस लिए है
+
+CT (current transformer) grid conductor के गिर्द clip होता है और उसमें बहता current report
+करता है। उसी से inverter जानता है कि **site import कर रही है या export, और कितना** — यही
+signal self-use logic, zero-export control और display के power आँकड़े चलाता है। CT का signal
+healthy नहीं, तो control काम नहीं करेगा।
+{/* CITE: role per Q-37 §3.9 p.26(print)/p.30(PDF) + Q-38 §5.6.1.1 p.37(print)/p.41(PDF) */}
+
+## Clamp का नियम
+
+- CT **एक conductor: live** के गिर्द clamp होता है। Live और neutral एक साथ clamp करने से
+  magnetic fields एक-दूसरे को काट देते हैं — CT 0 W पढ़ता है और control logic अंधी हो जाती है।
+  {/* CITE: workbook TP-38/T7 (field-validated physics) */}
+- Clamp को तब तक बंद करें जब तक वह पूरा **click** न हो जाए — आधा-latched CT कम पढ़ता है।
+  {/* CITE: Q-38 §5.6.1.1 close-until-click p.37(print)/p.41(PDF) */}
+- कहाँ clamp हो और arrow किस तरफ़ — यह अपना अलग अनुशासन है:
+  [CT की दिशा और जगह](/hi/ct-meter/direction-and-location)।
+
+## Ratio का अनुशासन
+
+CT घटाया हुआ (scaled-down) current report करता है; **ratio setting inverter को वह scale
+बताती है**। ग़लत ratio = हर power आँकड़ा बड़े factor से ग़लत, और export limits ग़लत numbers पर
+enforce। {/* CITE: workbook TP-39 (official) */}
+
+<Warning>
+**Kent validation pending.** [KNB-VAL-08]
+Kent SKU के हिसाब से shipped CT scheme और ratio confirm हो रहे हैं। जब तक यहाँ publish न हो:
+**shipped CT की nameplate से ratio पढ़ें और ठीक वही set करें — कोई default कभी न मानें।**
+Kent G3 पर box-kit के CT और meter-scheme के CT के ratios अलग हैं; kit की table
+[Kent G3 CT & Meter](/g3/ct-and-meter) पर है।
+{/* CITE: Q-37 §1.3/§3.9 vs §5.13.1 — workbook C-16 handling */}
+</Warning>
+
+## Lead की लंबाई — ख़ामोश क़ातिल
+
+CT का analog signal millivolt-class है: लंबी या जुगाड़ की extensions noise पकड़ती हैं, और वह
+noise phantom import/export की तरह पढ़ा जाता है जिसके पीछे control भागता रहता है।
+
+- Kent G3 की box kit में **1 m, 2.3 mm² की CT lead** आती है — वही design length है।
+  {/* CITE: Q-37 §3.9 p.26(print)/p.30(PDF) */}
+
+<Warning>
+**Kent validation pending.** [KNB-VAL-23]
+Kent SKU के हिसाब से approved CT-lead extension का तरीक़ा confirm हो रहा है। जब तक यहाँ
+publish न हो: **CT leads extend न करें।** दी गई lead grid connection point तक न पहुँचे, तो
+platform की **meter scheme** इस्तेमाल करें — flex का जोड़ा हुआ टुकड़ा कभी नहीं।
+{/* CITE: in-box lead Q-37 §3.9; risk pattern per workbook TP-40/T7 */}
+</Warning>
+
+## CT scheme बनाम meter scheme
+
+दोनों platforms grid को या तो सीधे conductor पर CT(s) से sense कर सकते हैं या किसी supported
+**energy meter** से (जो अपने CTs रखता है और inverter से RS485 में बात करता है)। एक site पर एक
+ही scheme — Kent G3 पर CTs जुड़े हों तो smart meter ज़रूरी नहीं है।
+Platform की specifics: [Kent M1 CT & Meter](/m1/ct-and-meter) ·
+[Kent G3 CT & Meter](/g3/ct-and-meter)।
+{/* CITE: Q-37 §1.5 note p.5(print)/p.9(PDF); Q-38 §5.6.1.2 p.38(print)/p.42(PDF) */}
+
+## आम गलतियाँ
+
+- CT live + neutral के गिर्द — load 0 W पढ़ता है। {/* CITE: workbook T7 */}
+- Ratio याद्दाश्त से type करना, shipped CT की nameplate से नहीं। [KNB-VAL-08]
+- CT lead "बस दो मीटर" random 1.5 mm flex से बढ़ाना — पीछे-पीछे phantom export आता है।
+  [KNB-VAL-23]
+- आधा-latched clamp जो कभी click ही नहीं हुआ — तब तक कम पढ़ता है जब तक कोई उस पर टिक न जाए।
+
+## Escalate कब करें
+
+<Escalate />
+
+## संबंधित पेज
+
+- [CT की दिशा और जगह](/hi/ct-meter/direction-and-location)
+- [गलत CT के लक्षण](/hi/ct-meter/wrong-ct-symptoms)
+- [Kent M1 CT & Meter](/m1/ct-and-meter)
+- [Kent G3 CT & Meter](/g3/ct-and-meter)

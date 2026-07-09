@@ -1,0 +1,102 @@
+---
+title: "Quiz — CT, Meter & Zero Export"
+description: "10 questions on the CT, Meter & Zero Export group. Answer key with citations at the end."
+---
+
+import { Applicability } from '/snippets/applicability.mdx';
+
+Ten questions from the [CT, Meter & Zero Export](/ct-meter/ct-basics) group. Attempt all ten
+before checking the key. Suggested pass mark: **8/10**.
+
+<Applicability labels={["Common", "Kent M1 Hybrid Inverter", "Kent G3 Hybrid Inverter"]} />
+
+## Questions
+
+**1.** The universal Kent CT rule on both platforms is:
+
+- A. Arrow toward the loads, clamped anywhere convenient
+- B. Arrow toward the grid, clamped at the grid connection point
+- C. Arrow toward the inverter, on the backup feed
+- D. Direction is irrelevant — software corrects it
+
+**2.** The CT ratio setting comes from:
+
+- A. The platform default
+- B. The DISCOM's standard table
+- C. The meter's LCD
+- D. The nameplate of the shipped CT — set exactly that, never assume
+
+**3.** Fast power fluctuation on the display with steady loads points at:
+
+- A. A failing battery
+- B. Wrong CT direction — the control loop is chasing itself
+- C. Grid frequency drift
+- D. A firmware bug
+
+**4.** The manual-anchored way to kill a residual trickle export on the Kent G3 is:
+
+- A. A small negative *Export calibration*
+- B. Turn the inverter off at high PV
+- C. Doubling the CT ratio
+- D. Selecting "No Meter"
+
+**5.** For zero-export intent on the Kent M1:
+
+- A. *Solar Sell* stays ON with *Max sell power* high
+- B. *Solar Sell* OFF — and the zero-export witness test is mandatory before sign-off
+- C. Remove the CT
+- D. Only the meter setting matters
+
+**6.** On a Kent G3 site with no feed-in permission:
+
+- A. *Max export power* is set to 0
+- B. *Allow Export* is set to maximum
+- C. Export settings are left at default
+- D. The grid code is changed instead
+
+**7.** If the supplied CT lead cannot reach the grid connection point:
+
+- A. Extend it with matching twisted pair
+- B. Extend it with any shielded cable up to 10 m
+- C. Do not extend it — use the platform's meter scheme instead
+- D. Move the inverter
+
+**8.** The Kent G3 smart meter connects to the inverter over:
+
+- A. CAN on pins 4/5
+- B. WiFi pairing
+- C. RS485 A/B per the pin map — polarity matters
+- D. A current loop
+
+**9.** The CT clamps around:
+
+- A. Live and neutral together
+- B. The grid main live conductor only
+- C. The earth conductor
+- D. The backup feed
+
+**10.** A Kent M1 export-limit alarm (E105) calls first for:
+
+- A. A grid-code change
+- B. Battery replacement
+- C. Ignoring it — cosmetic only
+- D. Checking the meter/CT communication and installation per the fault guidance
+
+## Answer key
+
+1. **B** {/* CITE: Q-37 §3.9.1 p.26(print)/p.30(PDF); Q-38 §5.6.1.1 p.37(print)/p.41(PDF) */}
+2. **D** {/* CITE: KNB-VAL-08 — shipped CT scheme/ratio per SKU under confirmation; read the nameplate and set exactly that */}
+3. **B** {/* CITE: Q-37 §9 FAQ Q4 p.85(print)/p.89(PDF) */}
+4. **A** {/* CITE: Q-37 §5.5.1 p.44(print)/p.48(PDF) — Export calibration */}
+5. **B** {/* CITE: Q-38 §6.3.3 p.57-58(print)/p.62-63(PDF); witness test mandatory per KNB-VAL-07 */}
+6. **A** {/* CITE: Q-37 §5.13.3 Step 3 p.62(print)/p.66(PDF) */}
+7. **C** {/* CITE: KNB-VAL-23 — no CT-lead extensions; in-box Kent G3 lead 1 m / 2.3 mm² confirmed per Q-37 §3.9 p.26(print)/p.30(PDF) */}
+8. **C** {/* CITE: Q-37 §3.10.4 meter pin map p.30(print)/p.34(PDF) */}
+9. **B** {/* CITE: Q-38 §5.6.1.1 grid main L p.37(print)/p.41(PDF); Q-37 §3.9.1 p.26(print)/p.30(PDF) */}
+10. **D** {/* CITE: Q-38 §9.5 E105 p.78(print)/p.83(PDF) */}
+
+## Related pages
+
+- [CT Basics](/ct-meter/ct-basics)
+- [Zero Export — the Concept](/ct-meter/zero-export-concept)
+- [Wrong-CT Symptoms](/ct-meter/wrong-ct-symptoms)

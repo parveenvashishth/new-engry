@@ -1,0 +1,70 @@
+---
+title: "Electrical Basics for Hybrids"
+description: "Why a hybrid system bites differently — the mental model that keeps you safe."
+---
+
+import { SITE_NAME } from '/snippets/site.mdx';
+import { Applicability } from '/snippets/applicability.mdx';
+import { Escalate } from '/snippets/escalation.mdx';
+
+If you learned on grid-tie or plain UPS systems, hybrids break two of your habits. This page
+resets them.
+
+<Applicability labels={["Common"]} />
+
+## One box, three sources
+
+A Kent hybrid inverter joins **PV DC**, **battery DC** and **grid AC** in one enclosure, and
+feeds a **Backup port** that stays live in an outage. Consequences:
+
+- **"Grid off" does not mean dead.** The backup side keeps making AC from battery and PV —
+  that is its job. Isolate all sources, not just the grid breaker.
+- **PV cannot be switched off at the panel.** Any daylight = string voltage. You isolate it,
+  you never make it zero.
+- **Battery DC is low-voltage, high-energy.** 51.2 V will not usually shock you through dry
+  skin; hundreds of amps through a dropped spanner is a welding accident. Treat battery work
+  with the same respect as HV work. {/* CITE: Q-39 F1 pack family 51.2 V; discharge up to 188 A per pack */}
+
+## AC vs DC faults behave differently
+
+- AC arcs self-extinguish at each zero-crossing; **DC arcs do not** — they sustain until the
+  gap is huge or the source is removed. This is why connectors never part under load and why
+  the Kent G3 manual requires string current **below 0.5 A** before its DC switch is operated.
+  {/* CITE: Q-37 §3.6 p.23(print)/p.27(PDF) */}
+- Reverse polarity on DC is not a "phase swap" — it can damage electronics instantly. Polarity
+  is meter-checked on every string and every battery run before anything is energized.
+  {/* CITE: Q-37 §5.2 Step 1 p.38(print)/p.42(PDF); Q-38 §5.3 PV requirements */}
+
+## Backfeed and the Backup port
+
+Grid supply must land on the **Grid port** and essential loads on the **Backup port** — never
+swapped. Grid voltage arriving on the Backup port destroys the transfer stage.
+{/* CITE: workbook T8 check "Grid vs Backup port verification" (official basis); platform install pages give the terminal figures */}
+
+## Neutral and earth in an outage
+
+In backup operation the neutral-earth relationship is platform-managed. Do **not** improvise
+external N-E bonds to stop an RCD tripping — that is a Kent-guided procedure pending OEM
+written confirmation.
+
+<Warning>
+**Pending Kent validation — do not configure in the field.** [KNB-VAL-04]
+Backup N-E bond-relay behaviour and the approved RCD scheme for both platforms are under
+written confirmation. Until published here: never add external N-E bonds, and record the
+N-E voltage during the outage test on the commissioning checklist for Kent review.
+</Warning>
+
+## Common mistakes
+
+- Testing "dead" with a neon screwdriver — use a proper meter, prove it on a known source first.
+- Assuming the RCD protects the DC side — standard RCDs are AC devices; DC faults need the
+  system's own protection working, which is why earthing checks matter.
+
+## When to escalate
+
+<Escalate />
+
+## Related pages
+
+- [Isolation & Shutdown](/safety/isolation-and-shutdown)
+- [Earthing & Protection Overview](/safety/earthing-and-protection)

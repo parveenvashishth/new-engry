@@ -1,0 +1,62 @@
+---
+title: "How to Use This Knowledge Base"
+description: "Applicability badges, validation blocks, citations and page anatomy."
+---
+
+import { SITE_NAME } from '/snippets/site.mdx';
+import { Applicability } from '/snippets/applicability.mdx';
+import { Escalate } from '/snippets/escalation.mdx';
+
+Three small conventions make this site trustworthy in the field. Learn them once.
+
+<Applicability labels={["Common"]} />
+
+## 1. Applicability badges
+
+Every page opens with an **Applies to:** box using only these badges:
+
+<Applicability labels={["Common", "Kent M1 Hybrid Inverter", "Kent G3 Hybrid Inverter", "Kent Lithium Battery"]} />
+
+If your product's badge is not on the page, the page's numbers are **not for your unit** —
+platforms are never mixed on one instruction path.
+
+## 2. Validation blocks
+
+Where a value is still being confirmed by Kent, you will see a block like this instead of a
+number:
+
+<Warning>
+**Pending Kent validation — do not configure in the field.** [KNB-VAL-02]
+Backup surge capacity for Kent M1 is under confirmation.
+Until published here, size backup loads to rated power only
+(3300 / 5500 / 6600 VA) and do not promise motor-start headroom.
+</Warning>
+
+Read it as: *here is the safe interim rule; the confirmed figure will replace this block.* The
+`KNB-VAL` ID tracks the item internally — quote it if you raise the question with Kent. You will
+never find a blank or a "TBD" on these pages.
+
+## 3. Every number is traceable
+
+Every setting, torque, voltage and menu path on a platform page is extracted from that
+platform's official manual and carries an invisible source citation in the page itself. If you
+ever find a conflict between this site and a printed label on the unit, **stop and report it to
+Kent service** — do not guess.
+
+## Page anatomy
+
+Every page runs the same way: one-line intro → applicability → safety callout (if needed) →
+*Before you start* → numbered steps or checklist → *Common mistakes* → *When to escalate* →
+*Related pages*. Once you know the shape, you can find anything in seconds — including offline
+in the printable packs (coming in the Downloads section).
+
+## Monitoring
+
+All commissioning and troubleshooting here uses the **on-device display**. The datalogger stick
+is fitted physically during installation and is *activated with Kent Central Command —
+documentation to follow*. No third-party app is ever part of a Kent procedure.
+
+## Related pages
+
+- [Public vs Partner Content](/start-here/public-vs-partner)
+- [Commissioning Checklists](/checklists)

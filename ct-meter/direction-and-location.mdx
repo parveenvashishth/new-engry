@@ -1,0 +1,85 @@
+---
+title: "CT Direction & Location"
+description: "The universal Kent rule: at the grid connection point, arrow toward the grid — then prove it live."
+---
+
+import { SITE_NAME } from '/snippets/site.mdx';
+import { Applicability } from '/snippets/applicability.mdx';
+import { Escalate } from '/snippets/escalation.mdx';
+
+Two decisions — where the CT sits and which way its arrow faces — cause more hybrid misbehaviour
+than everything else on this site combined. Both have one Kent answer each.
+
+<Applicability labels={["Common"]} />
+
+<Warning>
+**For trained/authorized installers only.** Isolate the AC conductor before clamping.
+{/* CITE: Q-37 §3.9 caution p.26(print)/p.30(PDF) */}
+</Warning>
+
+## Location: the grid connection point
+
+<Frame caption="CT direction rule: arrow on the CT always points toward the GRID — figure KNB-SVG-01">
+  <img src="/images/svg/ct-arrow-to-grid.svg" alt="CT clamped on the grid live conductor at the main incomer with its arrow pointing toward the grid" />
+</Frame>
+
+The CT clamps on the **live conductor at the grid connection point (main incomer)** — the one
+place it sees the site's total import and export. On a load branch or sub-circuit it sees only
+a slice, and every control decision built on it is wrong.
+{/* CITE: Q-37 §3.9.1 p.26(print)/p.30(PDF); Q-38 §5.6.1.1 grid main L p.37(print)/p.41(PDF); workbook TP-36 */}
+
+## Direction: arrow toward the grid — the universal Kent rule
+
+On **both** Kent platforms, the arrow printed on the CT points **toward the grid**. The Kent
+G3 source manual is blunt about the stakes: installed in the wrong direction, the hybrid
+cannot work normally.
+{/* CITE: Q-37 §3.9.1 p.26(print)/p.30(PDF) + fig 3.19 note p.31(print)/p.35(PDF); Q-38 §5.6.1.1 figure-verified p.37(print)/p.41(PDF); workbook TP-37/C-01 resolution */}
+
+<Warning>
+**Do not trust remembered arrow rules from other brands or videos** — arrow conventions
+differ across the market, and "arrow to load" teachings are in circulation. On a Kent
+system the rule is arrow-to-grid, printed in both Kent source manuals, and it is always
+followed by the live test below.
+{/* CITE: workbook C-01 (resolved) / T7 mistakes bank */}
+</Warning>
+
+## Prove it live — the convention-proof test
+
+Directions can be argued; imports cannot. At commissioning (and after any CT rework):
+
+1. Grid **ON**, PV **OFF** → the display must show **import**.
+2. Step a heavy load → the grid figure must rise with it, correct sign.
+3. Kent G3: repeat per phase. 📷
+
+Full procedure: [Energy-Flow Test](/ct-meter/energy-flow-test).
+{/* CITE: workbook T8 CT-sanity check; TP-37 live-test rule */}
+
+## The software direction settings — physical first
+
+Both platforms hold a CT-orientation item in their menus. The Kent rule: **fix the physical
+installation first**; the software setting states the truth, it does not repair a miswire.
+
+- **Kent M1:** LCD Advanced holds *Meter CT orientation (towards the grid)*.
+  {/* CITE: Q-38 §6.3.7 p.65(print)/p.70(PDF) */}
+- **Kent G3:** Quick Setting's CT direction — correctly installed = *Forward*; *Reversal*
+  exists only to correct a CT that is physically reversed and cannot be re-clamped now.
+  {/* CITE: Q-37 §5.13.1 p.57(print)/p.61(PDF) */}
+
+## Common mistakes
+
+- CT on a sub-circuit "because the main was hard to reach" — control logic goes blind.
+- Arrow set from a remembered video instead of the Kent figure — then never live-tested.
+- *Reversal* selected to "fix" a reading while the real fault was location, not direction.
+- Three CTs correct on direction but swapped across phases — that failure mode lives on
+  [Meter & Phase Matching](/ct-meter/meter-phase-matching).
+
+## When to escalate
+
+<Escalate />
+
+## Related pages
+
+- [Energy-Flow Test](/ct-meter/energy-flow-test)
+- [Wrong-CT Symptoms](/ct-meter/wrong-ct-symptoms)
+- [Kent M1 CT & Meter](/m1/ct-and-meter)
+- [Kent G3 CT & Meter](/g3/ct-and-meter)

@@ -1,0 +1,61 @@
+---
+title: "Authorized-Only Actions"
+description: "Settings and tasks reserved for Kent-authorized personnel — and why."
+---
+
+import { SITE_NAME } from '/snippets/site.mdx';
+import { Applicability } from '/snippets/applicability.mdx';
+import { Escalate } from '/snippets/escalation.mdx';
+
+Some actions on a Kent system are gated. Not to slow you down — because each one, done wrong,
+creates a safety event, a compliance breach or a warranty void that lands on the whole channel.
+
+<Applicability labels={["Common", "Kent M1 Hybrid Inverter", "Kent G3 Hybrid Inverter", "Kent Lithium Battery"]} />
+
+<Warning>
+**For trained/authorized installers only.** Attempting gated actions without authorization can
+end partner accreditation and void the system warranty.
+</Warning>
+
+## Gated: authorized installers with Kent training
+
+- **Advanced-menu access on either platform.** The parameter-lock and advanced-menu passwords
+  are partner-gated and differ between Kent M1 and Kent G3 — a classic mixed-fleet trip-up.
+  Public pages will never print them.
+- **Grid code selection** during commissioning — set exactly per the Kent parameter sheet for
+  the site's DISCOM. [KNB-VAL-01]
+- **First commissioning of Kent G3** — the first login must be an **Installer** account.
+  {/* CITE: Q-37 §5.3 p.39-40(print) via workbook TP-77 (official) */}
+- **Battery protocol selection and BMS wiring** — including the Kent F1 comm-cable rule on the
+  battery pages.
+
+## Gated: Kent service / utility consent only
+
+- **Grid-protection trip points.** Over/under-voltage and frequency protection values move only
+  with utility consent and Kent instruction — never to silence nuisance trips.
+  {/* CITE: Q-38 §9.5 p.78-81(print): protection points settable only with utility consent */}
+- **Opening any cover** beyond the wiring compartment; internal repairs.
+  {/* CITE: Q-37 §2.2 p.12(print)/p.16(PDF): no serviceable parts inside */}
+- **Firmware changes.** No field flashing; if a Kent-shipped unit boots with an unexpected
+  screen, photograph and report. [KNB-VAL-12]
+- **Battery pack internals** — cells, BMS boards and fuses are factory/service territory.
+
+## Never, by anyone
+
+- Bypassing interlocks, RCDs or SPDs to "get it running today".
+- External N-E bonds improvised at the backup board. [KNB-VAL-04]
+- Applying settings from videos or documents for other brands/models to a Kent unit.
+
+## Common mistakes
+
+- "The customer pushed me" — pressure does not transfer liability; gated is gated.
+- Sharing an unlock password with a subcontractor crew — every unlock is attributable.
+
+## When to escalate
+
+<Escalate />
+
+## Related pages
+
+- [Public vs Partner Content](/start-here/public-vs-partner)
+- [Service Technician Path](/start-here/service-tech-path)

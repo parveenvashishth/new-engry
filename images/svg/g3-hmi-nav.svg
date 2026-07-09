@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450" role="img" aria-label="Kent G3 HMI navigation mock-up">
+<defs><marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2E9E5B"/></marker><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#C63D3D"/></marker><marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0057A8"/></marker><marker id="ad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#003F7D"/></marker></defs>
+<rect width="800" height="450" fill="#F2F6FB"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<rect x="0" y="0" width="800" height="44" fill="#0057A8"/><text x="400.0" y="29" font-size="19" font-weight="700" fill="#FFFFFF" text-anchor="middle">Kent G3 — indicators, keys and Quick Setting</text>
+<rect x="52" y="76" width="300" height="210" rx="12" fill="#FFFFFF" stroke="#003F7D" stroke-width="2.6"/>
+<circle cx="92.0" cy="100" r="7" fill="#C63D3D"/>
+<text x="92.0" y="120" font-size="10.5" font-weight="700" fill="#003F7D" text-anchor="middle">POWER</text>
+<circle cx="202.0" cy="100" r="7" fill="#2E9E5B"/>
+<text x="202.0" y="120" font-size="10.5" font-weight="700" fill="#003F7D" text-anchor="middle">OPERATION</text>
+<circle cx="312.0" cy="100" r="7" fill="#E8A13A"/>
+<text x="312.0" y="120" font-size="10.5" font-weight="700" fill="#003F7D" text-anchor="middle">ALARM</text>
+<rect x="74" y="132" width="256" height="92" rx="6" fill="#0E2438" stroke="#0057A8" stroke-width="2"/>
+<text x="202.0" y="158" font-size="12.5" font-weight="400" fill="#9FD1FF" text-anchor="middle">Energy flow · SOC</text>
+<text x="202.0" y="179" font-size="12.5" font-weight="400" fill="#9FD1FF" text-anchor="middle">today's generation</text>
+<rect x="74.0" y="248" width="56.5" height="26" rx="6" fill="#EDF2F8" stroke="#8A97A6" stroke-width="1.6"/>
+<text x="102.25" y="266" font-size="11.5" font-weight="700" fill="#003F7D" text-anchor="middle">ESC</text>
+<rect x="140.5" y="248" width="56.5" height="26" rx="6" fill="#EDF2F8" stroke="#8A97A6" stroke-width="1.6"/>
+<text x="168.75" y="266" font-size="11.5" font-weight="700" fill="#003F7D" text-anchor="middle">UP</text>
+<rect x="207.0" y="248" width="56.5" height="26" rx="6" fill="#EDF2F8" stroke="#8A97A6" stroke-width="1.6"/>
+<text x="235.25" y="266" font-size="11.5" font-weight="700" fill="#003F7D" text-anchor="middle">DOWN</text>
+<rect x="273.5" y="248" width="56.5" height="26" rx="6" fill="#EDF2F8" stroke="#8A97A6" stroke-width="1.6"/>
+<text x="301.75" y="266" font-size="11.5" font-weight="700" fill="#003F7D" text-anchor="middle">ENTER</text>
+<text x="202" y="316" font-size="13" font-weight="700" fill="#003F7D" text-anchor="middle">Screen sleeps — any key wakes it.</text>
+<text x="202" y="336" font-size="12.3" font-weight="400" fill="#003F7D" text-anchor="middle">Dark screen + POWER light on is normal.</text>
+<rect x="420" y="76" width="330" height="250" rx="10" fill="#FFFFFF" stroke="#0057A8" stroke-width="2"/>
+<text x="585" y="104" font-size="15" font-weight="700" fill="#0057A8" text-anchor="middle">Quick Setting — this order</text>
+<circle cx="460" cy="128" r="12" fill="#0057A8"/><text x="460" y="132.5" font-size="12.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+<text x="484" y="133" font-size="14" font-weight="700" fill="#003F7D" text-anchor="start">Time</text>
+<line x1="460" y1="141" x2="460" y2="151" stroke="#0057A8" stroke-width="2" marker-end="url(#ab)"/>
+<circle cx="460" cy="164" r="12" fill="#0057A8"/><text x="460" y="168.5" font-size="12.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+<text x="484" y="169" font-size="14" font-weight="700" fill="#003F7D" text-anchor="start">Meter / CT</text>
+<line x1="460" y1="177" x2="460" y2="187" stroke="#0057A8" stroke-width="2" marker-end="url(#ab)"/>
+<circle cx="460" cy="200" r="12" fill="#0057A8"/><text x="460" y="204.5" font-size="12.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+<text x="484" y="205" font-size="14" font-weight="700" fill="#003F7D" text-anchor="start">Grid code</text>
+<line x1="460" y1="213" x2="460" y2="223" stroke="#0057A8" stroke-width="2" marker-end="url(#ab)"/>
+<circle cx="460" cy="236" r="12" fill="#0057A8"/><text x="460" y="240.5" font-size="12.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">4</text>
+<text x="484" y="241" font-size="14" font-weight="700" fill="#003F7D" text-anchor="start">Storage mode</text>
+<line x1="460" y1="249" x2="460" y2="259" stroke="#0057A8" stroke-width="2" marker-end="url(#ab)"/>
+<circle cx="460" cy="272" r="12" fill="#0057A8"/><text x="460" y="276.5" font-size="12.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">5</text>
+<text x="484" y="277" font-size="14" font-weight="700" fill="#003F7D" text-anchor="start">Battery setting</text>
+<rect x="52" y="360" width="698" height="56" rx="10" fill="#FFF9EE" stroke="#E8A13A" stroke-width="2"/>
+<text x="400" y="384" font-size="13.5" font-weight="700" fill="#003F7D" text-anchor="middle">Professional menu = authorized crews only (partner-gated password).</text>
+<text x="400" y="404" font-size="12.6" font-weight="400" fill="#003F7D" text-anchor="middle">Day-to-day commissioning never needs it.</text>
+</g></svg>

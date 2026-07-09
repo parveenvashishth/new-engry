@@ -1,0 +1,54 @@
+---
+title: "बैटरी चार्ज नहीं हो रही"
+description: "PV या grid मौजूद, फिर भी battery charge नहीं लेती — triage flow।"
+---
+
+import { SITE_NAME } from '/snippets/site.mdx';
+import { Applicability } from '/snippets/applicability-hi.mdx';
+import { Escalate } from '/snippets/escalation-hi.mdx';
+
+**लक्षण:** धूप या grid मौजूद है, फिर भी battery उसी SOC पर बैठी है — या charge current उम्मीद
+से बहुत कम है।
+
+<Applicability labels={["Common", "Kent Lithium Battery"]} />
+
+## सबसे पहले जाँचें
+
+1. **Display पर SOC live और update होता हुआ है?** Live SOC नहीं = comm की समस्या — crossover
+   cable की जाँच किसी भी settings के काम से **पहले** आती है।
+   {/* CITE: workbook T9 battery-comm flow + TP-98 */}
+2. **अभी charging schedule में है भी?** Platform के settings page पर mode और TOU window —
+   जिस battery से कहा गया है window खुलने तक idle रहो, वह मान रही है, fail नहीं हो रही।
+3. **Display क्या flag कर रहा है?** Exact message और SOC/voltage की जोड़ी नोट करें।
+
+## कारण
+
+| कारण | कैसे confirm करें | Fix |
+|---|---|---|
+| BMS comms down | SOC ग़ायब/अटका/0 %; Kent G3 **CAN Fail** · Kent M1 **E400–E402** | [Comm Fault](/hi/troubleshooting/comm-fault) flow — cable पहले {/* CITE: Q-37 §7 p.70(print)/p.74(PDF); Q-38 §9.5 p.80(print)/p.85(PDF) */} |
+| Battery का चुनाव ग़लत | Kent G3 **BatName-FAIL** · display का model ≠ Pylon-family entry | Platform के commissioning page के हिसाब से battery selection ठीक करें {/* CITE: Q-37 §9 FAQ Q2 p.85(print)/p.89(PDF); workbook TP-97 */} |
+| Grid-charge enable नहीं (source grid ही होना था) | **Kent M1:** grid-charge default में OFF है · **Kent G3:** *Allow grid charging* OFF या charge-window का current 0 पर | Platform के settings page से जान-बूझकर enable करें; grid-charge current set करें {/* CITE: Q-38 §6.3.4 p.59(print)/p.64(PDF); Q-37 §5.13.3 p.62-63(print)/p.66-67(PDF) */} |
+| Battery पहले से target पर | SOC 100 % पर या mode के target पर; full पर Kent M1 **E406 / OV-Vbatt-class** | ठीक करने को कुछ नहीं — mode के target के मुक़ाबले verify करें {/* CITE: Q-38 §9.5 E406 p.80(print)/p.85(PDF) */} |
+| Charge current bank से capped | Charge packs × pack limit पर steady, कोई fault नहीं | Design behaviour — [चार्ज / डिस्चार्ज नहीं हो रही](/hi/battery/not-charging-discharging); packs बढ़ाएँ या inverter की currents bank पर set करें {/* CITE: Q-39; workbook TP-99 */} |
+| Pack temperature protection में | Kent M1 **E409/E410**; बहुत गरम/ठंडा माहौल | Temperature सामान्य होने का इंतज़ार; गर्मी की वजह हो तो siting ठीक करें {/* CITE: Q-38 §9.5 p.80(print)/p.85(PDF) */} |
+| Deep discharge के बाद pack dormant | Voltage बहुत कम; pack जवाब नहीं देता | Platform के official function से जगाएँ — Kent G3 **Battery Wakeup switch** [KNB-VAL-18 — सिर्फ़ switch, keyed-in voltages कभी नहीं] · Kent M1 **Activate Bat**; pack फिर भी ख़ामोश → [KNB-VAL-21] battery-service का मामला {/* CITE: Q-37 §5.8 p.50(print)/p.54(PDF); Q-38 §6.3.4 p.59(print)/p.64(PDF) */} |
+
+<Note>
+इस flow में कोई भी comm repair हो, तो अंत [SOC Mismatch](/hi/battery/soc-mismatch) की
+full-charge SOC verification से करें — link down रहते जमा हुआ drift अपने आप साफ़ नहीं होता।
+</Note>
+
+## Escalate करें जब
+
+- Cable pin card के मुक़ाबले verified **और** battery selection सही होने के बाद भी BMS ख़ामोश
+  रहे — battery-level का मामला। {/* CITE: workbook T9 escalation trigger */}
+- **E400/E403-class** faults one-restart नियम के बाद भी बचे रहें।
+- Pack official wake procedure से इनकार कर दे। [KNB-VAL-21]
+
+<Escalate />
+
+## संबंधित पेज
+
+- [बैटरी Comm केबल की जाँच](/hi/battery/cable-checks)
+- [चार्ज / डिस्चार्ज नहीं हो रही](/hi/battery/not-charging-discharging)
+- [बैटरी डिस्चार्ज नहीं हो रही](/hi/troubleshooting/battery-not-discharging)

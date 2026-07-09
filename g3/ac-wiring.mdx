@@ -1,0 +1,83 @@
+---
+title: "Kent G3 AC Wiring"
+description: "Phase sequence W-V-U, the 4–5 N·m torque, cross-sections, and sizing for pass-through plus charging."
+---
+
+import { SITE_NAME } from '/snippets/site.mdx';
+import { Applicability } from '/snippets/applicability.mdx';
+import { Escalate } from '/snippets/escalation.mdx';
+
+Three sets of AC terminals — GRID, Backup and GEN — with identical installation steps and one
+phase-order rule that decides whether the machine syncs at all.
+
+<Applicability labels={["Kent G3 Hybrid Inverter"]} />
+
+<Warning>
+**DANGER — verify 0 V AC** at all conductors with the OCPDs open before touching terminals.
+{/* CITE: Q-37 §3.8 danger note p.25(print)/p.29(PDF) */}
+</Warning>
+
+## Phase sequence
+
+Terminal labels read **W(L3) · V(L2) · U(L1) · N · PE** on all three ports. Match each
+terminal to the utility's actual phases and verify rotation with a rotation meter — wrong
+rotation blocks grid sync and raises phase alarms.
+{/* CITE: Q-37 §3.8 note p.25(print)/p.29(PDF); rotation check per workbook T8 */}
+
+## Cables and torque
+
+<Frame caption="Kent G3 AC grid and backup terminals — figure KNB-G3-CR-06">
+  <img src="/images/g3/ac-terminals.png" alt="Kent G3 GEN, Backup and Grid terminal sets with W V U N PE labels" />
+</Frame>
+
+{/* CITE: Q-37 §3.8 torque/cross-section table p.25(print)/p.29(PDF) */}
+
+| Port | Cross-section | Torque |
+|---|---|---|
+| AC Grid | 6–10 mm² (8–6 AWG) | **4–5 N·m** |
+| AC Backup / AC GEN | 4–10 mm² (10–6 AWG) | **4–5 N·m** |
+| PE | 10 mm² (6 AWG) | **4–5 N·m** |
+
+- Strip **13 mm**, crimp R-type connectors, bolt down with a torque wrench.
+- Terminal maximum temperature is **85 °C** — heat at a terminal means workmanship, not load.
+- The backup loads panel must **not** be electrically connected to the main service panel.
+{/* CITE: Q-37 §3.8 steps + 85°C note p.25(print)/p.29(PDF) */}
+
+<Warning>
+**4–5 N·m is this platform's AC torque.** Crews coming from the Kent M1 must not carry its
+much lower connector torque here — and must not bring this figure back there. Side-by-side
+values live only on the [Mixed-Fleet Cheat Card](/mixed-fleet/cheat-card).
+</Warning>
+
+## Size for pass-through + charging, not output
+
+The grid side carries battery charging **and** up to **50 A of continuous AC pass-through**
+to backup loads. Grid-side max input current is **22.8 / 27.3 / 34.2 A per phase**
+(10/12/15 kW) with grid-side input power up to **15 / 18 / 22.5 kW** — about 1.5× the
+inverter's own rating. Cable and OCPD are sized to these input figures plus local code, never
+to the output kW alone.
+{/* CITE: Q-37 §8 input AC rows p.74(print)/p.78(PDF) + p.77(print)/p.81(PDF); pass-through 50A p.74/77(print) */}
+
+## Backup behaviour to know while wiring
+
+- Transfer < 10 ms class; overload **2× rated power for 10 s**; max phase imbalance 50 %.
+  {/* CITE: Q-37 §8 back-up rows p.74(print)/p.78(PDF) */}
+- Per-phase promises follow the platform's unbalanced-output rules — see
+  [Settings Reference](/g3/settings-reference) and [KNB-VAL-06].
+
+## Common mistakes
+
+- U and W swapped "because the colours matched" — rotation meter, always.
+- Grid OCPD sized to 15 kW output on a 15 kW unit that draws 34.2 A per phase charging.
+- Backup subpanel bridged to the main panel during "testing" and never removed.
+- Terminals torqued by feel — 4–5 N·m is a torque-wrench number.
+
+## When to escalate
+
+<Escalate />
+
+## Related pages
+
+- [Kent G3 Earthing](/g3/earthing)
+- [Kent G3 CT & Meter](/g3/ct-and-meter)
+- [Mixed-Fleet Cheat Card](/mixed-fleet/cheat-card)

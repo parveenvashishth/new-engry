@@ -1,0 +1,65 @@
+---
+title: "Zero Export Failing"
+description: "The utility meter shows export despite the limit — the triage flow."
+---
+
+import { SITE_NAME } from '/snippets/site.mdx';
+import { Applicability } from '/snippets/applicability.mdx';
+import { Escalate } from '/snippets/escalation.mdx';
+
+**Symptom:** export shows on the utility meter (or a DISCOM notice arrives) on a site
+configured for zero or limited export.
+
+<Applicability labels={["Common"]} />
+
+<Warning>
+**For trained/authorized installers only.** Export settings sit behind partner-gated menus
+and carry compliance consequences.
+</Warning>
+
+## Check first
+
+1. **Trace shape: spikes or sustained?** Momentary blips on load steps are the control loop's
+   physics; **sustained** export is the fault. {/* CITE: workbook T9 export flow; expectation per ct-meter/zero-export-concept */}
+2. **CT live test** — grid on, PV off must read import. A reversed or misplaced CT is the
+   number-one cause. {/* CITE: workbook T7/T9 */}
+3. **Third-party grid-tie inverter on site?** If yes, that generation is uncontrollable by
+   the Kent hybrid — expectation case, not settings case.
+   {/* KENT POLICY: retrofit expectation per workbook TP-44 */}
+
+## Causes
+
+| Cause | How to confirm | Fix |
+|---|---|---|
+| CT reversed / wrong location / wrong phase | [Energy-Flow Test](/ct-meter/energy-flow-test) fails | Physical fix per [Wrong-CT Symptoms](/ct-meter/wrong-ct-symptoms), then re-witness |
+| Export settings incomplete | Settings audit against the platform page | **Kent M1:** *Solar Sell* OFF for zero-export intent; *Max sell power* / *Sell offset* per design [KNB-VAL-07 — witness mandatory] · **Kent G3:** *Allow Export* per design; **Max export power = 0** where no feed-in; small negative *Export calibration* to kill residual export {/* CITE: Q-38 §6.3.3 p.57-58(print)/p.62-63(PDF); Q-37 §5.13.3 Step 3 p.62(print)/p.66(PDF) + §5.5.1 p.44(print)/p.48(PDF) */} |
+| Residual trickle export | Small steady export at high PV | **Kent G3:** back off with a small negative *Export calibration* — the manual-anchored true-zero method {/* CITE: Q-37 §5.5.1 p.44(print)/p.48(PDF) */} · **Kent M1:** *Sell offset* compensates metering error {/* CITE: Q-38 §6.3.3 p.58(print)/p.63(PDF) */} |
+| Ratio wrong — limit enforced on wrong numbers | Power figures off by a large factor | Ratio exactly per the shipped CT nameplate [KNB-VAL-08] |
+| AC-coupled third-party GT inverter | Site survey; export continues with the Kent unit curtailed | Physics, not configuration — reset expectations, involve Kent for the compliance design {/* KENT POLICY per workbook TP-44 */} |
+| Blips misread as failure | Trace shows spikes only on load steps, no sustained export | Explain per [Zero Export — The Concept](/ct-meter/zero-export-concept); battery absorption narrows them |
+
+On the **Kent M1**, an anti-backflow breach also raises **E105** on the LCD — treat it as
+this page's flow with the alarm as your timestamp.
+{/* CITE: Q-38 §9.5 E105 p.78(print)/p.83(PDF) */}
+
+## Close it properly
+
+A zero-export fix ends with the **witness test against the utility meter** — PV high, load
+minimised, no sustained export above the limit — photographed into the record. 📷
+{/* CITE: workbook T8 zero-export witness */}
+
+## Escalate when
+
+- Sustained export persists with the CT proven and settings verified — settings snapshot and
+  export trace go to Kent service.
+- A **DISCOM dispute** is open — escalate to Kent with the commissioning record and witness
+  evidence; the compliance response runs through Kent, not the installer.
+  {/* KENT POLICY: DISCOM handling per workbook T9 */}
+
+<Escalate />
+
+## Related pages
+
+- [Zero Export — The Concept](/ct-meter/zero-export-concept)
+- [Energy-Flow Test](/ct-meter/energy-flow-test)
+- [Wrong-CT Symptoms](/ct-meter/wrong-ct-symptoms)

@@ -1,0 +1,65 @@
+---
+title: "Not Starting"
+description: "Dead display, no boot, or a fault at first power-up — the triage flow."
+---
+
+import { SITE_NAME } from '/snippets/site.mdx';
+import { Applicability } from '/snippets/applicability.mdx';
+import { Escalate } from '/snippets/escalation.mdx';
+
+**Symptom:** the display stays dark, the unit never reaches operation, or it faults the
+moment it powers up.
+
+<Applicability labels={["Common"]} />
+
+<Warning>
+**For trained/authorized installers only.** Any restart follows the official sequence, and
+any cover-off work follows [Isolation & Shutdown](/safety/isolation-and-shutdown) — including
+the 5-minute discharge wait.
+{/* CITE: Q-38 §2 p.6(print)/p.10(PDF); Q-37 §7 restart note p.72(print)/p.76(PDF) */}
+</Warning>
+
+## Check first
+
+1. **Was the power sequence right?** Both platforms power ON **AC-first** (grid breaker
+   before PV DC before battery). A battery-first habit from other brands stalls boots here.
+   {/* CITE: Q-38 §7.2 p.72(print)/p.77(PDF); Q-37 §5.2 p.38(print)/p.42(PDF) */}
+2. **Is grid actually present at the inverter's AC terminals?** Meter it — upstream MCB,
+   loose termination or a dead phase kills the boot before any menu exists.
+3. **What exactly does the display say?** Note the precise message/code before touching
+   anything — it decides the branch below.
+
+## Causes
+
+| Cause | How to confirm | Fix |
+|---|---|---|
+| No AC supply reaching the unit | Kent M1 shows **E100 (No AC Connection)** · Kent G3 shows **NO-Grid**; meter confirms | Restore the AC path: upstream breaker, terminations, cable {/* CITE: Q-38 §9.5 E100 p.78(print)/p.83(PDF); Q-37 §7 p.69(print)/p.73(PDF) */} |
+| Wrong power-up order | Steps recalled / states of the three switches | Power fully OFF (battery first), then the official ON sequence per the platform commissioning page |
+| PV string problem faulting the boot | Kent M1 **E300 (PV input overvoltage)** / **E301 (string reverse)** / **E305 (PV isolation low)** · Kent G3 **OV-DC / PV ISO-PRO** class | String Voc + polarity check per platform PV page; isolate the faulted string; E305/ISO on a rainy morning points at wet connectors {/* CITE: Q-38 §9.5 p.79(print)/p.84(PDF); Q-37 §7 p.70-71(print)/p.74-75(PDF) */} |
+| Battery absent, asleep or undervoltage | Kent G3 **No-Battery / UN-Vbatt** · Kent M1 **E407 (undervoltage)**; pack indication dark | Battery breaker/switch states; wake per [Not Charging / Not Discharging](/battery/not-charging-discharging); verify voltage at the plug {/* CITE: Q-37 §7 p.69-70(print)/p.73-74(PDF) + §9 FAQ Q7 p.85(print)/p.89(PDF); Q-38 §9.5 p.80(print)/p.85(PDF) */} |
+| Arc-detection self-test / AFCI event | Kent M1 **E303 (AFCI)** · Kent G3 **AFCI-Check / ARC-FAULT** | M1: E303 auto-recovers (5 failures/day auto-clear) — check the AFCI CT connection if repeating; G3: one restart, then escalate {/* CITE: Q-38 §9.5 E303 p.79(print)/p.84(PDF); Q-37 §7 p.72(print)/p.76(PDF) */} |
+| Internal fault at boot | Kent M1 **E600–E602** · Kent G3 **INI-FAULT / DSP-B-FAULT** persists after one restart | Stop — this is a Kent service case, not a site fix {/* CITE: Q-38 §9.5 p.81(print)/p.86(PDF); Q-37 §7 p.72(print)/p.76(PDF) */} |
+
+<Note>
+**The one-restart rule.** For a fault message: power off in the correct order, **wait
+5 minutes, restart once**. If the same fault returns, collect the evidence and escalate —
+repeated power-cycling destroys the diagnostic trail and fixes nothing.
+{/* CITE: Q-37 §7 note p.72(print)/p.76(PDF); Q-38 §9.5 restart-first solutions p.78-81(print)/p.83-86(PDF) */}
+</Note>
+
+## Escalate when
+
+- Any internal-fault code survives the one restart.
+- The display stays dark with verified AC at the terminals — do not open covers; that is
+  service territory. {/* CITE: safety/authorized-only-actions */}
+- A boot fault follows physical damage, water entry or a burnt smell — isolate and stand down
+  per [Battery Safety](/battery/safety) if packs are involved.
+
+<Escalate />
+
+## Related pages
+
+- [Kent M1 Commissioning](/m1/commissioning)
+- [Kent G3 Commissioning](/g3/commissioning)
+- [Isolation & Shutdown](/safety/isolation-and-shutdown)
+- [When to Escalate](/troubleshooting/when-to-escalate)

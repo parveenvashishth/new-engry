@@ -1,0 +1,106 @@
+---
+title: "Isolation और Shutdown"
+description: "Kent सिस्टम को बंद — और फिर चालू — करने का इकलौता सुरक्षित क्रम।"
+---
+
+import { SITE_NAME } from '/snippets/site.mdx';
+import { Applicability } from '/snippets/applicability-hi.mdx';
+import { Escalate } from '/snippets/escalation-hi.mdx';
+
+दोनों Kent platforms **ON होते हैं grid-first** और **OFF होते हैं battery-first** — बिल्कुल
+उल्टा क्रम। यह क्रम एक बार सीख लें; हर Kent hybrid पर यही logic है।
+{/* CITE: Q-38 §7.2 p.72(print)/p.77(PDF) figure-verified + §9.1 p.75(print); Q-37 §5.2 p.38(print) + §5.4 p.41(print) */}
+
+<Applicability labels={["Common", "Kent M1 Hybrid Inverter", "Kent G3 Hybrid Inverter"]} />
+
+<Warning>
+**DANGER — stored energy.** आख़िरी switch खुलने के बाद भी inverter में residual voltage रहता
+है और उसे **discharge होने में 5 मिनट लगते हैं। कोई भी cover खोलने से पहले 5 मिनट रुकें।**
+{/* CITE: Q-38 §2 p.6(print)/p.10(PDF) */}
+</Warning>
+
+## शुरू करने से पहले
+
+- Customer को बताएँ कि backup power बंद होगी — printers, routers, medical devices।
+- Multimeter तैयार रखें, और (Kent G3 पर किसी भी PV काम के लिए) clamp ammeter भी।
+- हर isolator पहचान लें: grid breaker, backup breaker, inverter का DC switch, battery
+  breaker, battery का switch/button।
+
+## Power OFF — पहले battery
+
+<Steps>
+  <Step title="Battery रोकें">
+    **Kent M1:** battery button OFF, और GEN port पर लगा कोई भी generator source भी बंद करें।
+    **Kent G3:** battery breaker OFF।
+    {/* CITE: Q-38 §9.1 p.75(print): battery button + GEN source first; Q-37 §5.4 p.41(print) */}
+  </Step>
+  <Step title="AC side खोलें">
+    Grid breaker OFF (और backup breaker लगा हो तो वह भी OFF)।
+    {/* CITE: Q-38 §9.1 p.75(print) AC after battery */}
+  </Step>
+  <Step title="PV DC side खोलें">
+    **Kent G3:** clamp ammeter से confirm करें कि string current **0.5 A से नीचे** है — ज़्यादा
+    हो तो धूप कम होने का इंतज़ार करें — फिर DC switch OFF करें।
+    **Kent M1:** inverter का DC isolator OFF।
+    {/* CITE: Q-37 §3.6 p.23(print)/p.27(PDF) 0.5 A rule; Q-38 §9.1 p.75(print) */}
+  </Step>
+  <Step title="5 मिनट रुकें, फिर dead verify करें">
+    Label पर लिखे पूरे 5 मिनट रुकें, फिर conductors छूने या covers खोलने से पहले meter से
+    verify करें कि कोई ख़तरनाक voltage नहीं बचा।
+    {/* CITE: Q-38 §2 p.6(print)/p.10(PDF) 5-minute discharge */}
+  </Step>
+</Steps>
+
+<Warning>
+**Kent validation pending.** [KNB-VAL-15]
+Kent M1 के लिए verify-dead voltage की exact सीमा confirm हो रही है। जब तक यहाँ publish न हो:
+पूरे 5 मिनट रुकें **और** किसी भी contact से पहले DC bus और terminals पर meter से verify करें
+कि कोई ख़तरनाक voltage नहीं है — सिर्फ़ इंतज़ार पर कभी भरोसा न करें।
+</Warning>
+
+## Power ON — पहले AC
+
+<Steps>
+  <Step title="सबसे पहले grid का AC breaker बंद (ON) करें">
+    {/* CITE: Q-38 §7.2 p.72(print)/p.77(PDF) step 1; Q-37 §5.2 p.38(print) */}
+  </Step>
+  <Step title="PV DC on">
+    Inverter का PV DC switch ON। {/* CITE: Q-38 §7.2 step 2 */}
+  </Step>
+  <Step title="Battery सबसे आख़िर में">
+    **Kent M1:** battery breaker ON → battery switch ON → battery button ON।
+    **Kent G3:** battery breaker ON (नए install पर पहली बार की HMI setup के बाद)।
+    {/* CITE: Q-38 §7.2 steps 3-5; Q-37 §5.2/§5.3 */}
+  </Step>
+  <Step title="Boot पर नज़र रखें">
+    साफ़ boot में कोई sequence fault नहीं दिखता; Kent G3 पर कोई भी alarm आए → power off करें
+    और दोबारा start करने से पहले 5 मिनट रुकें — restart सिर्फ़ एक बार।
+    {/* CITE: Q-37 §7 p.72(print)/p.76(PDF) */}
+  </Step>
+</Steps>
+
+<Frame caption="Power ON = पहले AC; power OFF = पहले battery — figures KNB-SVG-02 (Kent M1) and KNB-SVG-03 (Kent G3)">
+  <img src="/images/svg/m1-power-on-off.svg" alt="Kent M1 का power on और off क्रम" />
+  <img src="/images/svg/g3-power-on-off.svg" alt="Kent G3 का power on और off क्रम" />
+</Frame>
+
+<Note>
+पुराने notes और कुछ videos **battery-first power-on सिखाते हैं। Kent units के लिए वह क्रम
+ग़लत है** — दोनों official sequences AC-first हैं। अगर किसी site card की बात इस page से न
+मिले, तो card पुराना है; उसे report करें। {/* CITE: workbook C-18 resolved against both manuals */}
+</Note>
+
+## आम गलतियाँ
+
+- String current 0.5 A से ऊपर होते हुए Kent G3 का DC switch खोलना — arc बनता है।
+- "बस अंदर एक झलक ही तो लेनी है" कहकर 5 मिनट का इंतज़ार छोड़ना।
+- AC side पर काम करते हुए battery ON छोड़ देना — backup port live रहता है।
+
+## Escalate कब करें
+
+<Escalate />
+
+## संबंधित पेज
+
+- [सुरक्षा सबसे पहले](/hi/safety/safety-first)
+- [कमीशनिंग चेकलिस्ट](/hi/checklists)

@@ -1,0 +1,97 @@
+---
+title: "Zero Export — The Concept"
+description: "What export limiting really is, what it can promise, and the per-platform setting stacks."
+---
+
+import { SITE_NAME } from '/snippets/site.mdx';
+import { Applicability } from '/snippets/applicability.mdx';
+import { Escalate } from '/snippets/escalation.mdx';
+
+Zero export is a control loop, not a wall. Understand what it actually does before promising
+a DISCOM-clean meter — and always witness it before sign-off.
+
+<Applicability labels={["Common"]} />
+
+<Warning>
+**For trained/authorized installers only.** Export settings live behind partner-gated menus
+and carry compliance consequences.
+</Warning>
+
+## What zero export is
+
+<Frame caption="Zero export: the CT feedback loop capping feed-in at the grid connection — figure KNB-SVG-15">
+  <img src="/images/svg/knb-svg-15-zero-export-loop.svg" alt="Control loop from CT at the grid connection back to the inverter, holding export at the set limit" />
+</Frame>
+
+The CT (or meter) at the grid connection reports export; the inverter throttles PV output —
+and steers surplus into the battery — to hold export at the set limit. Zero export means
+**the limit is set to zero**, not that electrons sign a contract:
+
+- The loop reacts after the measurement — **brief export blips on sudden load drops are
+  physics**, and the battery absorbing surplus is what makes "near-zero" genuinely near zero.
+  {/* KENT POLICY: expectation-setting per workbook TP-42; behaviour anchored by the witness test */}
+- The loop only sees what the CT sees — every zero-export failure investigation starts at
+  [Direction & Location](/ct-meter/direction-and-location).
+
+## The two setting stacks — never mixed
+
+Parameter names differ completely between platforms; work only from the platform's own page.
+
+### Kent M1
+
+*Solar Sell* (leave **OFF** for zero-export intent) · *Max sell power* (caps feed-in;
+meter/CT required) · *Sell offset* (compensates metering error so anti-backflow never
+over-sells). A breach raises **E105** on the LCD. Full table:
+[Kent M1 Settings Reference](/m1/settings-reference).
+{/* CITE: Q-38 §6.3.3 p.57-58(print)/p.62-63(PDF); §9.5 E105 p.78(print)/p.83(PDF) */}
+
+<Warning>
+**Pending Kent validation — witness test mandatory.** [KNB-VAL-07]
+The exact zero-feed behaviour of Kent M1 "Max sell power = 0" is under bench confirmation.
+Until published here, every export-limited Kent M1 site gets the
+[zero-export witness test](/ct-meter/energy-flow-test) before sign-off.
+</Warning>
+
+### Kent G3
+
+*Allow Export* (OFF where feed-in is not wanted) · **if feed-in is not allowed, set
+*Max export power* to 0** · *Export calibration* (−500 to +500 W; a small negative value
+backs off residual export — the manual-anchored way to enforce true zero). Full table:
+[Kent G3 Settings Reference](/g3/settings-reference).
+{/* CITE: Q-37 §5.13.3 Step 3 p.62(print)/p.66(PDF); §5.5.1 p.43-44(print)/p.47-48(PDF) */}
+
+## What zero export cannot promise
+
+- **Control over third-party grid-tie inverters.** An AC-coupled on-grid unit with no comm
+  link keeps generating regardless — the Kent hybrid can meter it, not throttle it. Survey
+  retrofits for existing GT plants and quote honestly.
+  {/* KENT POLICY: retrofit expectation per workbook TP-44 */}
+- **Zero blips.** Sustained export is a fault; momentary spikes on load steps are the loop
+  working. The difference shows in the export trace shape — see
+  [Troubleshooting: Zero Export Failing](/troubleshooting/zero-export-failing).
+
+## The witness test is part of the configuration
+
+No export-limited site is signed off on settings alone: with PV high and site load minimised,
+the **utility meter** must show no sustained export above the limit. Procedure and pass
+criteria: [Energy-Flow Test](/ct-meter/energy-flow-test). 📷
+{/* CITE: workbook T8 zero-export witness check */}
+
+## Common mistakes
+
+- Configured, never witnessed — the classic DISCOM-penalty story.
+- Settings hunted from another brand's video — the menus here are platform-exact.
+  {/* CITE: workbook T7 cross-brand settings mistake */}
+- Zero-export "failure" that was a reversed CT all along.
+- Promising a retrofit site 0 W with a third-party GT inverter on the grid side.
+
+## When to escalate
+
+<Escalate />
+
+## Related pages
+
+- [Energy-Flow Test](/ct-meter/energy-flow-test)
+- [Troubleshooting: Zero Export Failing](/troubleshooting/zero-export-failing)
+- [Kent M1 Settings Reference](/m1/settings-reference)
+- [Kent G3 Settings Reference](/g3/settings-reference)

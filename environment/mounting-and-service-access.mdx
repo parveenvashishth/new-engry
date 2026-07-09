@@ -1,0 +1,62 @@
+---
+title: "Mounting & Service Access"
+description: "Wall strength, level, angle and the access a service tech will thank you for."
+---
+
+import { SITE_NAME } from '/snippets/site.mdx';
+import { Applicability } from '/snippets/applicability.mdx';
+import { Escalate } from '/snippets/escalation.mdx';
+
+A unit that shifts on its wall cracks its own ingress seals; a unit nobody can reach costs a
+scaffold every service visit.
+
+<Applicability labels={["Common", "Kent M1 Hybrid Inverter", "Kent G3 Hybrid Inverter"]} />
+
+## Before you start
+
+- Confirm wall construction — solid masonry or engineered mounting surface; the wall must be
+  suitable for the unit's weight and dimensions.
+  {/* CITE: Q-38 §4 p.21(print)/p.25(PDF); Q-37 §3.1 */}
+- Weights to plan for: Kent M1 ≈ **19 kg**; Kent G3 ≈ **42 kg-class** plus bracket — two-person
+  lift for Kent G3. {/* CITE: Q-38 §10 spec p.84(print); Q-37 §8 spec p.75(print)/p.79(PDF) */}
+- Battery packs mount per the battery pages; floor-standing stacks need floor bearing checked.
+
+## Mounting rules
+
+1. **Anchors per the platform manual** — type, size, count and embedment come from the
+   platform installation page; no substitutions on hollow brick.
+2. **Bracket level** — a tilted bracket twists the chassis and stresses gaskets.
+3. **Vertical mounting.** Kent G3 mounts vertically with a **maximum incline of ±5°** — beyond
+   that, output derates. Never forward-tilted, never horizontal.
+   {/* CITE: Q-37 §3.3 p.17(print)/p.21(PDF); stricter of the manual's two figures adopted per Kent SOP */}
+4. **Hang and secure** — the unit must positively engage the bracket and be secured per the
+   platform page before wiring begins.
+5. **Pull-check** the anchors before hanging; **no movement** afterward is a commissioning
+   pass item.
+
+## Service access
+
+- **Display at eye level** where the wall allows — reading codes on a ladder in the rain is
+  how mistakes happen.
+- **Breakers and isolators within reach** of a standing person.
+- **Covers must open fully** in place — check door swing against pipes and corners now, not at
+  the first service call.
+- **Kent G3 bottom ≥ 500 mm above ground** — this is also the splash-and-service line.
+  {/* CITE: Q-37 §3.1.1 p.15(print)/p.19(PDF) */}
+
+## Common mistakes
+
+- Plastic plugs in old holes reused for a 42 kg unit — fresh anchors, rated, torqued.
+- Mounting high "out of the children's reach" and out of every technician's reach too — locks
+  and covers manage safety, not altitude.
+- Forgetting the door swing next to a rainwater pipe — the wiring compartment becomes
+  tool-inaccessible.
+
+## When to escalate
+
+<Escalate />
+
+## Related pages
+
+- [Heat, Sun & Ventilation](/environment/heat-sun-and-ventilation)
+- [Commissioning Checklists](/checklists)

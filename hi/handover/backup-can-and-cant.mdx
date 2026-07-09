@@ -1,0 +1,87 @@
+---
+title: "Backup क्या कर सकता है, क्या नहीं"
+description: "Platform के हिसाब से ईमानदार backup उम्मीदें — capacity, motor starts, और backup पर क्या कभी नहीं जाता।"
+---
+
+import { SITE_NAME } from '/snippets/site.mdx';
+import { Applicability } from '/snippets/applicability-hi.mdx';
+import { Escalate } from '/snippets/escalation-hi.mdx';
+
+Backup की मायूसी लगभग हमेशा उम्मीदों की गड़बड़ है — जो sale पर या handover पर बनी। यह page
+ईमानदार version है — इसी तरह बताएँ।
+
+<Applicability labels={["Common", "Kent Lithium Battery"]} />
+
+<Frame caption="Backup port क्या चला सकता है और क्या नहीं — figure KNB-SVG-18">
+  <img src="/images/svg/knb-svg-18-backup-can-cant.svg" alt="कौन-से loads backup पर आते हैं और कौन-से grid-only रहते हैं, इसका चित्र" />
+</Frame>
+
+## Backup करता क्या है
+
+- Outage में inverter **essential circuits** को battery (और दिन में PV) से चलाता है — इस तरह
+  sized कि बत्तियाँ, पंखे, router, TV और phone charging शाम-भर चलते रहें।
+- ठीक configure हुआ changeover इतना छोटा है कि वे loads चलते रहते हैं — numbers का वादा करने
+  की जगह इसे कमीशनिंग के black-start test से साबित करें।
+  {/* CITE: workbook T8 black-start pass criterion */}
+
+## Backup कितना उठा सकता है — platform के हिसाब से
+
+**Kent M1 Hybrid Inverter** — model के हिसाब से backup capacity:
+{/* CITE: Q-38 §10 p.83(print)/p.88(PDF) */}
+
+| Model | Backup max apparent power | Backup max current |
+|---|---|---|
+| 3 kW | 3300 VA | 15 A |
+| 5 kW | 5500 VA | 25 A |
+| 6 kW | 6600 VA | 30 A |
+
+<Warning>
+**Kent validation pending — Kent M1 पर motor-start का कोई वादा नहीं।** [KNB-VAL-02]
+Source manual backup के लिए कोई surge/motor-start आँकड़ा publish नहीं करता। जब तक Kent एक
+publish न करे: **Kent M1 का backup सिर्फ़ rated (running) power पर size करें** — compressor या
+pump starts के लिए headroom का कोई वादा नहीं।
+</Warning>
+
+**Kent G3 Hybrid Inverter** — backup port rated power उठाता है, manual-anchored overload
+capability के साथ: **10 seconds के लिए 2× rated power**, और switch time **10 ms** से कम।
+Unbalanced output enabled होने पर हर phase ज़्यादा से ज़्यादा **rated total का 50 %** उठाता
+है — three-phase मशीन कोई single-phase दैत्य नहीं है।
+{/* CITE: Q-37 §8 p.74(print)/p.78(PDF); §5.5.1 unbalanced note p.43-44(print)/p.47-48(PDF) */}
+[KNB-VAL-06 — Kent confirm न करे तब तक phase rating के 100 % से आगे कोई per-phase आँकड़ा
+quote न करें]
+
+<Warning>
+**Kent validation pending.** [KNB-VAL-03]
+Kent M1 का transfer-time आँकड़ा bench पर confirm हो रहा है। जब तक यहाँ publish न हो: वादा करें
+"essential loads चलते रहते हैं" — black-start test से दिखाकर — milliseconds नहीं।
+</Warning>
+
+## Backup से क्या दूर रहता है
+
+भारी list हमेशा grid-side रहती है: air conditioners और geysers, design से बड़े motors और
+pumps, ovens/induction, EV charging। Figure के साथ पूरी छँटाई की guide है
+[Essential Loads](/hi/handover/essential-loads)।
+{/* CITE: sizing discipline per workbook T7 overload mistake + Q-37 §9 FAQ Q5 p.85(print)/p.89(PDF) */}
+
+## Customer को ऐसे कहें
+
+- "Backup *essentials* चलाता है — बत्तियाँ, पंखे, internet, TV — घंटों तक। पूरा घर नहीं।"
+- "Backup कभी trip करे, तो कुछ बहुत बड़ा चालू हुआ था। उसे बंद करें, backup लौट आता है।"
+- "बाद में backup circuits जोड़ना Kent का काम है, local electrician का shortcut नहीं।"
+
+## आम गलतियाँ
+
+- Essentials के लिए sized सिस्टम पर "whole-house backup" बेचना।
+- Kent M1 पर milliseconds का आँकड़ा quote करना। [KNB-VAL-03]
+- Handover demo में AC को "बस इस बार" backup पर चलने देना — वही आदत बन जाती है।
+- एक तरफ़ झुकी wiring वाले three-phase घरों पर Kent G3 की per-phase हक़ीक़त भूल जाना।
+
+## Escalate कब करें
+
+<Escalate />
+
+## संबंधित पेज
+
+- [Essential Loads](/hi/handover/essential-loads)
+- [Troubleshooting: Backup काम नहीं कर रहा](/hi/troubleshooting/backup-not-working)
+- [बैटरी से उम्मीदें](/hi/handover/battery-expectations)

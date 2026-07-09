@@ -1,0 +1,64 @@
+---
+title: "Safety First"
+description: "The non-negotiables before touching any Kent New Energy equipment."
+---
+
+import { SITE_NAME } from '/snippets/site.mdx';
+import { Applicability } from '/snippets/applicability.mdx';
+import { Escalate } from '/snippets/escalation.mdx';
+
+Hybrid systems carry three live sources at once — PV, battery and grid. These rules are not
+advice; they are conditions of working on Kent equipment.
+
+<Applicability labels={["Common"]} />
+
+<Warning>
+**For trained/authorized installers only.** Kent New Energy inverters carry lethal voltages and
+must be installed and serviced only by qualified electrical or service personnel experienced
+with such voltages. {/* CITE: Q-37 Important Notes (front matter, PDF p.2); Q-38 §2.1 p.4(print)/p.8(PDF) */}
+</Warning>
+
+## The six absolutes
+
+1. **Three sources, always assume live.** PV makes voltage in any daylight, the battery is
+   always ready, and the grid can return without warning. Isolation means all three —
+   see [Isolation & Shutdown](/safety/isolation-and-shutdown).
+2. **Stored energy after switch-off.** The inverter holds residual voltage after powering off
+   and needs **5 minutes** to discharge — wait the full 5 minutes before opening any cover.
+   {/* CITE: Q-38 §2 safety symbols p.6(print)/p.10(PDF): "needs 5 min to discharge. Wait 5 minutes before opening the cover." */}
+3. **Never break DC under load.** Do not unplug PV or battery connectors while current flows;
+   shut the inverter down and isolate in sequence first. DC isolators are not load-break
+   switches unless rated for it. {/* CITE: workbook TP-02 (official, both platforms); Q-37 §3.6 p.23(print)/p.27(PDF) 0.5 A rule */}
+4. **Hot surfaces.** The unit runs hot in operation — the Kent G3 heat-sink can reach **75 °C**.
+   No touching in operation, no combustibles nearby.
+   {/* CITE: Q-37 §3.1 p.15(print)/p.19(PDF) "heat-sink can reach 75℃"; Q-38 §2 p.6(print)/p.10(PDF) hot-surface symbol */}
+5. **No cover, no exceptions.** There are no user-serviceable parts inside; covers come off only
+   for Kent-authorized work after full isolation and the discharge wait.
+   {/* CITE: Q-37 §2.2 p.12(print)/p.16(PDF) "no serviceable parts inside" */}
+6. **PPE on, metal off.** Personal protective equipment through the entire job; watches and
+   rings off for battery work — see [PPE & Tools](/safety/ppe-and-tools).
+   {/* CITE: Q-37 §2.2 p.12(print)/p.16(PDF); Q-38 battery safety p.8(print)/p.12(PDF) */}
+
+## Before you start any job
+
+- [ ] You are trained and authorized for this platform (Kent M1 and Kent G3 differ).
+- [ ] You have this knowledge base or the printed pack for the exact model on site.
+- [ ] Your meter, clamp ammeter and PPE are present and working.
+- [ ] Someone responsible on site knows you are working on the system.
+
+## Common mistakes
+
+- Trusting a dark display as "dead" — capacitors do not care what the screen shows.
+- Working the DC side because "it's only 50 volts" — battery DC at these currents welds tools
+  and starts fires.
+- Letting an unqualified helper make connections while you supervise from a distance.
+
+## When to escalate
+
+<Escalate />
+
+## Related pages
+
+- [Isolation & Shutdown](/safety/isolation-and-shutdown)
+- [Electrical Basics for Hybrids](/safety/electrical-basics)
+- [PPE & Tools](/safety/ppe-and-tools)

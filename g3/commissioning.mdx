@@ -1,0 +1,115 @@
+---
+title: "Kent G3 Commissioning"
+description: "Pre-power checks, the exact power sequence, and the on-device HMI Quick Setting flow in order."
+---
+
+import { SITE_NAME } from '/snippets/site.mdx';
+import { Applicability } from '/snippets/applicability.mdx';
+import { Escalate } from '/snippets/escalation.mdx';
+
+Commissioning the Kent G3 happens on the **on-device HMI** — the screen and its four keys
+(ESC, UP, DOWN, ENTER). This page is the flow; pass/fail evidence lives in the
+[G3 Commissioning Checklist](/checklists/g3-commissioning).
+
+<Applicability labels={["Kent G3 Hybrid Inverter", "Kent Lithium Battery"]} />
+
+<Warning>
+**For trained/authorized installers only.** The professional/advanced menu is
+password-locked; the password is partner-gated and never shared outside authorized crews.
+{/* CITE: Q-37 §5.5.4 professional menu p.47(print)/p.51(PDF); KENT POLICY: partner gating */}
+</Warning>
+
+## Before you start
+
+{/* CITE: Q-37 §5.1 p.38(print)/p.42(PDF) */}
+
+- [ ] Unit firmly mounted, accessible for service, ventilation space clear, nothing on top.
+- [ ] Inverter and accessories correctly connected; cables routed safely and protected.
+- [ ] Warning labels affixed and durable.
+- [ ] Antenna fitted to its port.
+- [ ] Clip-on DC ammeter in the kit — the [0.5 A DC-switch rule](/g3/pv-wiring) applies to
+      every DC-switch operation.
+
+## Power ON — the G3 sequence
+
+<Frame caption="Kent G3 power ON = AC first; power OFF = battery first (exact reverse) — figure KNB-SVG-03">
+  <img src="/images/svg/g3-power-on-off.svg" alt="Kent G3 power on and off sequence" />
+</Frame>
+
+1. Measure PV string and battery DC voltage; confirm polarity.
+2. Measure grid AC voltage and frequency — within the local standard.
+3. Close the **external grid AC breaker** — the control board powers up.
+4. Complete the **first-time Quick Setting** (below).
+5. Close the inverter **PV DC switch** and the **battery breaker** — the system starts.
+
+**Power OFF is the reverse, battery first.** Wait until the device fully powers down before
+any work; if any alarm shows, power off and **wait 5 minutes** before one restart — if it
+persists, escalate, do not cycle.
+{/* CITE: Q-37 §5.2 p.38(print)/p.42(PDF) + step 5 p.41(print)/p.45(PDF); §7 alarm note p.72(print)/p.76(PDF) */}
+{/* NOTE (internal): Q-37 §5.4 prints the shutdown steps AC-first; the Kent standard is the exact reverse of power-on (battery first) per workbook TP-50 / C-18 resolution, as already published in the Phase 1 checklists. Do not re-open. */}
+
+## Quick Setting — in this order
+
+On first commissioning the HMI walks the Quick Setting sequence:
+{/* CITE: Q-37 §5.13.1 p.57(print)/p.61(PDF) */}
+
+<Frame caption="Kent G3 HMI navigation mock-up (indicators, 4 keys, Quick Setting) — figure KNB-SVG-10">
+  <img src="/images/svg/g3-hmi-nav.svg" alt="Kent G3 HMI indicators, four keys and Quick Setting navigation mock-up" />
+</Frame>
+
+1. **Inverter time** — date and time.
+2. **CT / Meter setting** — select CT or meter; set the **installation location** (Grid side /
+   Load side / Grid + PV inverter — grid connection point is the standard); **CT direction**
+   (correctly installed = *Forward*; select *Reversal* only to correct a physically reversed
+   CT); **CT ratio exactly per the shipped CT nameplate**. [KNB-VAL-08]
+   {/* CITE: Q-37 §5.13.1 item 2 p.57(print)/p.61(PDF) */}
+3. **Grid code** — only per the Kent parameter sheet for the site's DISCOM; the three-level
+   OV/UV/OF/UF protection sets load from the grid code — no manual entry. [KNB-VAL-01]
+   {/* CITE: Q-37 §5.13.1 item 3 p.57(print)/p.61(PDF); §5.13.3 Step 6 p.65(print)/p.69(PDF) */}
+4. **Storage mode** — Self-use / Selling first / Off-grid (exclusive); see
+   [Settings Reference](/g3/settings-reference).
+   {/* CITE: Q-37 §5.13.1 item 4 p.57-58(print)/p.61-62(PDF) */}
+5. **Battery setting** — select the battery brand entry: for the Kent Lithium Battery the
+   **LV Pylon-family entry (PYLON_LV)**; set max charge/discharge current to the bank's
+   capability; confirm **live SOC on the screen** before closing the job. 📷
+   {/* CITE: Q-37 §5.13.1 item 5 p.59(print)/p.63(PDF); §5.7 battery-setting screen (figure) via workbook TP-97 (official) */}
+
+<Note>
+Selecting no battery model (or the wrong one) raises a battery-name failure alarm; "No
+Battery" / "No Meter" exist to suppress alarms only while that hardware is genuinely absent.
+Defaults to know: overdischarge SOC 20 %, force-charge SOC 10 %, battery reserve 80 %
+(range 5–95 %). The ordering rule is **Force-charge SOC < Overdischarge SOC < Recovery SOC**.
+{/* CITE: Q-37 §5.3 Step 4.2 p.40(print)/p.44(PDF); §5.13.3 Step 3 reserve p.62(print)/p.66(PDF); Step 5 notice p.64(print)/p.68(PDF) */}
+</Note>
+
+## Function tests before sign-off
+
+- **Battery both ways:** force charge and discharge; currents within platform and pack
+  limits. {/* CITE: workbook T8 check 11 */}
+- **CT sanity:** grid on, PV off → import on all three phases; per-phase load steps → each
+  phase responds on its own CT. 📷
+- **Per-phase heavy-load test** and unbalanced-output state check. [KNB-VAL-06]
+- **Backup transition:** open the grid breaker with real essential loads — loads ride
+  through; clean return. {/* CITE: Q-37 §8 EPS spec p.74(print)/p.78(PDF) */}
+- **Zero-export witness** on export-limited sites — settings and the "Max export power = 0"
+  rule on [Settings Reference](/g3/settings-reference).
+- **Parallel sites:** master address = 1, slaves sequential; DIP ends ON; every unit's
+  datalogger fitted. {/* CITE: Q-37 §5.11 p.55(print)/p.59(PDF); §3.10.7 p.33(print)/p.37(PDF) */}
+
+## Common mistakes
+
+- DC switch operated without the 0.5 A clamp check.
+- CT ratio assumed at 3000 when the box kit shipped the 2000-ratio CT. [KNB-VAL-08]
+- "Reversal" selected to hide a physically backwards CT instead of re-clamping it — fix the
+  hardware, use Forward.
+- Carrying Kent M1 habits (menu password, DIP positions, TOU units) onto this platform.
+
+## When to escalate
+
+<Escalate />
+
+## Related pages
+
+- [Kent G3 Commissioning Checklist](/checklists/g3-commissioning)
+- [Kent G3 Settings Reference](/g3/settings-reference)
+- [Isolation & Shutdown](/safety/isolation-and-shutdown)

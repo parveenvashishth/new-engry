@@ -1,0 +1,89 @@
+---
+title: "Kent M1 कमीशनिंग चेकलिस्ट"
+description: "Single-phase platform की additions — Common checklist के बाद चलाएँ।"
+---
+
+import { SITE_NAME } from '/snippets/site.mdx';
+import { Applicability } from '/snippets/applicability-hi.mdx';
+import { Escalate } from '/snippets/escalation-hi.mdx';
+
+Kent M1 Hybrid Inverter (3 / 5 / 6 kW single-phase) की additions। पहले
+[Common checklist](/hi/checklists/common-commissioning) चलाएँ; यह list Kent G3 पर कभी लागू
+नहीं होती।
+
+<Applicability labels={["Kent M1 Hybrid Inverter", "Kent Lithium Battery"]} />
+
+<Warning>
+**सिर्फ़ trained/authorized installers के लिए।**
+</Warning>
+
+## Platform pre-checks
+
+- [ ] **ऊँचाई** — site **2000 m** पर या उससे नीचे। **Pass:** confirmed (ऊँची sites Kent G3 या
+      Kent-query का मामला हैं)। {/* CITE: Q-38 §4 p.21(print)/p.25(PDF) + §10 p.84(print) */}
+- [ ] **Dual PE जुड़ा** — AC-connector वाला system ground **और** chassis का protective-earth
+      point, सिर्फ़ एक कभी नहीं; chassis terminal fitting के बाद paint-sealed।
+      **Pass:** दोनों points जुड़े और photo ली। 📷
+      {/* CITE: Q-38 §5.2 p.27-28(print) via workbook TP-86 (official) */}
+- [ ] **Backup-port PE grounded** — इसके बिना grid failure में backup नहीं चलेगा।
+      **Pass:** continuity verified। {/* CITE: Q-38 §5.2 via TP-86 */}
+- [ ] **PV platform limits के भीतर** — string का open-circuit voltage ≤ **500 V**; दोनों MPPT
+      inputs के बीच फ़र्क़ **< 250 V**; हर MPPT पर एक string।
+      **Pass:** नापी गई values logged। {/* CITE: Q-38 §5.3 PV requirements via workbook T8 */}
+
+## Power-up और पहली configuration (on-device display)
+
+<Frame caption="Kent M1 power-on क्रम का figure — figure KNB-M1-CR-13">
+  <img src="/images/m1/power-on.png" alt="Manual से Kent M1 का power-on क्रम" />
+</Frame>
+
+- [ ] **M1 sequence में power ON** — AC breaker → inverter का PV DC switch → battery breaker →
+      battery switch → battery button। **Pass:** साफ़ boot।
+      {/* CITE: Q-38 §7.2 p.72(print)/p.77(PDF), figure-verified steps 1-5 */}
+- [ ] **First-run settings इसी क्रम में** — time → meter/CT → grid standard → operation mode →
+      battery type + BMS protocol। Advanced items सिर्फ़ authorized installers unlock करते हैं
+      (password partner-gated है)। **Pass:** हर screen confirm और photo। 📷
+      {/* CITE: Q-38 §6.3 p.55-66(print) + §7.1 p.71(print) via workbook TP-94 (official) */}
+- [ ] **Grid code** — site के DISCOM के लिए Kent parameter sheet के हिसाब से set।
+      [KNB-VAL-01 — grid parameters कभी अंदाज़े से नहीं]
+- [ ] **Kent Lithium Battery चुनी गई** — Kent battery pages के हिसाब से LV battery-brand
+      protocol family set करें; live SOC confirm करें। [KNB-VAL-05 — exact on-screen label
+      confirm हो रहा है; pairing और crossover-cable का नियम confirmed हैं] 📷
+
+## Backup sizing की ईमानदारी
+
+- [ ] **Backup loads per-model continuous rating के भीतर** — max backup current
+      **15 A (3 kW) / 25 A (5 kW) / 30 A (6 kW)**; 3300 / 5500 / 6600 VA।
+      **Pass:** नापा गया backup load model के आँकड़े पर या उससे नीचे।
+      {/* CITE: Q-38 §10 spec p.84(print) — per-model backup currents */}
+
+<Warning>
+**Kent validation pending — field में configure न करें।** [KNB-VAL-02]
+Kent M1 की backup surge capacity confirm हो रही है। जब तक यहाँ publish न हो, backup loads
+सिर्फ़ rated power तक रखें (3300 / 5500 / 6600 VA) और motor-start headroom का कोई वादा न करें।
+</Warning>
+
+- [ ] **Transfer behaviour का test** — असली essential loads के साथ grid breaker खोलें।
+      **Pass:** loads चलते रहते हैं; customer को कोई आँकड़ा quote नहीं किया जाता।
+      [KNB-VAL-03 — publish होने तक Kent M1 के लिए कोई ms आँकड़ा नहीं]
+
+## Shutdown drill (निकलने से पहले)
+
+- [ ] **M1 sequence में power OFF** — battery button OFF (+ GEN source बंद) → AC breaker OFF →
+      DC isolator OFF → **label के पूरे 5 मिनट रुकें।** फिर sequence में वापस power ON।
+      **Pass:** साफ़ shutdown और restart। {/* CITE: Q-38 §9.1 p.75(print); §2 p.6(print)/p.10(PDF) */}
+
+## आम गलतियाँ
+
+- एक PE point जोड़कर chassis earth छोड़ना — इस platform पर dual PE अनिवार्य है।
+- Per-model backup current देखे बिना "power cut में AC चलेगा" का वादा।
+- Kent G3 की menu आदतें (passwords, parallel DIP positions) इस platform पर ले आना।
+
+## Escalate कब करें
+
+<Escalate />
+
+## संबंधित पेज
+
+- [Common कमीशनिंग चेकलिस्ट](/hi/checklists/common-commissioning)
+- [Isolation और Shutdown](/hi/safety/isolation-and-shutdown)

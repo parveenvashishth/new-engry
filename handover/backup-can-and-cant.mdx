@@ -1,0 +1,88 @@
+---
+title: "Backup Can & Can't"
+description: "Honest backup expectations per platform — capacity, motor starts, and what never goes on backup."
+---
+
+import { SITE_NAME } from '/snippets/site.mdx';
+import { Applicability } from '/snippets/applicability.mdx';
+import { Escalate } from '/snippets/escalation.mdx';
+
+Backup disappointment is almost always an expectations failure, set at sale or at handover.
+This page is the honest version — tell it like this.
+
+<Applicability labels={["Common", "Kent Lithium Battery"]} />
+
+<Frame caption="What the Backup port can and cannot run — figure KNB-SVG-18">
+  <img src="/images/svg/knb-svg-18-backup-can-cant.svg" alt="Illustration of loads that belong on backup versus loads that stay grid-only" />
+</Frame>
+
+## What backup does
+
+- In an outage, the inverter carries the **essential circuits** from battery (plus PV in
+  daylight) — sized so lights, fans, router, TV and phone charging ride through the evening.
+- Well-configured, the changeover is brief enough that those loads keep running — prove it
+  with the black-start test at commissioning rather than promising numbers.
+  {/* CITE: workbook T8 black-start pass criterion */}
+
+## What backup can carry — per platform
+
+**Kent M1 Hybrid Inverter** — backup capacity by model:
+{/* CITE: Q-38 §10 p.83(print)/p.88(PDF) */}
+
+| Model | Backup max apparent power | Backup max current |
+|---|---|---|
+| 3 kW | 3300 VA | 15 A |
+| 5 kW | 5500 VA | 25 A |
+| 6 kW | 6600 VA | 30 A |
+
+<Warning>
+**Pending Kent validation — no motor-start promises on Kent M1.** [KNB-VAL-02]
+The source manual publishes no surge/motor-start figure for backup. Until Kent publishes
+one: **size Kent M1 backup to rated (running) power only** — no headroom promises for
+compressor or pump starts.
+</Warning>
+
+**Kent G3 Hybrid Inverter** — the backup port carries rated power with a manual-anchored
+overload capability of **2× rated power for 10 seconds**, and a switch time under
+**10 ms**. With unbalanced output enabled, each phase carries at most **50 % of the rated
+total** — a three-phase machine is not a single-phase monster.
+{/* CITE: Q-37 §8 p.74(print)/p.78(PDF); §5.5.1 unbalanced note p.43-44(print)/p.47-48(PDF) */}
+[KNB-VAL-06 — quote no per-phase figure beyond 100 % of the phase rating until Kent confirms]
+
+<Warning>
+**Pending Kent validation.** [KNB-VAL-03]
+The Kent M1 transfer-time figure is under bench confirmation. Until published here: promise
+"essential loads ride through" — demonstrated by the black-start test — not milliseconds.
+</Warning>
+
+## What stays off backup
+
+The heavy list lives grid-side, always: air conditioners and geysers, large motors and
+pumps beyond the design, ovens/induction, EV charging. The full sorting guide with the
+figure is [Essential Loads](/handover/essential-loads).
+{/* CITE: sizing discipline per workbook T7 overload mistake + Q-37 §9 FAQ Q5 p.85(print)/p.89(PDF) */}
+
+## Say it to the customer like this
+
+- "Backup runs the *essentials* — lights, fans, internet, TV — for hours. It is not the
+  whole house."
+- "If backup ever trips, something too big was switched on. Switch it off and backup
+  returns."
+- "Adding backup circuits later is a Kent job, not a local electrician's shortcut."
+
+## Common mistakes
+
+- Selling "whole-house backup" on a system sized for essentials.
+- Quoting a milliseconds figure on Kent M1. [KNB-VAL-03]
+- Letting an AC "just this once" onto backup during handover demo — that becomes the habit.
+- Forgetting the Kent G3 per-phase reality on three-phase homes with lopsided wiring.
+
+## When to escalate
+
+<Escalate />
+
+## Related pages
+
+- [Essential Loads](/handover/essential-loads)
+- [Troubleshooting: Backup Not Working](/troubleshooting/backup-not-working)
+- [Battery Expectations](/handover/battery-expectations)

@@ -1,0 +1,79 @@
+---
+title: "Kent G3 Installation — Start Here"
+description: "The order of work, what ships in the box, and the pre-wiring rules."
+---
+
+import { SITE_NAME } from '/snippets/site.mdx';
+import { Applicability } from '/snippets/applicability.mdx';
+import { Escalate } from '/snippets/escalation.mdx';
+
+This page is the hub for a Kent G3 installation: order of work, box contents, handling, and
+the wiring overview before the detailed pages.
+
+<Applicability labels={["Kent G3 Hybrid Inverter"]} />
+
+<Warning>
+**For trained/authorized installers only.** Complete [Safety First](/safety/safety-first) and
+[Isolation & Shutdown](/safety/isolation-and-shutdown) before any work.
+</Warning>
+
+## Order of work
+
+1. Confirm the site per [Choosing the Location](/environment/choosing-the-location) and the
+   G3 limits (altitude ≤ 4000 m, clearances, airflow).
+   {/* CITE: Q-37 §3.1 p.14-16(print)/p.18-20(PDF); §8 altitude p.75(print)/p.79(PDF) */}
+2. [Mount the unit](/g3/mounting).
+3. [Earth it](/g3/earthing) — grounding before any other wiring.
+4. [PV wiring](/g3/pv-wiring) → [Battery wiring](/g3/battery-wiring) →
+   [AC wiring](/g3/ac-wiring) → [CT & meter](/g3/ct-and-meter) →
+   [Comms & parallel](/g3/comms-and-parallel) →
+   [GEN & smart port](/g3/gen-and-smart-port) if used.
+5. Run [Kent G3 Commissioning](/g3/commissioning), then the
+   [G3 Commissioning Checklist](/checklists/g3-commissioning).
+
+## What ships in the box
+
+<Frame caption="Kent G3 packaging contents including CT kit — figure KNB-G3-CR-02">
+  <img src="/images/g3/packaging-ct-kit.png" alt="Kent G3 box contents: inverter, back plate, bolts, DC connectors, cables, CTs, meter, antenna" />
+</Frame>
+
+1× inverter · 1× back plate · 2× fastening screws · 4× expansion bolts · DC connectors (3 or
+4, per string count) · 1× parallel cable · 1× meter cable · 1× three-phase meter · **3× CT**
+· 6× RJ45 connectors · 1× datalogger stick · 1× Bluetooth antenna · quick installation guide.
+{/* CITE: Q-37 §1.3 p.3(print)/p.7(PDF) */}
+
+<Note>
+**Which metering kit you have matters.** The CT scheme ships a 100 A/50 mA CT set; the meter
+scheme ships the three-phase meter plus 120 A/40 mA CTs; more than 3 units in parallel takes
+a separate 300 A/5 A kit. Check the kit against the order before leaving the warehouse —
+details and ratios on [CT & Meter](/g3/ct-and-meter). [KNB-VAL-08]
+{/* CITE: Q-37 §1.3 note p.3(print)/p.7(PDF) */}
+</Note>
+
+## Handling
+
+Two people, using the carton cutouts and the heat-sink handles; set the unit down slowly.
+The unit weighs up to 42 kg. {/* CITE: Q-37 §3.2 p.16(print)/p.20(PDF); §8 weight p.75(print)/p.79(PDF) */}
+
+## Wiring overview
+
+Conductor sizes and breaker (OCPD) ratings are determined by local electrical standards on
+top of the platform figures given on each wiring page. The backup loads panel must **not** be
+electrically connected to the main service panel.
+{/* CITE: Q-37 §3.4 p.19(print)/p.23(PDF); §3.8 p.25(print)/p.29(PDF) */}
+
+## Common mistakes
+
+- Leaving with the wrong metering kit for the order type — verified only at the site.
+- One-person lifts — this is a 42 kg wall unit.
+- Tying the backup subpanel to the main panel "temporarily".
+
+## When to escalate
+
+<Escalate />
+
+## Related pages
+
+- [Kent G3 Mounting](/g3/mounting)
+- [Kent G3 Earthing](/g3/earthing)
+- [Site Photo Checklist](/environment/site-photo-checklist)

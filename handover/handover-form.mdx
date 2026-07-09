@@ -1,0 +1,81 @@
+---
+title: "Handover Form"
+description: "The printable sign-off: system record, walkthrough checklist and signatures."
+---
+
+import { SITE_NAME } from '/snippets/site.mdx';
+import { Applicability } from '/snippets/applicability.mdx';
+import { Escalate } from '/snippets/escalation.mdx';
+
+Print this page, fill it at the unit, sign it together, photograph it into the job record.
+A signed handover is the end of the installation and the start of the service relationship.
+{/* KENT POLICY: customer sign-off per workbook T8 check 20 */}
+
+<Applicability labels={["Common"]} />
+
+## A. System record
+
+| Field | Entry |
+|---|---|
+| Customer name / site address | |
+| Date of handover | |
+| Platform & model (e.g. Kent M1 Hybrid Inverter 5 kW) | |
+| Inverter serial number | |
+| Battery model & pack count | |
+| Battery pack serial numbers / address map | |
+| PV array (strings × modules, total kWp) | |
+| Sensing scheme (CT at incomer / meter) | |
+| Export setting (zero / limited: ___ ) | |
+| Installer name & Kent partner ID | |
+
+## B. Commissioning evidence attached
+
+- [ ] Platform commissioning checklist completed
+      ([Kent M1](/checklists/m1-commissioning) / [Kent G3](/checklists/g3-commissioning))
+- [ ] [Energy-flow tests](/ct-meter/energy-flow-test) passed — direction / per-phase /
+      zero-export witness 📷
+- [ ] Black-start test passed with the real essential loads 📷
+- [ ] Settings snapshot captured (photo set) 📷
+- [ ] [Site photo checklist](/environment/site-photo-checklist) complete 📷
+
+## C. Customer walkthrough — tick as delivered
+
+- [ ] System explained in plain words ([script](/handover/explaining-the-system))
+- [ ] Backup limits explained — what runs, what doesn't
+      ([Backup Can & Can't](/handover/backup-can-and-cant))
+- [ ] Essential panel shown and labelled; customer knows which switches are backup
+- [ ] Display tour given — battery %, alarm recognition
+      ([Display Walkthrough](/handover/display-walkthrough))
+- [ ] Battery expectations set — autonomy, reserve, recharge-promptly
+      ([Battery Expectations](/handover/battery-expectations))
+- [ ] Emergency-stop shown physically — labelled breakers + call Kent
+- [ ] DO/DON'T card left on site ([Warranty-Safe Usage](/handover/warranty-safe-usage))
+- [ ] Kent service number saved in customer's phone and written on the card
+
+## D. Declarations & signatures
+
+**Installer:** the system is installed and commissioned per the Kent Knowledge Base, all
+tests above passed, and the records listed are attached to the job.
+
+Signature / date: ______________________
+
+**Customer:** the walkthrough above was given to me, I received the DO/DON'T card, and I
+know to contact Kent service for any message, change or addition to the system.
+
+Signature / date: ______________________
+
+<Note>
+File the signed form with the photo record. Copies travel with any escalation — it is the
+baseline every future service visit trusts.
+{/* KENT POLICY: record retention with job file */}
+</Note>
+
+## When to escalate
+
+<Escalate />
+
+## Related pages
+
+- [Explaining the System](/handover/explaining-the-system)
+- [Commissioning Checklists](/checklists/index)
+- [Warranty-Safe Usage](/handover/warranty-safe-usage)

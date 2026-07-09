@@ -1,0 +1,74 @@
+---
+title: "Battery Expectations"
+description: "What to tell the customer about SOC, autonomy, reserve behaviour and battery-friendly habits."
+---
+
+import { SITE_NAME } from '/snippets/site.mdx';
+import { Applicability } from '/snippets/applicability.mdx';
+import { Escalate } from '/snippets/escalation.mdx';
+
+Most battery complaints are expectations meeting reality. Set them right in five minutes at
+handover and the phone stays quiet.
+
+<Applicability labels={["Common", "Kent Lithium Battery"]} />
+
+## The five things every customer should hear
+
+**1. The percentage is the fuel gauge.**
+"That number on the screen is your battery. Watch it for a week and you'll know your house's
+rhythm." Where the number lives: [Display Walkthrough](/handover/display-walkthrough).
+
+**2. Hours depend on what's running.**
+"A battery is a bucket — big loads empty it fast. The essentials we wired give you your
+evening; add a heater and it's a fraction of that." No fixed hours promised; the load decides.
+{/* KENT POLICY: autonomy expectation-setting per handover pack */}
+
+**3. It may stop on purpose — that's protection, not failure.**
+"The system keeps a floor under the battery. On grid it may hold some charge in reserve for
+outages, and at a low floor it stops discharging to protect itself — then recharges. That
+pause is design, not a defect." (The thresholds behind that sentence are configured per the
+platform settings page — say what *this* site is set to do.)
+{/* CITE: reserve/overdischarge concepts per Q-37 §5.13.3 Step 3 p.62(print)/p.66(PDF) + §5.3 Step 4.2 p.40(print)/p.44(PDF); Q-38 §6.3.4 p.59-60(print)/p.64-65(PDF) */}
+
+**4. Grid charging only if we set it.**
+"By default this system prefers solar. If you want the battery topped up from the grid
+before outage-heavy evenings, that's a setting we enable deliberately — tell us and Kent
+configures it." (On the Kent M1, grid-charge ships **disabled** — enabling it is a
+conscious design choice.) {/* CITE: Q-38 §6.3.4 grid-charge default via workbook TP-88 (official) */}
+
+**5. After a long outage, let it recover.**
+"If a long cut runs the battery to its floor, let the system recharge it promptly — don't
+leave it flat for days, and don't switch the system off with an empty battery."
+[KNB-VAL-20 — the confirmed recharge window will be published; until then: promptly]
+
+## Battery-friendly habits (the card version)
+
+- Glance at the SOC now and then; know your evening number.
+- Report a battery alarm with a photo — don't power-cycle repeatedly.
+- Don't stack cartons against the pack or block its ventilation.
+- Leaving the house for weeks? Tell Kent — the right idle configuration exists for that.
+  {/* CITE: wake/idle functions per Q-37 §5.8 p.50(print)/p.54(PDF) + Q-38 §6.3.4 Activate Bat p.59(print)/p.64(PDF); KENT POLICY: configuration via Kent */}
+
+## What not to promise
+
+- **Fixed backup hours** — the load decides; give a lights-and-fans illustration instead.
+- **"It will never stop"** — protection floors exist precisely to stop it, briefly.
+- **A DIY settings tour** — thresholds are installer/Kent territory; the customer's control
+  is the phone call. {/* CITE: safety/authorized-only-actions */}
+
+## Common mistakes
+
+- Promising the nameplate kWh as usable every night, ignoring reserve floors.
+- Leaving grid-charge at default on an outage-first home without telling the customer the
+  battery may be empty when the first evening cut lands.
+- Explaining thresholds in percent-jargon instead of "it saves some for emergencies".
+
+## When to escalate
+
+<Escalate />
+
+## Related pages
+
+- [Not Charging / Not Discharging](/battery/not-charging-discharging)
+- [Backup Can & Can't](/handover/backup-can-and-cant)
+- [Display Walkthrough](/handover/display-walkthrough)

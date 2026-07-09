@@ -1,0 +1,69 @@
+---
+title: "Display Walkthrough"
+description: "The customer's tour of the on-device display — per platform, read-only, two minutes."
+---
+
+import { SITE_NAME } from '/snippets/site.mdx';
+import { Applicability } from '/snippets/applicability.mdx';
+import { Escalate } from '/snippets/escalation.mdx';
+
+The display is the customer's only dashboard — teach them to *read* it, never to *change*
+it. Give the tour for the platform on their wall.
+
+<Applicability labels={["Common"]} />
+
+<Frame caption="Reading the home screen energy flow — customer view — figure KNB-SVG-17">
+  <img src="/images/svg/knb-svg-17-display-walkthrough.svg" alt="Annotated customer view of the inverter home screen showing solar, battery, grid and load" />
+</Frame>
+
+## Kent M1 Hybrid Inverter — the LCD tour
+
+{/* CITE: Q-38 §6.1 keys p.51(print)/p.56(PDF); §6.1.2 interface flow p.53(print)/p.58(PDF); §6.2 statistics pages p.54(print)/p.59(PDF) */}
+
+- **The home screen** shows where power is flowing right now — solar, battery (with its
+  percentage), grid and home.
+- **Four keys** sit below: ESC, UP, DOWN, ENTER. Browsing with UP/DOWN walks the data
+  pages — solar, battery, grid, load (and generator where fitted) — all **read-only
+  viewing**.
+- **What to glance daily:** the battery percentage and that no alarm message is showing.
+- **If a code appears** (E-something): photograph the screen, note the time, call Kent.
+  Don't press through menus hunting for it — the photo is enough.
+
+## Kent G3 Hybrid Inverter — the HMI tour
+
+{/* CITE: Q-37 §4.1 p.36-37(print)/p.40-41(PDF) */}
+
+- **Three lights** above the screen: **POWER** (unit energised), **OPERATION** (running
+  normally), **ALARM** — the one that matters to you: red means photograph the screen and
+  call Kent.
+- **Four keys** navigate the read-only information screens — energy flow, battery
+  percentage, today's generation.
+- **The screen sleeps** to save itself; any key wakes it. A dark screen with the POWER light
+  on is normal, not a fault.
+
+## The three customer rules (both platforms)
+
+1. **Look, don't touch settings.** Everything behind a settings menu is installer/Kent
+   territory — the system is configured for this house already.
+   {/* CITE: safety/authorized-only-actions; KENT POLICY handover rule */}
+2. **An alarm is a photo + a call**, not a reason to flip breakers on and off. Repeated
+   power-cycling makes diagnosis slower.
+   {/* CITE: one-restart discipline per Q-37 §7 note p.72(print)/p.76(PDF) — restarts are the technician's step */}
+3. **Know your two numbers:** the battery percentage, and Kent's service number on the card.
+
+## Common mistakes
+
+- Touring the display with the screen asleep and calling it "broken" — wake it first, teach
+  the wake.
+- Teaching menu paths "in case" — customers remember exactly enough to get into trouble.
+- Skipping the ALARM-light meaning on the Kent G3 — the one light they truly need.
+
+## When to escalate
+
+<Escalate />
+
+## Related pages
+
+- [Explaining the System](/handover/explaining-the-system)
+- [Troubleshooting: Display Shows Wrong Flow](/troubleshooting/display-wrong-flow)
+- [Warranty-Safe Usage](/handover/warranty-safe-usage)

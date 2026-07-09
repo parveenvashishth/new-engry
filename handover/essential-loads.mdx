@@ -1,0 +1,77 @@
+---
+title: "Essential Loads"
+description: "Sorting the house into backup and grid-only — the essential sub-panel done right."
+---
+
+import { SITE_NAME } from '/snippets/site.mdx';
+import { Applicability } from '/snippets/applicability.mdx';
+import { Escalate } from '/snippets/escalation.mdx';
+
+Backup quality is decided in the DB, not the inverter: what you wire onto the essential
+panel is what the customer lives with at 9 pm in an outage.
+
+<Applicability labels={["Common"]} />
+
+<Warning>
+**For trained/authorized installers only.** Splitting circuits is live DB work — isolate
+per [Isolation & Shutdown](/safety/isolation-and-shutdown).
+</Warning>
+
+<Frame caption="Essential vs non-essential loads: what belongs on the Backup port — figure KNB-SVG-11">
+  <img src="/images/svg/essential-loads-split.svg" alt="Distribution board split into an essential backup panel and grid-only circuits" />
+</Frame>
+
+## The sorting rule
+
+**On the essential (backup) panel:** lights, fans, router/networking, TV, phone/laptop
+charging, the alarm/CCTV, one refrigerator *where the platform's motor-start capability
+covers it* — on the Kent M1 that means sizing to rated power only. [KNB-VAL-02]
+
+**Grid-only, always:** air conditioners, geysers/water heaters, ovens and induction, washing
+machines and dryers, large pumps, EV charging, welding-class anything.
+{/* CITE: sizing discipline per Q-38 §10 backup table p.83(print)/p.88(PDF); Q-37 §8 p.74(print)/p.78(PDF); workbook T7 */}
+
+The arithmetic: the essential panel's realistic simultaneous draw stays comfortably inside
+the platform's backup rating from [Backup Can & Can't](/handover/backup-can-and-cant) — with
+the evening's real usage in mind, not the nameplate fantasy.
+
+<Frame caption="A cleanly labelled essential sub-panel — photo KNB-PH-06">
+  <img src="/images/placeholder-pending.svg" alt="Site photo of a labelled essential loads distribution board" />
+</Frame>
+
+## Wiring discipline
+
+- The essential panel feeds from the **Backup port's own protected branch** per the platform
+  AC page — grid and backup circuits never share downstream wiring.
+  {/* CITE: m1/ac-wiring + g3/ac-wiring backup branch */}
+- **Label everything**: the panel ("BACKUP — ESSENTIAL LOADS"), each way, and the DO/DON'T
+  card on the door. The next electrician must understand it in ten seconds. 📷
+  {/* KENT POLICY: labelling per workbook T8 */}
+- On Kent G3 three-phase homes, spread the essentials across phases — one loaded phase hits
+  the per-phase ceiling first. {/* CITE: Q-37 §5.5.1 unbalanced note p.43-44(print)/p.47-48(PDF) */}
+
+## Prove it, then hand it over
+
+Run the **black-start test with the real essential panel**: grid breaker open, essentials
+ride through, heavy grid-only loads stay dead, clean return. Photograph the panel and the
+test. 📷 Then walk the customer through *which switches are backup* — it becomes their
+mental map. {/* CITE: workbook T8 black-start */}
+
+## Common mistakes
+
+- The whole house on backup "for now" — first outage, first overload trip.
+- Fridge plus AC on essentials because the customer insisted — put it in writing when you
+  refuse, or in the escalation when you can't.
+- Unlabelled split — the next AC installer taps the backup panel for the new 2-ton unit.
+- Essentials all on one phase of a Kent G3 — per-phase ceiling reached at half the promise.
+
+## When to escalate
+
+<Escalate />
+
+## Related pages
+
+- [Backup Can & Can't](/handover/backup-can-and-cant)
+- [Troubleshooting: Backup Not Working](/troubleshooting/backup-not-working)
+- [Kent M1 AC Wiring](/m1/ac-wiring)
+- [Kent G3 AC Wiring](/g3/ac-wiring)

@@ -1,0 +1,72 @@
+---
+title: "Hybrid की इलेक्ट्रिकल बेसिक्स"
+description: "Hybrid सिस्टम अलग तरह से क्यों 'काटता' है — वह mental model जो आपको सुरक्षित रखता है।"
+---
+
+import { SITE_NAME } from '/snippets/site.mdx';
+import { Applicability } from '/snippets/applicability-hi.mdx';
+import { Escalate } from '/snippets/escalation-hi.mdx';
+
+अगर आपने grid-tie या सादे UPS सिस्टम पर सीखा है, तो hybrid आपकी दो आदतें तोड़ता है। यह page
+उन्हें reset करता है।
+
+<Applicability labels={["Common"]} />
+
+## एक box, तीन sources
+
+Kent hybrid inverter **PV DC**, **battery DC** और **grid AC** — तीनों को एक enclosure में
+जोड़ता है, और एक **Backup port** को feed करता है जो बिजली कटने पर भी live रहता है। नतीजे:
+
+- **"Grid off" का मतलब dead नहीं।** Backup side battery और PV से AC बनाता रहता है — यही उसका
+  काम है। सिर्फ़ grid breaker नहीं, सारे sources isolate करें।
+- **PV को panel पर switch off नहीं किया जा सकता।** ज़रा-सी भी दिन की रोशनी = string voltage।
+  आप उसे isolate करते हैं, ज़ीरो कभी नहीं कर सकते।
+- **Battery DC low-voltage है, पर high-energy।** 51.2 V सूखी त्वचा से आम तौर पर shock नहीं
+  देगा; पर गिरे हुए spanner से सैकड़ों amp गुज़रना welding accident है। Battery के काम को HV
+  के काम जितनी ही इज़्ज़त दें। {/* CITE: Q-39 F1 pack family 51.2 V; discharge up to 188 A per pack */}
+
+## AC और DC के faults अलग बर्ताव करते हैं
+
+- AC arc हर zero-crossing पर ख़ुद बुझ जाता है; **DC arc नहीं बुझता** — वह तब तक टिकता है जब तक
+  gap बहुत बड़ा न हो या source हट न जाए। इसीलिए connectors load के नीचे कभी नहीं खुलते, और
+  इसीलिए Kent G3 manual DC switch चलाने से पहले string current **0.5 A से नीचे** माँगता है।
+  {/* CITE: Q-37 §3.6 p.23(print)/p.27(PDF) */}
+- DC पर reverse polarity कोई "phase swap" नहीं है — यह electronics को तुरंत नुकसान पहुँचा
+  सकती है। कुछ भी energize करने से पहले हर string और हर battery run पर polarity meter से जाँची
+  जाती है।
+  {/* CITE: Q-37 §5.2 Step 1 p.38(print)/p.42(PDF); Q-38 §5.3 PV requirements */}
+
+## Backfeed और Backup port
+
+Grid की supply **Grid port** पर और essential loads **Backup port** पर ही उतरने चाहिए — कभी
+अदला-बदली नहीं। Backup port पर grid voltage आना transfer stage को बर्बाद कर देता है।
+{/* CITE: workbook T8 check "Grid vs Backup port verification" (official basis); platform install pages give the terminal figures */}
+
+## बिजली कटने पर neutral और earth
+
+Backup operation में neutral-earth का रिश्ता platform ख़ुद manage करता है। RCD की tripping
+रोकने के लिए बाहर से N-E bond **कभी** जोड़-तोड़ न करें — यह Kent-guided procedure है, जिस पर
+OEM की लिखित पुष्टि pending है।
+
+<Warning>
+**Kent validation pending — field में configure न करें।** [KNB-VAL-04]
+दोनों platforms के backup N-E bond-relay behaviour और approved RCD scheme की लिखित पुष्टि
+चल रही है। जब तक यहाँ publish न हो: बाहर से N-E bonds कभी न जोड़ें, और outage test के दौरान
+N-E voltage कमीशनिंग checklist पर Kent की review के लिए record करें।
+</Warning>
+
+## आम गलतियाँ
+
+- Neon screwdriver से "dead" test करना — सही meter इस्तेमाल करें, पहले किसी known source पर
+  उसे prove करें।
+- यह मान लेना कि RCD DC side को बचाता है — standard RCDs AC devices हैं; DC faults के लिए
+  सिस्टम की अपनी protection का काम करना ज़रूरी है — इसीलिए earthing की जाँच मायने रखती है।
+
+## Escalate कब करें
+
+<Escalate />
+
+## संबंधित पेज
+
+- [Isolation और Shutdown](/hi/safety/isolation-and-shutdown)
+- [Earthing और Protection — ओवरव्यू](/hi/safety/earthing-and-protection)

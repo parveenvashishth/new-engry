@@ -1,0 +1,59 @@
+---
+title: "बारिश, धूल और मानसून"
+description: "भारतीय मौसम में Kent सिस्टम को निकालना: पानी का अनुशासन और धूल की routine।"
+---
+
+import { SITE_NAME } from '/snippets/site.mdx';
+import { Applicability } from '/snippets/applicability-hi.mdx';
+import { Escalate } from '/snippets/escalation-hi.mdx';
+
+North India की sites hybrid inverter को एक ही साल में लू की हवाएँ, construction की धूल और फिर
+मानसून के पानी की दीवार थमा देती हैं। यह page उसी से बचने की routine है।
+
+<Applicability labels={["Common", "Kent M1 Hybrid Inverter", "Kent G3 Hybrid Inverter"]} />
+
+## बारिश का अनुशासन
+
+- **Unit पर बारिश का कोई सीधा रास्ता नहीं।** Canopy, eave या overhang — IP66 के बावजूद। Ideal
+  जगह वह है जहाँ बारिश या बर्फ़ उस पर गिरे ही नहीं।
+  {/* CITE: Q-37 §3.1 p.14(print)/p.18(PDF); Q-38 §4 p.21(print)/p.25(PDF) */}
+- **पानी cables के सहारे चलता है।** हर नीचे की entry पर drip loop; conduits ऊपर से sealed —
+  पूरा तरीक़ा [Glands और पानी की ट्रैकिंग](/hi/environment/glands-and-water-tracking) पर है।
+- **मौसम की पहली बड़ी बारिश के बाद** gaskets, glands और किसी भी पानी के निशान पर एक तेज़ नज़र —
+  समस्या तब पकड़ में आती है जब वह अभी सिर्फ़ cosmetic है।
+
+## धूल की routine
+
+धूल को नुकसान पहुँचाने के लिए enclosure के अंदर जाने की ज़रूरत नहीं — जमी हुई परत वाला
+heatsink IP के मायने रखने से बहुत पहले अपनी cooling खो देता है।
+
+| Platform | Routine | Source |
+|---|---|---|
+| Kent M1 | Radiator vents **हर 6 महीने** साफ़; connections की जाँच 6-महीने पर; sealing की जाँच सालाना; DC switch को साल में ~10 बार चला कर exercise करें | {/* CITE: Q-38 §9.4 routine table p.76(print)/p.81(PDF) */} Q-38 maintenance schedule |
+| Kent G3 | नियमित servicing की ज़रूरत नहीं; heatsink को **soft brush** से साफ़ करें, screen/LEDs को कपड़े से — **solvents, abrasives या corrosives कभी नहीं** | {/* CITE: Q-37 §6 p.67(print)/p.71(PDF) */} Q-37 maintenance section |
+
+सफ़ाई **गर्मी से पहले** schedule करें — pre-heat, post-failure नहीं।
+
+## Install की timing मौसम के हिसाब से
+
+- ख़राब मौसम के आसार में wiring compartment खुला न छोड़ें; काम के बीच बारिश शुरू हो तो seal
+  करें और रुकें।
+- Battery packs mounting के ठीक पहले तक indoor रहें; storage के नियम (SOC और temperature)
+  battery pages पर हैं।
+
+## आम गलतियाँ
+
+- Point-blank compressed air जो धूल को gasket seams के **अंदर** धकेल दे — पहले soft brush,
+  हवा हो भी तो दूरी से।
+- "Overhang ज़्यादातर ढक लेता है" — 'ज़्यादातर' का मतलब है schedule से आता मानसूनी leak।
+- Display को thinner से साफ़ करना — Kent G3 पर solvents साफ़ मना हैं।
+  {/* CITE: Q-37 §6 p.67(print)/p.71(PDF) */}
+
+## Escalate कब करें
+
+<Escalate />
+
+## संबंधित पेज
+
+- [IP66 — मतलब और सीमाएँ](/hi/environment/ip66-meaning-and-limits)
+- [Glands और पानी की ट्रैकिंग](/hi/environment/glands-and-water-tracking)

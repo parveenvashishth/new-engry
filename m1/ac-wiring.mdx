@@ -1,0 +1,110 @@
+---
+title: "Kent M1 AC Wiring"
+description: "GRID, GEN and BACKUP connections: cables, the 1.2 N·m torque, breakers, and the grid-input sizing trap."
+---
+
+import { SITE_NAME } from '/snippets/site.mdx';
+import { Applicability } from '/snippets/applicability.mdx';
+import { Escalate } from '/snippets/escalation.mdx';
+
+The Kent M1 has three AC connections — GRID, GEN and BACKUP — with L/N/PE marked inside each
+connector. This page gives the cables, torque, breakers and the one sizing rule installers
+most often get wrong.
+
+<Applicability labels={["Kent M1 Hybrid Inverter"]} />
+
+<Warning>
+**For trained/authorized installers only.** Verify all AC sources isolated and proven dead
+before touching terminals — see [Isolation & Shutdown](/safety/isolation-and-shutdown).
+</Warning>
+
+## Before you start
+
+- Grid and backup runs identified, labelled at both ends, and kept separate — the backup
+  loads panel is never electrically tied to the main panel.
+  {/* CITE: Q-38 §5.4 L/N/PE markings p.32(print)/p.36(PDF); workbook TP-19 */}
+- Every inverter gets its **own AC protection switch** — never shared, and **no load may sit
+  between the inverter and its AC breaker**.
+  {/* CITE: Q-38 §5.4 p.32(print)/p.36(PDF) */}
+
+## Cables and torque
+
+<Frame caption="Kent M1 AC grid and backup terminals — figure KNB-M1-CR-06">
+  <img src="/images/m1/ac-terminals.png" alt="Kent M1 GRID, GEN and BACKUP connectors with L/N/PE terminals" />
+</Frame>
+
+{/* CITE: Q-38 §5.4 cable/torque table p.33(print)/p.37(PDF); cable OD figure p.34(print)/p.38(PDF) */}
+
+| Port | Kent M1 3KW | Kent M1 5KW / 6KW | Torque |
+|---|---|---|---|
+| GRID | 6 mm² (10 AWG) | 10 mm² (8 AWG) | **1.2 N·m** |
+| GEN | 6 mm² | 6 mm² | **1.2 N·m** |
+| BACKUP | 4 mm² (12 AWG) | 6 mm² | **1.2 N·m** |
+
+Cable OD range: GRID Φ11–16 mm (3 kW) / Φ13–18 mm (5–6 kW); GEN and BACKUP Φ10–15 mm.
+Strip to the connector gauge, land the full core — no exposed copper outside the terminal,
+no strands left out (terminal heating destroys inverters).
+{/* CITE: Q-38 §5.4 warning p.33(print)/p.37(PDF) */}
+
+<Warning>
+**1.2 N·m is this platform's AC torque.** It is deliberately low — these are compact
+connectors. Crews coming from other Kent platforms must not carry their torque habit here;
+see the [Mixed-Fleet Cheat Card](/mixed-fleet/cheat-card).
+{/* CITE: Q-38 §5.4 torque table p.33(print)/p.37(PDF) */}
+</Warning>
+
+**Order:** connect the **GRID and GEN PE first**, then L and N. The BACKUP PE must be
+grounded — see [Earthing & RCD](/m1/earthing-and-rcd). Seal every AC connector's waterproof
+cover after wiring. {/* CITE: Q-38 §5.4 notice p.34(print)/p.38(PDF) */}
+
+## The grid-input sizing trap
+
+Grid-side cable and breaker are sized to the **input** figure, not the output rating: the
+grid also charges the battery, so grid-side apparent power reaches **6000 VA (3 kW)** and
+**10000 VA (5–6 kW)** with max input current **27.3 A (3 kW)** and **43 A (5 and 6 kW)**.
+Sizing from "5 kW output" undersizes a 5 kW site by almost half.
+{/* CITE: Q-38 §10 grid input rows + remark [2] p.82-84(print)/p.87-89(PDF); workbook TP-62 */}
+
+## Breaker schedule
+
+<Frame caption="Kent M1 recommended breaker ratings — figure KNB-M1-CR-12">
+  <img src="/images/m1/breaker-table.png" alt="Kent M1 breaker table for grid, backup, PV and battery" />
+</Frame>
+
+{/* CITE: Q-38 §5.7 breaker table p.48(print)/p.53(PDF) */}
+
+| Breaker | Kent M1 3KW | Kent M1 5KW | Kent M1 6KW |
+|---|---|---|---|
+| Grid AC | ≥ 40 A / ≥ 230 V | ≥ 63 A / ≥ 230 V | ≥ 63 A / ≥ 230 V |
+| Backup AC | ≥ 40 A class, sized to actual backup load | same | same |
+| PV DC | ≥ 32 A / ≥ 500 V | same | same |
+| Battery DC (mandatory) | ≥ 90 A / ≥ 60 V | ≥ 160 A / ≥ 60 V | ≥ 180 A / ≥ 60 V |
+
+## Backup honesty
+
+Backup output is per-model: **15 / 25 / 30 A max** and 3300 / 5500 / 6600 VA. Size the
+essential-loads panel to the model figure.
+{/* CITE: Q-38 §10 backup port p.83(print)/p.88(PDF) */}
+
+<Warning>
+**Pending Kent validation — do not configure in the field.** [KNB-VAL-02]
+Backup surge capacity for Kent M1 is under confirmation. Until published here, size backup
+loads to rated power only (3300 / 5500 / 6600 VA) and do not promise motor-start headroom.
+</Warning>
+
+## Common mistakes
+
+- Grid supply landed on the BACKUP port — this destroys the internal transfer switch.
+- Grid cable and breaker sized to output kW instead of the 27.3 / 43 A input figures.
+- A shared "solar breaker" feeding two inverters.
+- Over-torqued AC connectors cracked at 4+ N·m by habit from other platforms.
+
+## When to escalate
+
+<Escalate />
+
+## Related pages
+
+- [Kent M1 Earthing & RCD](/m1/earthing-and-rcd)
+- [Kent M1 GEN Port](/m1/gen-port)
+- [Mixed-Fleet Cheat Card](/mixed-fleet/cheat-card)

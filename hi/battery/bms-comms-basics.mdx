@@ -1,0 +1,91 @@
+---
+title: "BMS Comms की बेसिक्स"
+description: "Closed-loop CAN comms: inverter को क्या दिखाना ही है, CAN बनाम RS485, और pin के facts।"
+---
+
+import { SITE_NAME } from '/snippets/site.mdx';
+import { Applicability } from '/snippets/applicability-hi.mdx';
+import { Escalate } from '/snippets/escalation-hi.mdx';
+
+बिना live BMS comms के lithium bank एक अंधा चलता सिस्टम है। यह page बताता है कि "closed loop"
+का मतलब क्या है, display पर उसे कैसे पहचानें, और इसके पीछे के pin facts।
+
+<Applicability labels={["Common", "Kent Lithium Battery"]} />
+
+## Lithium के लिए closed loop अनिवार्य है
+
+<Frame caption="Closed-loop BMS: inverter पर क्या दिखना ज़रूरी है — figure KNB-SVG-14">
+  <img src="/images/svg/knb-svg-14-closed-loop-bms.svg" alt="BMS communication link से आती battery का live SOC और model दिखाती inverter display" />
+</Frame>
+
+**Closed loop** = inverter comm cable से battery के BMS का live data पढ़ता है — state of
+charge, limits, temperatures — और charging को pack की बताई सीमाओं में manage करता है।
+**Open loop** = inverter सिर्फ़ DC voltage देखता है और बाक़ी सब अंदाज़े से चलाता है।
+
+- Kent की lithium installation पर closed loop ही **इकलौती** मंज़ूर हालत है: display पर
+  **battery का model और live SOC %, जो update होता रहे** — दिखना ही चाहिए। Voltage-only
+  चलाना lead-acid banks के लिए reserved है।
+  {/* CITE: workbook TP-31 (official); handshake pass condition per workbook T8 */}
+- SOC ग़ायब है, अटका है, या voltage ठीक दिखते हुए 0 % पढ़ रहा है — तो comm link down है —
+  किसी भी setting को छूने से पहले [बैटरी Comm केबल की जाँच](/hi/battery/cable-checks) पर
+  जाएँ। {/* CITE: workbook T9 battery-comm flow */}
+
+## CAN बनाम RS485 — कौन-सा link चल रहा है
+
+- **दोनों Kent platforms पर lithium का link CAN है।** Kent Lithium Battery inverter के BMS
+  port से CAN में बात करती है।
+  {/* CITE: Q-37 §3.10.3.1 p.29(print)/p.33(PDF); Q-38 §10 battery communication p.82(print)/p.87(PDF); Q-39 */}
+- **RS485 उसी RJ45 port पर alternative battery interface की तरह मौजूद है** — उन battery
+  types के लिए जो उसे इस्तेमाल करती हैं — यह Kent Lithium Battery का link नहीं है।
+  {/* CITE: Q-37 §3.10.3 RS485 note p.29(print)/p.33(PDF) */}
+- Lead-acid banks कोई data link इस्तेमाल नहीं करते: inverter उन्हें voltage से manage करता है,
+  Kent M1 पर PT1000 temperature sensor के साथ — देखें
+  [Kent M1 Battery Wiring](/m1/battery-wiring)।
+  {/* CITE: Q-38 §5.6.3 p.45(print)/p.50(PDF) */}
+
+## Pin facts (दोनों inverters पर एक जैसे)
+
+दोनों Kent inverters अपना BMS RJ45 port एक ही तरह define करते हैं (EIA/TIA 568B):
+**CAN-H pin 4 पर, CAN-L pin 5 पर**; RS485 का alternative **A = pin 6, B = pin 3** पर बैठता है।
+{/* CITE: Q-37 §3.10.3 p.29(print)/p.33(PDF); Q-38 §5.6.2.4 p.45(print)/p.49(PDF) */}
+
+**Kent battery का RJ45 उसका उल्टा (mirror) है** — CAN-L pin 4 पर, CAN-H pin 5 पर — ठीक इसी
+वजह से labelled crossover comm cable बनी है। पूरा नियम, pin card और field fallback
+[बैटरी Comm केबल की जाँच](/hi/battery/cable-checks) पर हैं।
+{/* CITE: Q-39 Kent F1 spec pack; workbook TP-98/C-21 */}
+
+<Note>
+दोनों source manuals pin-sequence mismatch के लिए एक ही निर्देश देते हैं: connect करने से
+**पहले** दोनों सिरों की pin definitions जाँचें, और अलग निकलें तो एक सिरे का RJ45 काटकर match
+करने के लिए re-terminate करें। Kent pairing पर यह जाँच हमेशा इसी नतीजे पर पहुँचती है:
+labelled Kent crossover cable इस्तेमाल करें।
+{/* CITE: Q-37 §3.10.3 note p.29(print)/p.33(PDF); Q-38 §5.6.2.4 via workbook TP-98 (official) */}
+</Note>
+
+## Link कहाँ लगता है
+
+- **Kent G3:** CAN cable **COM1 या COM2** से अंदर जाती है और **BMS RJ45** पर उतरती है —
+  routing और glanding [Kent G3 Battery Wiring](/g3/battery-wiring) के हिसाब से।
+  {/* CITE: Q-37 §3.10.3.1 p.29(print)/p.33(PDF) */}
+- **Kent M1:** BMS RJ45 comm interface पर है — routing
+  [Kent M1 Comms & Datalogger](/m1/comms-and-datalogger) के हिसाब से।
+  {/* CITE: Q-38 §5.6.2.4 p.45(print)/p.49(PDF) */}
+- **Multi-pack banks:** packs आपस में parallel होते हैं; **एक master pack का CAN port** पूरे
+  bank को inverter तक ले जाता है। {/* CITE: Q-39; workbook TP-100 */}
+
+## आम गलतियाँ
+
+- Cable वाले comm fault के लिए menu settings खँगालना — cable पहले, हमेशा।
+- "Battery voltage दिख रहा है" को "comms ठीक है" पढ़ना — voltage analog है; comms वो SOC है।
+- Multi-port comm strip पर battery link ग़लत RJ45 में लगाना — label करें और trace करें।
+- एक बार की SOC reading को handshake मान लेना — उसे **update** होना चाहिए।
+
+## Escalate कब करें
+
+<Escalate />
+
+## संबंधित पेज
+
+- [बैटरी Comm केबल की जाँच](/hi/battery/cable-checks)
+- [SOC Mismatch](/hi/battery/soc-mismatch)
+- [Troubleshooting: Comm Fault](/hi/troubleshooting/comm-fault)

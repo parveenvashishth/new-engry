@@ -1,0 +1,84 @@
+---
+title: "CT की दिशा और जगह"
+description: "Kent का universal नियम: grid connection point पर, arrow grid की तरफ़ — फिर उसे live साबित करें।"
+---
+
+import { SITE_NAME } from '/snippets/site.mdx';
+import { Applicability } from '/snippets/applicability-hi.mdx';
+import { Escalate } from '/snippets/escalation-hi.mdx';
+
+दो फ़ैसले — CT कहाँ बैठे और उसका arrow किस तरफ़ हो — इस पूरी site की बाकी हर चीज़ से ज़्यादा
+hybrid की गड़बड़ियाँ पैदा करते हैं। दोनों का एक-एक Kent जवाब है।
+
+<Applicability labels={["Common"]} />
+
+<Warning>
+**सिर्फ़ trained/authorized installers के लिए।** Clamp करने से पहले AC conductor isolate करें।
+{/* CITE: Q-37 §3.9 caution p.26(print)/p.30(PDF) */}
+</Warning>
+
+## जगह: grid connection point
+
+<Frame caption="CT दिशा का नियम: CT पर बना arrow हमेशा GRID की तरफ़ — figure KNB-SVG-01">
+  <img src="/images/svg/ct-arrow-to-grid.svg" alt="Main incomer पर grid के live conductor पर clamp हुआ CT, arrow grid की तरफ़" />
+</Frame>
+
+CT **grid connection point (main incomer) पर live conductor** के गिर्द clamp होता है — वही
+एक जगह जहाँ उसे site का पूरा import और export दिखता है। किसी load branch या sub-circuit पर
+उसे सिर्फ़ एक टुकड़ा दिखता है, और उस पर बना हर control फ़ैसला ग़लत होता है।
+{/* CITE: Q-37 §3.9.1 p.26(print)/p.30(PDF); Q-38 §5.6.1.1 grid main L p.37(print)/p.41(PDF); workbook TP-36 */}
+
+## दिशा: arrow grid की तरफ़ — Kent का universal नियम
+
+**दोनों** Kent platforms पर CT पर छपा arrow **grid की तरफ़** इशारा करता है। Kent G3 का source
+manual दाँव साफ़ बताता है: ग़लत दिशा में लगा हो तो hybrid ठीक से काम नहीं कर सकता।
+{/* CITE: Q-37 §3.9.1 p.26(print)/p.30(PDF) + fig 3.19 note p.31(print)/p.35(PDF); Q-38 §5.6.1.1 figure-verified p.37(print)/p.41(PDF); workbook TP-37/C-01 resolution */}
+
+<Warning>
+**दूसरे brands या videos से याद किए arrow नियमों पर भरोसा न करें** — market में arrow की
+conventions अलग-अलग हैं, और "arrow to load" वाली सीखें भी घूम रही हैं। Kent सिस्टम पर नियम
+है arrow-to-grid, जो दोनों Kent source manuals में छपा है — और उसके बाद हमेशा नीचे वाला live
+test आता है।
+{/* CITE: workbook C-01 (resolved) / T7 mistakes bank */}
+</Warning>
+
+## Live साबित करें — convention-proof test
+
+दिशाओं पर बहस हो सकती है; import पर नहीं। कमीशनिंग पर (और CT के किसी भी rework के बाद):
+
+1. Grid **ON**, PV **OFF** → display को **import** दिखाना चाहिए।
+2. कोई भारी load step करें → grid का आँकड़ा उसी के साथ, सही sign से बढ़े।
+3. Kent G3: हर phase के लिए दोहराएँ। 📷
+
+पूरी procedure: [Energy-Flow टेस्ट](/hi/ct-meter/energy-flow-test)।
+{/* CITE: workbook T8 CT-sanity check; TP-37 live-test rule */}
+
+## Software की direction settings — पहले physical
+
+दोनों platforms के menus में CT-orientation का item है। Kent का नियम: **पहले physical
+installation ठीक करें**; software setting सच बताती है, miswire की मरम्मत नहीं करती।
+
+- **Kent M1:** LCD Advanced में *Meter CT orientation (towards the grid)* है।
+  {/* CITE: Q-38 §6.3.7 p.65(print)/p.70(PDF) */}
+- **Kent G3:** Quick Setting की CT direction — सही लगा हुआ = *Forward*; *Reversal* सिर्फ़ उस
+  CT को सुधारने के लिए है जो physically उल्टा है और अभी re-clamp नहीं हो सकता।
+  {/* CITE: Q-37 §5.13.1 p.57(print)/p.61(PDF) */}
+
+## आम गलतियाँ
+
+- CT sub-circuit पर "क्योंकि main तक पहुँचना मुश्किल था" — control logic अंधी हो जाती है।
+- Arrow किसी याद किए video से set, Kent के figure से नहीं — और फिर कभी live-test नहीं।
+- Reading "ठीक" करने के लिए *Reversal* चुनना, जबकि असली गड़बड़ जगह थी, दिशा नहीं।
+- तीन CTs दिशा में सही पर phases में अदले-बदले — वह failure mode
+  [Meter और Phase मैचिंग](/hi/ct-meter/meter-phase-matching) पर है।
+
+## Escalate कब करें
+
+<Escalate />
+
+## संबंधित पेज
+
+- [Energy-Flow टेस्ट](/hi/ct-meter/energy-flow-test)
+- [गलत CT के लक्षण](/hi/ct-meter/wrong-ct-symptoms)
+- [Kent M1 CT & Meter](/m1/ct-and-meter)
+- [Kent G3 CT & Meter](/g3/ct-and-meter)

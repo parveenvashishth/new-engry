@@ -1,0 +1,102 @@
+---
+title: "Quiz — Battery & BMS"
+description: "10 questions on the Battery & BMS group. Answer key with citations at the end."
+---
+
+import { Applicability } from '/snippets/applicability.mdx';
+
+Ten questions from the [Battery & BMS](/battery/bms-comms-basics) group. Attempt all ten before
+checking the key. Suggested pass mark: **8/10**.
+
+<Applicability labels={["Kent Lithium Battery", "Kent M1 Hybrid Inverter", "Kent G3 Hybrid Inverter"]} />
+
+## Questions
+
+**1.** The Kent Lithium Battery-to-inverter comm cable is:
+
+- A. A straight-through RJ45 patch lead
+- B. The labelled Kent crossover cable — CAN pins 4/5 are reversed between pack and inverter
+- C. Any CAT5 cable under 3 m
+- D. A USB-A to RJ45 adapter lead
+
+**2.** The LV battery voltage window both platforms accept is:
+
+- A. 12–24 V DC
+- B. 24–48 V DC
+- C. 40–60 V DC
+- D. 80–120 V DC
+
+**3.** BMS communication between the Kent Lithium Battery and the inverter runs over:
+
+- A. RS232
+- B. WiFi
+- C. Zigbee
+- D. CAN
+
+**4.** Which comm cable may be used between pack and inverter?
+
+- A. Any tested straight cable
+- B. A field-crimped cable to the printed pinout
+- C. Only the labelled Kent F1 comm cable
+- D. The datalogger pigtail
+
+**5.** A dormant pack after deep discharge is woken by:
+
+- A. Jump-charging from a bench supply
+- B. The inverter's official function only — Kent G3 Battery Wakeup switch / Kent M1 Activate Bat
+- C. Briefly shorting the terminals
+- D. Holding the pack button 30 s
+
+**6.** Wake-up voltage values printed in manual text should be:
+
+- A. Keyed in exactly as printed
+- B. Rounded to the nearest volt
+- C. Never keyed in — use the Battery Wakeup switch only and leave factory values
+- D. Used only on the Kent M1
+
+**7.** For storage, the pack SOC band is:
+
+- A. 0–10 % — empty is safest
+- B. 30–60 % SOC
+- C. Always 100 %
+- D. Any SOC below 80 %
+
+**8.** The Kent G3 **Battery Healing** function:
+
+- A. Charges the battery to 100 % from the grid without allowing discharge, restoring SOC accuracy
+- B. Balances cells by discharging to empty
+- C. Replaces faulty BMS firmware
+- D. Runs a capacity test monthly
+
+**9.** Lifting or moving a pack by its cables or terminals is:
+
+- A. Fine for short moves
+- B. Fine with two people
+- C. Never acceptable
+- D. Required to avoid casing damage
+
+**10.** End-of-life battery disposal follows:
+
+- A. General site waste rules
+- B. The customer's discretion
+- C. The battery disposal rules — never general waste
+- D. Burial per local practice
+
+## Answer key
+
+1. **B** {/* CITE: Q-37 §3.10.3 BMS pin definition p.29(print)/p.33(PDF); Q-38 §5.6.2.4 p.45(print)/p.49(PDF); crossover rule CONFIRMED per KNB-VAL-05 (TP-98) */}
+2. **C** {/* CITE: Q-37 §8 battery p.73(print)/p.77(PDF); Q-38 §10 p.82(print)/p.87(PDF) */}
+3. **D** {/* CITE: Q-38 §10 battery communication p.82(print)/p.87(PDF); Q-37 §3.10.3.1 p.29(print)/p.33(PDF) */}
+4. **C** {/* CITE: KNB-VAL-05 — use only the labelled Kent F1 comm cable; cable-kit contents under confirmation */}
+5. **B** {/* CITE: KNB-VAL-21 — official wake function only; Q-37 §5.8 p.50(print)/p.54(PDF); Q-38 §6.3.4 Activate Bat p.59(print)/p.64(PDF) */}
+6. **C** {/* CITE: KNB-VAL-18 — manual wake-up range inconsistent with the 40–60 V window (documentation errata); switch only */}
+7. **B** {/* CITE: Q-38 §4.1 storage p.18(print)/p.22(PDF) — 30–60 % band (confirmed per KNB-VAL-20) */}
+8. **A** {/* CITE: Q-37 §5.8 p.50(print)/p.54(PDF) — Battery Healing */}
+9. **C** {/* CITE: Q-38 §4.1 handling p.18(print)/p.22(PDF) */}
+10. **C** {/* CITE: Q-38 §2.8 battery disposal rules p.12(print)/p.16(PDF) */}
+
+## Related pages
+
+- [BMS & Comms Basics](/battery/bms-comms-basics)
+- [Cable Checks](/battery/cable-checks)
+- [Battery Safety](/battery/safety)

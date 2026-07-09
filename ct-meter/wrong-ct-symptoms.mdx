@@ -1,0 +1,69 @@
+---
+title: "Wrong-CT Symptoms"
+description: "The symptom catalogue of a bad CT install — what each reading pattern means and the fix order."
+---
+
+import { SITE_NAME } from '/snippets/site.mdx';
+import { Applicability } from '/snippets/applicability.mdx';
+import { Escalate } from '/snippets/escalation.mdx';
+
+A wrong CT rarely announces itself — it makes the *system* look broken. This page maps each
+reading pattern back to the clamp.
+
+<Applicability labels={["Common"]} />
+
+## The symptom map
+
+| What you see | What it means | Fix |
+|---|---|---|
+| Import/export **signs flipped**; battery discharging to the grid | CT reversed, or on the wrong conductor | Physical direction per [Direction & Location](/ct-meter/direction-and-location); re-run the live test |
+| Load reads **0 W** with loads clearly on | CT clamped around live **and** neutral — fields cancel | Re-clamp on the live only {/* CITE: workbook TP-38/T7 */} |
+| Power **wrong by a large factor** | CT ratio setting doesn't match the clamp | Set the ratio exactly per the shipped CT nameplate [KNB-VAL-08] {/* CITE: workbook TP-39; C-16 handling */} |
+| **Fast power fluctuation** with steady loads | CT direction wrong — the control loop is chasing itself | Verify arrow-to-grid, then the live test {/* CITE: Q-37 §9 FAQ p.85(print)/p.89(PDF) */} |
+| One phase **imports while another discharges** | CT-to-phase mismatch (three-phase) | Re-map per [Meter & Phase Matching](/ct-meter/meter-phase-matching) {/* CITE: workbook T7 */} |
+| **Phantom import/export**, noisy small readings | Extended or damaged CT lead picking up noise | Restore the design lead; no extensions [KNB-VAL-23] {/* CITE: workbook TP-40 */} |
+| Export logic dead, grid figures frozen | CT lead open-circuit or unseated at the terminal block | Continuity + reseat per the platform CT page |
+
+## What the display says
+
+The platforms flag CT trouble differently — read your platform's signal:
+
+- **Kent M1:** the LCD raises **E106 (Meter or CT abnormal)** — check direction, phase and
+  cable continuity — and **E107 (Meter or CT reverse connection)** — check the CT wiring.
+  An anti-backflow breach (often CT-rooted) raises **E105**.
+  {/* CITE: Q-38 §9.5 p.78(print)/p.83(PDF) */}
+- **Kent G3:** there is no dedicated CT alarm for a reversed clamp — the tell is the
+  **fast-fluctuating power** pattern above and wrong flow on the screen; the source manual's
+  FAQ sends you straight to the CT arrow.
+  {/* CITE: Q-37 §9 FAQ Q4 p.85(print)/p.89(PDF) */}
+
+## The fix order — physical, then settings, then re-test
+
+1. **Location** — grid connection point, live conductor only.
+2. **Direction** — arrow toward the grid.
+3. **Phase mapping** (Kent G3) — CT, conductor and terminals all matching.
+4. **Ratio** — exactly the shipped CT's nameplate. [KNB-VAL-08]
+5. Only now touch orientation settings (M1 *Meter CT orientation* / G3 *Forward–Reversal*),
+   and only to state the physical truth.
+   {/* CITE: Q-38 §6.3.7 p.65(print)/p.70(PDF); Q-37 §5.13.1 p.57(print)/p.61(PDF) */}
+6. **Re-run the [Energy-Flow Test](/ct-meter/energy-flow-test)** — a CT fix without the live
+   test is a guess.
+
+## Common mistakes
+
+- "Fixing" a reversed clamp with the Reversal setting when the clamp is right there —
+  physical first; software direction is for CTs that genuinely cannot be re-clamped now.
+- Swapping settings for an hour when the load reads 0 W — that one is always the L+N clamp.
+- Declaring the CT fine because the sign is right at noon — with PV masking import, the sign
+  proves nothing; test grid-on/PV-off.
+- Blaming the battery for "discharging to grid at night" — flipped CT, nine times in ten.
+
+## When to escalate
+
+<Escalate />
+
+## Related pages
+
+- [Energy-Flow Test](/ct-meter/energy-flow-test)
+- [Troubleshooting: Zero Export Failing](/troubleshooting/zero-export-failing)
+- [Troubleshooting: Display Shows Wrong Flow](/troubleshooting/display-wrong-flow)

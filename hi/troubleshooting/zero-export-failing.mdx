@@ -1,0 +1,65 @@
+---
+title: "Zero Export फेल हो रहा है"
+description: "Limit के बावजूद utility meter पर export — triage flow।"
+---
+
+import { SITE_NAME } from '/snippets/site.mdx';
+import { Applicability } from '/snippets/applicability-hi.mdx';
+import { Escalate } from '/snippets/escalation-hi.mdx';
+
+**लक्षण:** zero या limited export के लिए configure हुई site पर utility meter export दिखाता है
+(या DISCOM का notice आ जाता है)।
+
+<Applicability labels={["Common"]} />
+
+<Warning>
+**सिर्फ़ trained/authorized installers के लिए।** Export की settings partner-gated menus के
+पीछे बैठती हैं और compliance के नतीजे रखती हैं।
+</Warning>
+
+## सबसे पहले जाँचें
+
+1. **Trace की shape: spikes या sustained?** Load steps पर पल-भर के blips control loop की
+   physics हैं; **sustained** export ही fault है। {/* CITE: workbook T9 export flow; expectation per ct-meter/zero-export-concept */}
+2. **CT का live test** — grid on, PV off पर import दिखना चाहिए। उल्टा या ग़लत जगह लगा CT #1
+   कारण है। {/* CITE: workbook T7/T9 */}
+3. **Site पर कोई third-party grid-tie inverter?** हाँ, तो उसकी generation Kent hybrid के
+   control से बाहर है — यह expectation का मामला है, settings का नहीं।
+   {/* KENT POLICY: retrofit expectation per workbook TP-44 */}
+
+## कारण
+
+| कारण | कैसे confirm करें | Fix |
+|---|---|---|
+| CT reversed / ग़लत जगह / ग़लत phase | [Energy-Flow टेस्ट](/hi/ct-meter/energy-flow-test) fail | [गलत CT के लक्षण](/hi/ct-meter/wrong-ct-symptoms) से physical fix, फिर दोबारा witness |
+| Export settings अधूरी | Platform page के मुक़ाबले settings का audit | **Kent M1:** zero-export की मंशा हो तो *Solar Sell* OFF; *Max sell power* / *Sell offset* design के हिसाब से [KNB-VAL-07 — witness अनिवार्य] · **Kent G3:** *Allow Export* design के हिसाब से; जहाँ feed-in नहीं वहाँ **Max export power = 0**; बची export मारने को छोटी negative *Export calibration* {/* CITE: Q-38 §6.3.3 p.57-58(print)/p.62-63(PDF); Q-37 §5.13.3 Step 3 p.62(print)/p.66(PDF) + §5.5.1 p.44(print)/p.48(PDF) */} |
+| बची-खुची trickle export | High PV पर छोटा steady export | **Kent G3:** छोटी negative *Export calibration* से पीछे खींचें — true-zero का manual-anchored तरीक़ा {/* CITE: Q-37 §5.5.1 p.44(print)/p.48(PDF) */} · **Kent M1:** *Sell offset* metering error की भरपाई करता है {/* CITE: Q-38 §6.3.3 p.58(print)/p.63(PDF) */} |
+| Ratio ग़लत — limit ग़लत numbers पर enforce | Power के आँकड़े बड़े factor से off | Ratio ठीक shipped CT की nameplate के हिसाब से [KNB-VAL-08] |
+| AC-coupled third-party GT inverter | Site survey; Kent unit curtailed होते हुए भी export जारी | Physics है, configuration नहीं — उम्मीदें reset करें, compliance design के लिए Kent को शामिल करें {/* KENT POLICY per workbook TP-44 */} |
+| Blips को failure पढ़ लिया | Trace में सिर्फ़ load steps पर spikes, कोई sustained export नहीं | [Zero Export — कॉन्सेप्ट](/hi/ct-meter/zero-export-concept) से समझाएँ; battery का सोखना इन्हें और छोटा करता है |
+
+**Kent M1** पर anti-backflow breach LCD पर **E105** भी उठाता है — उसे इसी page का flow मानें,
+alarm आपका timestamp है।
+{/* CITE: Q-38 §9.5 E105 p.78(print)/p.83(PDF) */}
+
+## ठीक से बंद करें
+
+Zero-export का fix **utility meter के सामने witness test** पर ख़त्म होता है — PV high, load
+कम से कम, limit से ऊपर कोई sustained export नहीं — photo record में। 📷
+{/* CITE: workbook T8 zero-export witness */}
+
+## Escalate करें जब
+
+- CT proven और settings verified होने के बाद भी sustained export बना रहे — settings snapshot
+  और export trace Kent service को जाते हैं।
+- कोई **DISCOM विवाद** खुला हो — कमीशनिंग record और witness सबूतों के साथ Kent को escalate
+  करें; compliance का जवाब Kent से चलता है, इंस्टॉलर से नहीं।
+  {/* KENT POLICY: DISCOM handling per workbook T9 */}
+
+<Escalate />
+
+## संबंधित पेज
+
+- [Zero Export — कॉन्सेप्ट](/hi/ct-meter/zero-export-concept)
+- [Energy-Flow टेस्ट](/hi/ct-meter/energy-flow-test)
+- [गलत CT के लक्षण](/hi/ct-meter/wrong-ct-symptoms)

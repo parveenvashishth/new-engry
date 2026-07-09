@@ -1,0 +1,59 @@
+---
+title: "Rain, Dust & Monsoon"
+description: "Getting Kent systems through Indian weather: water discipline and dust routine."
+---
+
+import { SITE_NAME } from '/snippets/site.mdx';
+import { Applicability } from '/snippets/applicability.mdx';
+import { Escalate } from '/snippets/escalation.mdx';
+
+North Indian sites hand a hybrid inverter loo winds, construction dust and then a wall of
+monsoon water — in one year. This page is the survival routine.
+
+<Applicability labels={["Common", "Kent M1 Hybrid Inverter", "Kent G3 Hybrid Inverter"]} />
+
+## Rain discipline
+
+- **No direct rain path onto the unit.** Canopy, eave or overhang — even for IP66. The ideal
+  location keeps rain and snow from landing on it at all.
+  {/* CITE: Q-37 §3.1 p.14(print)/p.18(PDF); Q-38 §4 p.21(print)/p.25(PDF) */}
+- **Water travels down cables.** Every bottom entry gets a drip loop; conduits are sealed at
+  the top — the full method is on [Glands & Water Tracking](/environment/glands-and-water-tracking).
+- **After the first big rain of the season**, a quick visual on gaskets, glands and any water
+  staining catches problems while they are still cosmetic.
+
+## Dust routine
+
+Dust does not need to enter the enclosure to hurt you — a caked heatsink loses its cooling
+long before IP matters.
+
+| Platform | Routine | Source |
+|---|---|---|
+| Kent M1 | Clean radiator vents **every 6 months**; check connections 6-monthly; check sealing yearly; exercise the DC switch ~10 operations yearly | {/* CITE: Q-38 §9.4 routine table p.76(print)/p.81(PDF) */} Q-38 maintenance schedule |
+| Kent G3 | No regular servicing required; clean the heatsink with a **soft brush**, screen/LEDs with a cloth — **never solvents, abrasives or corrosives** | {/* CITE: Q-37 §6 p.67(print)/p.71(PDF) */} Q-37 maintenance section |
+
+Schedule the clean **before summer** — pre-heat, not post-failure.
+
+## Timing installs around weather
+
+- Do not leave a wiring compartment open in threatening weather; if rain starts mid-job, seal
+  and stop.
+- Battery packs stage indoors until the moment of mounting; storage rules (SOC and temperature)
+  are on the battery pages.
+
+## Common mistakes
+
+- Compressed air at point-blank range driving dust **into** gasket seams — soft brush first,
+  air at a distance if at all.
+- "The overhang mostly covers it" — mostly is a monsoon leak with a schedule.
+- Cleaning the display with thinner — solvents are explicitly banned on Kent G3.
+  {/* CITE: Q-37 §6 p.67(print)/p.71(PDF) */}
+
+## When to escalate
+
+<Escalate />
+
+## Related pages
+
+- [IP66 — Meaning and Limits](/environment/ip66-meaning-and-limits)
+- [Glands & Water Tracking](/environment/glands-and-water-tracking)

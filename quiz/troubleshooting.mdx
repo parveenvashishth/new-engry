@@ -1,0 +1,102 @@
+---
+title: "Quiz — Troubleshooting"
+description: "10 questions on the Troubleshooting group. Answer key with citations at the end."
+---
+
+import { Applicability } from '/snippets/applicability.mdx';
+
+Ten questions from the [Troubleshooting](/troubleshooting/not-starting) group. Attempt all ten
+before checking the key. Suggested pass mark: **8/10**.
+
+<Applicability labels={["Common", "Kent M1 Hybrid Inverter", "Kent G3 Hybrid Inverter", "Kent Lithium Battery"]} />
+
+## Questions
+
+**1.** The restart discipline on a fault is:
+
+- A. One restart; if the fault persists, escalate to Kent service
+- B. Restart until the code clears
+- C. Never restart — escalate immediately
+- D. Three restarts, ten minutes apart
+
+**2.** Kent M1 code **E100** means:
+
+- A. PV overvoltage
+- B. Battery undervoltage
+- C. Fan failure
+- D. No AC Connection — restore the AC path (upstream breaker, terminations, cable)
+
+**3.** Kent G3 **CAN Fail** / Kent M1 **E400–E402** with SOC missing points first at:
+
+- A. The battery cells
+- B. The BMS comm cable — label, continuity, seating, before any setting is touched
+- C. The grid code
+- D. The datalogger
+
+**4.** Kent G3 **BatName-FAIL** means:
+
+- A. The battery selection on the HMI is wrong — correct it after the cable is proven
+- B. The pack is empty
+- C. The BMS fuse is blown
+- D. The inverter needs firmware
+
+**5.** Kent M1 **E303 (AFCI)** behaviour is:
+
+- A. Permanent lockout — service call always
+- B. Clears only after a battery reset
+- C. Auto-recovers, with 5 failures/day auto-clear — check the AFCI CT connection if repeating
+- D. Cosmetic — ignore it
+
+**6.** When a grid-fault pattern needs different trip settings, the grid code is changed:
+
+- A. By the installer to the nearest match
+- B. By the customer via the display
+- C. Automatically by the meter
+- D. Only per the Kent-issued parameter sheet for the site's DISCOM — never improvised
+
+**7.** Kent M1 **E409/E410** during extreme ambient means:
+
+- A. Immediate pack replacement
+- B. Battery temperature protection — wait for temperature to normalise; fix siting if heat-driven
+- C. CT reversed
+- D. Grid overvoltage
+
+**8.** An internal fault (Kent M1 **E600–E602** / Kent G3 **INI-FAULT / DSP-B-FAULT**) that survives one restart is:
+
+- A. A Kent service case — stop, do not open the unit
+- B. A site wiring problem
+- C. Fixed by a factory reset
+- D. Fixed by swapping comm cables
+
+**9.** A Kent G3 whose SOC sits exactly at 80 % on-grid and won't discharge further is showing:
+
+- A. A BMS fault
+- B. A CT problem
+- C. Cell imbalance
+- D. The *Battery reserve* default doing its job — adjust the design value only if the customer's intent differs
+
+**10.** Protection-point (trip threshold) changes require:
+
+- A. A customer signature
+- B. Nothing — they are installer settings
+- C. Utility consent, by authorized personnel
+- D. A firmware update
+
+## Answer key
+
+1. **A** {/* CITE: Q-37 §7 note p.72(print)/p.76(PDF); Q-38 §9.5 restart-first pattern p.78-81(print)/p.83-86(PDF) */}
+2. **D** {/* CITE: Q-38 §9.5 E100 p.78(print)/p.83(PDF) */}
+3. **B** {/* CITE: Q-37 §7 p.70(print)/p.74(PDF); Q-38 §9.5 p.80(print)/p.85(PDF) */}
+4. **A** {/* CITE: Q-37 §9 FAQ Q2 p.85(print)/p.89(PDF) */}
+5. **C** {/* CITE: Q-38 §9.5 E303 p.79(print)/p.84(PDF) */}
+6. **D** {/* CITE: KNB-VAL-01 — India grid-code parameter set under confirmation; Kent parameter sheet only */}
+7. **B** {/* CITE: Q-38 §9.5 p.80(print)/p.85(PDF) — E409/E410 */}
+8. **A** {/* CITE: Q-38 §9.5 p.81(print)/p.86(PDF); Q-37 §7 p.72(print)/p.76(PDF) */}
+9. **D** {/* CITE: Q-37 §5.13.3 Step 3 p.62(print)/p.66(PDF) — reserve default 80 % */}
+10. **C** {/* CITE: Q-38 §9.5 p.78-81(print)/p.83-86(PDF) — utility-consent rule */}
+
+## Related pages
+
+- [Inverter Not Starting](/troubleshooting/not-starting)
+- [Comm Fault](/troubleshooting/comm-fault)
+- [When to Escalate](/troubleshooting/when-to-escalate)

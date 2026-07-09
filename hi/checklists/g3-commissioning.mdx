@@ -1,0 +1,93 @@
+---
+title: "Kent G3 कमीशनिंग चेकलिस्ट"
+description: "Three-phase platform की additions — Common checklist के बाद चलाएँ।"
+---
+
+import { SITE_NAME } from '/snippets/site.mdx';
+import { Applicability } from '/snippets/applicability-hi.mdx';
+import { Escalate } from '/snippets/escalation-hi.mdx';
+
+Kent G3 Hybrid Inverter (10 / 12 / 15 kW three-phase) की additions। पहले
+[Common checklist](/hi/checklists/common-commissioning) चलाएँ; यह list Kent M1 पर कभी लागू
+नहीं होती।
+
+<Applicability labels={["Kent G3 Hybrid Inverter", "Kent Lithium Battery"]} />
+
+<Warning>
+**सिर्फ़ trained/authorized installers के लिए।**
+</Warning>
+
+## Platform pre-checks
+
+- [ ] **ऊँचाई** — site **4000 m** पर या उससे नीचे। **Pass:** confirmed।
+      {/* CITE: Q-37 §8 spec p.75(print)/p.79(PDF) */}
+- [ ] **Mounting angle** — vertical, **±5°** के भीतर; clearances G3 के figures के हिसाब से,
+      जिसमें नीचे ज़मीन से **≥ 500 mm** और fan की sides (left in, right out) खाली।
+      **Pass:** नापा और photo ली। 📷
+      {/* CITE: Q-37 §3.3 p.17(print)/p.21(PDF); §3.1.1 p.15(print)/p.19(PDF) */}
+- [ ] **Grounding** — external grounding conductor और heat-sink का ground terminal manual के
+      figure के हिसाब से जुड़े। **Pass:** दोनों जुड़े, photo ली। 📷
+      {/* CITE: Q-37 §3.5 p.19-20(print)/p.23-24(PDF), fig 3.7 */}
+- [ ] **Phase rotation** — grid terminals पर rotation meter; terminals utility के L1-L2-L3 से
+      matched। **Pass:** rotation सही, boot पर कोई phase alarm नहीं।
+      {/* CITE: Q-37 AC connection — terminal-label matching per workbook T8 (official) */}
+
+## Power-up और पहली configuration (on-device HMI)
+
+- [ ] **DC switch का अनुशासन** — DC switch सिर्फ़ तब चलाया जाता है जब string current
+      **0.5 A** से नीचे हो (clamp-ammeter से जाँच)। **Pass:** हर operation पर नियम का पालन।
+      {/* CITE: Q-37 §3.6 p.23(print)/p.27(PDF) */}
+- [ ] **G3 sequence में power ON** — पहले grid AC ON; first-time setup पूरी करें; फिर PV DC
+      switch और battery breaker ON। Power-off उल्टा है, पहले battery।
+      **Pass:** साफ़ boot। {/* CITE: Q-37 §5.2 p.38(print) + §5.4 p.41(print) */}
+- [ ] **Advanced settings सिर्फ़ partner-gated password से** — रोज़ की commissioning standard
+      HMI menus से होती है; professional menu सिर्फ़ authorized crews खोलती हैं (password
+      partner-gated, कभी share नहीं)। **Pass:** professional-menu में कोई unauthorized बदलाव
+      नहीं। {/* CITE: Q-37 §5.5.4 p.47(print)/p.51(PDF); KENT POLICY: partner gating */}
+- [ ] **Quick Setting HMI के क्रम में पूरी** — **Time → Meter/CT → Grid code →
+      Storage mode → Battery setting**। **Pass:** हर step confirm और photo। 📷
+      {/* CITE: Q-37 §5.13.1 p.57-59(print)/p.61-63(PDF) */}
+- [ ] **Battery model = असली Kent battery entry** — LV battery-brand protocol family चुनें
+      (Kent F1 Kent comm cable से pair होती है); कुछ न चुनना या ग़लत model चुनना battery-name
+      failure देता है। **Pass:** model set, live SOC दिख रहा। 📷
+      {/* CITE: Q-37 §5.3 Step 4.2 + §5.7 battery settings p.49(print) via TP-77/TP-97 */}
+- [ ] **Grid code** — site के DISCOM के लिए Kent parameter sheet के हिसाब से set।
+      [KNB-VAL-01 — grid parameters कभी अंदाज़े से नहीं]
+
+## Three-phase behaviour
+
+- [ ] **Per-phase load test** — हर phase पर एक known load step करें; हर phase सही CT mapping
+      के साथ अपना ही load feed करे। **Pass:** per-phase readings सही।
+      {/* CITE: workbook T8 unbalanced-output check */}
+
+<Warning>
+**Kent validation pending.** [KNB-VAL-06]
+Per-phase (unbalanced) output का shipped-firmware default और 150% unbalanced-load आँकड़ा bench
+पर confirm हो रहे हैं। जब तक यहाँ publish न हो: किसी एक phase पर per-phase rating के 100% से
+ज़्यादा का वादा न करें, और per-phase test के नतीजे record करें।
+</Warning>
+
+- [ ] **Backup transition** — असली essential loads के साथ grid breaker खोलें।
+      **Pass:** loads चलते रहते हैं; साफ़ वापसी। {/* CITE: Q-37 §8 EPS spec p.75(print) */}
+
+## Alarm handling का नियम
+
+- [ ] Boot पर कोई alarm दिखे: power off, **5 मिनट रुकें**, एक बार restart; बना रहे तो रुकें
+      और escalate करें — बार-बार cycle न करें। **Pass:** नियम का पालन और code recorded। 📷
+      {/* CITE: Q-37 §7 p.72(print)/p.76(PDF) */}
+
+## आम गलतियाँ
+
+- "पिछली बार तो ठीक से click हुआ था" कहकर load के नीचे DC switch चलाना — 0.5 A का नियम
+  arc रोकने का नियम है।
+- Installer login छोड़कर user session से configure करना।
+- Kent M1 की आदतें (menu password, parallel DIP positions) इस platform पर ले आना।
+
+## Escalate कब करें
+
+<Escalate />
+
+## संबंधित पेज
+
+- [Common कमीशनिंग चेकलिस्ट](/hi/checklists/common-commissioning)
+- [गर्मी, धूप और वेंटिलेशन](/hi/environment/heat-sun-and-ventilation)

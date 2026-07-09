@@ -1,0 +1,89 @@
+---
+title: "Kent M1 Hybrid Inverter — Overview"
+description: "What the Kent M1 is, the three models, key ratings, and the ports you will wire."
+---
+
+import { SITE_NAME } from '/snippets/site.mdx';
+import { Applicability } from '/snippets/applicability.mdx';
+import { Escalate } from '/snippets/escalation.mdx';
+
+The Kent M1 Hybrid Inverter is Kent's **single-phase** hybrid platform: PV in, battery in,
+grid and backup out, plus a dedicated GEN port — in three models of 3, 5 and 6 kW.
+
+<Applicability labels={["Kent M1 Hybrid Inverter"]} />
+
+<Frame caption="Kent M1 single-phase system topology: PV, battery, grid, backup loads, GEN port — figure KNB-SVG-06">
+  <img src="/images/svg/m1-topology.svg" alt="Kent M1 system topology: PV, battery, grid, backup loads, GEN port" />
+</Frame>
+
+## The three models
+
+{/* CITE: Q-38 §10 spec p.82-84(print)/p.87-89(PDF); Kent SKU map (internal) */}
+
+| | Kent M1 3KW | Kent M1 5KW | Kent M1 6KW |
+|---|---|---|---|
+| Grid output (rated / max) | 3000 W / 3300 VA | 5000 W / 5500 VA | 6000 W / 6600 VA |
+| Backup output (rated / max) | 3000 VA / 3300 VA | 5000 VA / 5500 VA | 6000 VA / 6600 VA |
+| **Backup max output current** | **15 A** | **25 A** | **30 A** |
+| Battery charge / discharge max | 70 A | 120 A | 135 A |
+| Grid-side max **input** current | 27.3 A | 43.0 A | 43.0 A |
+| Recommended max PV | 4800 Wp | 8000 Wp | 9600 Wp |
+
+<Warning>
+**Backup current is per-model.** 30 A is true only for the 6 kW unit. Never promise "30 A
+backup" on a 3 or 5 kW site — size essential loads to the model's own figure.
+{/* CITE: Q-38 §10 backup max output current p.83(print)/p.88(PDF) */}
+</Warning>
+
+## Platform facts every installer must know
+
+- **Single-phase, low-voltage battery.** Battery window **40–60 V DC**, Li-ion or lead-acid,
+  BMS over **CAN**. {/* CITE: Q-38 §10 p.82(print)/p.87(PDF) */}
+- **IP66, outdoor-capable** — but siting rules still apply (shade, no drip sources, ventilation).
+  Operating **−20 °C to +60 °C**, altitude **≤ 2000 m**.
+  {/* CITE: Q-38 §4.4 p.21(print)/p.25(PDF); §10 p.84(print)/p.89(PDF) */}
+- **Non-isolated topology** — PV conductors must never be earthed (frames are earthed;
+  PV+ / PV− are not). {/* CITE: Q-38 §10 isolation method p.84(print)/p.89(PDF) */}
+- **Two MPPTs, one string each**, max **500 V** open-circuit.
+  {/* CITE: Q-38 §10 p.82(print)/p.87(PDF) */}
+- **Dedicated GEN port** on all three models: **6600 VA / 30 A** single-phase input.
+  {/* CITE: Q-38 §10 GEN port p.83(print)/p.88(PDF) */}
+- **Fanless.** Natural-convection cooling, < 35 dB, night self-consumption < 35 W, 19 kg.
+  {/* CITE: Q-38 §10 p.84(print)/p.89(PDF) */}
+- Grid supply forms supported: TN-S, TN-C, TN-C-S, TT.
+  {/* CITE: Q-38 §3.2 p.14(print)/p.18(PDF) */}
+
+## Ports and connection points
+
+{/* CITE: Q-38 §3.3.1 p.15(print)/p.19(PDF) */}
+
+<Frame caption="Kent M1 ports and connection points — figure KNB-M1-CR-01">
+  <img src="/images/m1/ports-callout.png" alt="Kent M1 ports: DC switch, PV inputs, COM ports, GRID, GEN, BACKUP, battery terminals, button switch" />
+</Frame>
+
+Bottom of the unit, left to right: **DC Switch** (PV disconnect) · **PV input terminals** ·
+**COM1 / COM2** · **GRID** · **GEN** · **BACKUP**. On the battery side: the **battery power
+button switch**, **Battery −**, **Battery +**, the **WiFi (datalogger) port** and the relief
+valve. Status is shown on the front **LED and LCD**.
+
+<Info>
+The WiFi datalogger stick is fitted physically during installation and is **activated with
+Kent Central Command — documentation to follow**. Nothing in commissioning requires an app;
+the on-device LCD does everything. {/* KENT POLICY: no-app rule; Centcom deferral */}
+</Info>
+
+## What this platform is not
+
+The Kent M1 is not a three-phase machine and not interchangeable with the Kent G3: torque
+values, menu passwords, DIP positions and settings all differ. When a crew works on both
+platforms, print the [Mixed-Fleet Cheat Card](/mixed-fleet/cheat-card).
+
+## When to escalate
+
+<Escalate />
+
+## Related pages
+
+- [Kent M1 Installation](/m1/installation)
+- [Kent M1 Commissioning](/m1/commissioning)
+- [Mixed-Fleet Cheat Card](/mixed-fleet/cheat-card)

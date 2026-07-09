@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450" role="img" aria-label="Reading the home screen energy flow — customer view">
+<defs><marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2E9E5B"/></marker><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#C63D3D"/></marker><marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0057A8"/></marker><marker id="ad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#003F7D"/></marker></defs>
+<rect width="800" height="450" fill="#F2F6FB"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<rect x="0" y="0" width="800" height="44" fill="#0057A8"/><text x="400.0" y="29" font-size="19" font-weight="700" fill="#FFFFFF" text-anchor="middle">Your home screen — reading the energy flow</text>
+<rect x="120" y="76" width="560" height="250" rx="14" fill="#0E2438" stroke="#003F7D" stroke-width="3"/>
+<rect x="134" y="110" width="112" height="84" rx="10" fill="#12324C" stroke="#0057A8" stroke-width="1.8"/>
+<text x="190" y="140" font-size="14.5" font-weight="700" fill="#2E9E5B" text-anchor="middle">Solar</text>
+<text x="190" y="166" font-size="12" font-weight="400" fill="#C9D8E6" text-anchor="middle">generating</text>
+<rect x="274" y="110" width="112" height="84" rx="10" fill="#12324C" stroke="#0057A8" stroke-width="1.8"/>
+<text x="330" y="140" font-size="14.5" font-weight="700" fill="#7CE3A5" text-anchor="middle">Battery</text>
+<text x="330" y="166" font-size="12" font-weight="400" fill="#C9D8E6" text-anchor="middle">78 %</text>
+<rect x="414" y="110" width="112" height="84" rx="10" fill="#12324C" stroke="#0057A8" stroke-width="1.8"/>
+<text x="470" y="140" font-size="14.5" font-weight="700" fill="#9FD1FF" text-anchor="middle">Grid</text>
+<text x="470" y="166" font-size="12" font-weight="400" fill="#C9D8E6" text-anchor="middle">import / export</text>
+<rect x="554" y="110" width="112" height="84" rx="10" fill="#12324C" stroke="#0057A8" stroke-width="1.8"/>
+<text x="610" y="140" font-size="14.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">Home</text>
+<text x="610" y="166" font-size="12" font-weight="400" fill="#C9D8E6" text-anchor="middle">your loads</text>
+<line x1="246" y1="152" x2="272" y2="152" stroke="#2E9E5B" stroke-width="3" marker-end="url(#ag)"/>
+<line x1="386" y1="152" x2="412" y2="152" stroke="#2E9E5B" stroke-width="3" marker-end="url(#ag)"/>
+<line x1="526" y1="152" x2="552" y2="152" stroke="#2E9E5B" stroke-width="3" marker-end="url(#ag)"/>
+<text x="400" y="230" font-size="13.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">Arrows show where power is flowing right now.</text>
+<text x="400" y="256" font-size="13" font-weight="400" fill="#9FD1FF" text-anchor="middle">Battery % is the number to glance at daily.</text>
+<text x="400" y="282" font-size="12.5" font-weight="400" fill="#C9D8E6" text-anchor="middle">Screen dark? It sleeps — any key wakes it.</text>
+<rect x="60" y="346" width="680" height="76" rx="10" fill="#F1FAF4" stroke="#2E9E5B" stroke-width="2.2"/>
+<text x="400" y="372" font-size="14" font-weight="700" fill="#003F7D" text-anchor="middle">Daily glance: battery % healthy · no alarm message on screen.</text>
+<text x="400" y="396" font-size="12.8" font-weight="400" fill="#003F7D" text-anchor="middle">If a code appears: photograph the screen, note the time, call Kent service — no menu hunting.</text>
+</g></svg>

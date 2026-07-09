@@ -1,0 +1,85 @@
+---
+title: "SOC Mismatch"
+description: "जब inverter का SOC और battery की अपनी indication अलग-अलग हों — कारण, recalibration, सीमाएँ।"
+---
+
+import { SITE_NAME } from '/snippets/site.mdx';
+import { Applicability } from '/snippets/applicability-hi.mdx';
+import { Escalate } from '/snippets/escalation-hi.mdx';
+
+Inverter एक SOC कहता है, battery कुछ और दिखाती है — या number अटका हुआ है। यहाँ बताया है कि
+ऐसा क्यों होता है और दोनों को वापस मिलाने का Kent तरीक़ा क्या है।
+
+<Applicability labels={["Common", "Kent Lithium Battery"]} />
+
+## सबसे पहले जाँचें
+
+1. **Link अभी closed-loop है क्या?** Display पर SOC **update** होता रहना चाहिए। जमा हुआ या
+   ग़ायब SOC comm की समस्या है, calibration की नहीं — जाएँ
+   [बैटरी Comm केबल की जाँच](/hi/battery/cable-checks) पर। {/* CITE: workbook T9 SOC-mismatch flow */}
+2. **हाल में कोई comm fix, firmware event या लंबा low-power दौर?** तीनों drift के classic
+   triggers हैं। {/* CITE: workbook TP-33; Q-37 §5.8 Battery Healing rationale p.50(print)/p.54(PDF) */}
+3. **Mismatch स्थिर है या बढ़ रहा है?** दोनों readings और समय नोट करें — Kent service पूछेगी।
+
+## SOC drift क्यों करता है
+
+- **Comms गिरकर voltage estimation पर आ गए।** BMS link down होने पर inverter DC voltage से
+  अंदाज़ा लगाता है — lithium chemistry पर वह अंदाज़ा curve के सपाट बीच में बुरी तरह भटकता है।
+  पहले comms बहाल करें; mismatch फिर बस पुरानी बात रह जाती है।
+  {/* CITE: workbook TP-31/TP-33 */}
+- **लंबे समय तक low power पर रहना।** Kent G3 का source manual सीधे कहता है: lithium battery
+  लंबे समय तक low power पर रहे तो SOC की नाप अपनी accuracy खो देती है और उसे बहाल करने के लिए
+  pack को 100 % तक charge चाहिए।
+  {/* CITE: Q-37 §5.8 Battery Healing p.50(print)/p.54(PDF) */}
+
+## Recalibration — Kent G3
+
+Kent G3 के पास ठीक इसी काम का official tool है: **Battery Healing switch** (professional
+Function Settings)। इसे ON करने पर सिस्टम pack को low SOC से ऊपर charge करता है — Force-charge
+SOC से Overdischarge SOC तक grid मदद करती है, फिर set की गई Battery Healing SOC तक PV को
+priority मिलती है — और target पूरा होने तक battery discharge नहीं होती, जिससे SOC की नाप फिर
+से anchor हो जाती है।
+{/* CITE: Q-37 §5.8 p.50(print)/p.54(PDF) */}
+
+Professional-menu का access partner-gated है — देखें
+[सिर्फ़ Authorized के लिए काम](/hi/safety/authorized-only-actions)।
+
+## Recalibration — Kent M1
+
+<Warning>
+**Kent validation pending.** [KNB-VAL-22]
+Kent M1 की SOC-recalibration procedure Kent battery team से confirm हो रही है। जब तक यहाँ
+publish न हो: comms बहाल करने के बाद **bank को normal operation से 100 % तक लाएँ** (charge
+window या तेज़-PV वाला दिन), verify करें कि inverter का SOC अब battery की अपनी indication के
+साथ चलता है, और दोनों readings record करें। "Calibration" के नाम पर bank को खाली तक
+force-cycle न करें, और जो mismatch full charge के बाद भी बचे उसे escalation मानें।
+</Warning>
+
+## किसी भी BMS comm repair के बाद
+
+Platform कोई भी हो: link वापस आते ही, ticket बंद करने से पहले **bank को एक full charge से
+गुज़ारें और verify करें कि दोनों SOC readings मिलती हैं** — link down रहते जमा हुआ drift अपने
+आप साफ़ नहीं होता। Post-repair readings service sheet पर record करें।
+{/* CITE: workbook TP-33 (field-validated service practice); T8 handshake + battery test */}
+
+## आम गलतियाँ
+
+- असली गड़बड़ comm cable होते हुए settings बदल-बदल कर "calibrate" करना।
+- Lithium की सपाट voltage curve को सबूत मानना कि SOC का number सही ही होगा।
+- Post-repair full-charge verification के बिना comm-repair ticket बंद करना।
+- Backup-heavy site को हमेशा low SOC पर जीने देना और फिर हैरान होना कि gauge झूठ बोलता है —
+  इसे रोकने वाली settings के लिए देखें
+  [चार्ज / डिस्चार्ज नहीं हो रही](/hi/battery/not-charging-discharging)।
+
+## Escalate कब करें
+
+<Escalate />
+
+Escalate तब करें जब mismatch verified-good cable **और** एक full charge के बाद भी बचा रहे —
+वह Kent battery service के लिए BMS-level का मामला है, आपकी recorded readings के साथ।
+
+## संबंधित पेज
+
+- [BMS Comms की बेसिक्स](/hi/battery/bms-comms-basics)
+- [बैटरी Comm केबल की जाँच](/hi/battery/cable-checks)
+- [चार्ज / डिस्चार्ज नहीं हो रही](/hi/battery/not-charging-discharging)

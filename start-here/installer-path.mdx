@@ -1,0 +1,60 @@
+---
+title: "Installer Path"
+description: "The reading and working order for a first-time Kent New Energy installer."
+---
+
+import { SITE_NAME } from '/snippets/site.mdx';
+import { Applicability } from '/snippets/applicability.mdx';
+import { Escalate } from '/snippets/escalation.mdx';
+
+Follow this order the first time; after that, jump straight to the checklists.
+
+<Applicability labels={["Common"]} />
+
+## Before your first site
+
+<Steps>
+  <Step title="Safety — read all six pages">
+    Start at [Safety First](/safety/safety-first). Isolation and shutdown order is where most
+    field injuries and equipment damage happen — learn it before anything else.
+  </Step>
+  <Step title="Environment & Siting">
+    [Choosing the Location](/environment/choosing-the-location) through the
+    [Site Photo Checklist](/environment/site-photo-checklist). Siting mistakes are the #1 cause
+    of warranty disputes and summer derating.
+  </Step>
+  <Step title="Your platform's pages">
+    Kent M1 or Kent G3 overview → installation → commissioning — the full platform groups
+    are live on this site. Work them alongside your Kent training deck and your platform's
+    checklist; the platform pages carry every cited parameter.
+  </Step>
+  <Step title="The commissioning checklist">
+    Print or open [Common Commissioning](/checklists/common-commissioning) plus your platform's
+    checklist. No sign-off without every pass box ticked and photos taken.
+  </Step>
+</Steps>
+
+## On site — the golden order
+
+1. **Environment audit first** — photos before tools come out.
+2. **Electrical pre-checks dead** — polarity, earth, port identification with everything OFF.
+3. **Power up in the official sequence** — AC first, battery last {/* CITE: Q-38 §7.2 p.72(print)/p.77(PDF); Q-37 §5.2 p.38(print) */}.
+4. **Function tests** — BMS handshake, charge and discharge, CT sanity, backup transfer.
+5. **Documentation** — photo set, settings snapshot, customer sign-off.
+
+## Common mistakes
+
+- Skipping the environment photos "to save time" — they are your warranty defence.
+- Copying settings from a video for a different brand or model. Only this knowledge base and
+  Kent training material apply to Kent units.
+- Treating the Kent M1 and Kent G3 as the same machine — they are different platforms.
+
+## When to escalate
+
+<Escalate />
+
+## Related pages
+
+- [Commissioning Checklists](/checklists)
+- [Safety First](/safety/safety-first)
+- [Site Photo Checklist](/environment/site-photo-checklist)

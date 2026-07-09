@@ -1,0 +1,81 @@
+---
+title: "Handover फॉर्म"
+description: "Printable sign-off: सिस्टम record, walkthrough checklist और signatures।"
+---
+
+import { SITE_NAME } from '/snippets/site.mdx';
+import { Applicability } from '/snippets/applicability-hi.mdx';
+import { Escalate } from '/snippets/escalation-hi.mdx';
+
+यह page print करें, unit के सामने भरें, साथ बैठकर sign करें, और job record में photo करके
+रखें। Signed handover installation का अंत है और service रिश्ते की शुरुआत।
+{/* KENT POLICY: customer sign-off per workbook T8 check 20 */}
+
+<Applicability labels={["Common"]} />
+
+## A. सिस्टम record
+
+| Field | Entry |
+|---|---|
+| Customer का नाम / site का पता | |
+| Handover की तारीख़ | |
+| Platform और model (जैसे Kent M1 Hybrid Inverter 5 kW) | |
+| Inverter का serial number | |
+| Battery model और pack की गिनती | |
+| Battery pack के serial numbers / address map | |
+| PV array (strings × modules, कुल kWp) | |
+| Sensing scheme (incomer पर CT / meter) | |
+| Export setting (zero / limited: ___ ) | |
+| Installer का नाम और Kent partner ID | |
+
+## B. कमीशनिंग के सबूत साथ लगे
+
+- [ ] Platform की कमीशनिंग checklist पूरी
+      ([Kent M1](/hi/checklists/m1-commissioning) / [Kent G3](/hi/checklists/g3-commissioning))
+- [ ] [Energy-flow tests](/hi/ct-meter/energy-flow-test) pass — direction / per-phase /
+      zero-export witness 📷
+- [ ] असली essential loads के साथ black-start test pass 📷
+- [ ] Settings snapshot capture हुआ (photo set) 📷
+- [ ] [साइट फोटो चेकलिस्ट](/hi/environment/site-photo-checklist) पूरी 📷
+
+## C. Customer walkthrough — जो दिया उस पर tick
+
+- [ ] सिस्टम सीधी भाषा में समझाया ([script](/hi/handover/explaining-the-system))
+- [ ] Backup की सीमाएँ समझाईं — क्या चलेगा, क्या नहीं
+      ([Backup क्या कर सकता है, क्या नहीं](/hi/handover/backup-can-and-cant))
+- [ ] Essential panel दिखाया और labelled; customer जानता है कौन-से switches backup हैं
+- [ ] Display का टूर दिया — battery %, alarm की पहचान
+      ([Display का टूर](/hi/handover/display-walkthrough))
+- [ ] बैटरी से उम्मीदें set — autonomy, reserve, जल्दी-recharge
+      ([बैटरी से उम्मीदें](/hi/handover/battery-expectations))
+- [ ] Emergency-stop physically दिखाया — labelled breakers + Kent को call
+- [ ] DO/DON'T card site पर छोड़ा ([Warranty-Safe इस्तेमाल](/hi/handover/warranty-safe-usage))
+- [ ] Kent का service नंबर customer के phone में save और card पर लिखा
+
+## D. घोषणाएँ और signatures
+
+**Installer:** सिस्टम Kent Knowledge Base के मुताबिक install और commission हुआ है, ऊपर के
+सारे tests pass हैं, और बताए गए records job के साथ लगे हैं।
+
+Signature / date: ______________________
+
+**Customer:** ऊपर का walkthrough मुझे दिया गया, मुझे DO/DON'T card मिला, और मैं जानता/जानती
+हूँ कि सिस्टम के किसी भी message, बदलाव या addition के लिए Kent service से संपर्क करना है।
+
+Signature / date: ______________________
+
+<Note>
+Signed फॉर्म photo record के साथ file करें। Copies हर escalation के साथ चलती हैं — यही वह
+baseline है जिस पर भविष्य की हर service visit भरोसा करती है।
+{/* KENT POLICY: record retention with job file */}
+</Note>
+
+## Escalate कब करें
+
+<Escalate />
+
+## संबंधित पेज
+
+- [सिस्टम समझाना](/hi/handover/explaining-the-system)
+- [चेकलिस्ट कैसे इस्तेमाल करें](/hi/checklists/index)
+- [Warranty-Safe इस्तेमाल](/hi/handover/warranty-safe-usage)

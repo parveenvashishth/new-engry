@@ -1,0 +1,81 @@
+---
+title: "गर्मी, धूप और वेंटिलेशन"
+description: "Clearances और airflow — platform के हिसाब से numbers।"
+---
+
+import { SITE_NAME } from '/snippets/site.mdx';
+import { Applicability } from '/snippets/applicability-hi.mdx';
+import { Escalate } from '/snippets/escalation-hi.mdx';
+
+Convection ही इन units को मिलने वाली इकलौती मुफ़्त cooling है। इन्हें manual की हवा दें, वरना
+ये आपका output ले लेंगी।
+
+<Applicability labels={["Common", "Kent M1 Hybrid Inverter", "Kent G3 Hybrid Inverter"]} />
+
+## शुरू करने से पहले
+
+Confirm करें कि आप कौन-सा platform site कर रहे हैं — clearance के आँकड़े अलग हैं। किसी भी
+platform को कभी तंग, बिना वेंटिलेशन वाली cabinet में बंद न करें।
+
+## Kent M1 clearances
+
+| दिशा | Minimum |
+|---|---|
+| ऊपर | **≥ 300 mm** |
+| बाएँ | **≥ 300 mm** |
+| दाएँ | **≥ 300 mm** |
+| नीचे | **≥ 500 mm** |
+
+{/* CITE: Q-38 §4 clearance figure p.21(print)/p.25(PDF) — figure verified */}
+
+Kent M1 **natural convection** से ठंडा होता है (fanless, 35 dB से नीचे) — convection रुकी तो
+cooling रुकी। {/* CITE: Q-38 §10 spec p.84(print) */}
+
+## Kent G3 clearances
+
+| ज़रूरत | Minimum |
+|---|---|
+| आस-पास की चीज़ों से | **≥ 300 mm** |
+| Inverters के बीच | **≥ 700 mm** |
+| सामने खाली जगह | **≥ 500 mm** |
+| नीचे — फ़र्श/ज़मीन से ऊपर | **≥ 500 mm** |
+
+Kent G3 fan cooling इस्तेमाल करता है — **हवा LEFT से अंदर, RIGHT से बाहर** — कोई भी side कभी
+block न करें, और दो units को कभी exhaust-से-intake आमने-सामने न लगाएँ।
+{/* CITE: Q-37 §3.1.1 p.15(print)/p.19(PDF) — figure verified */}
+
+<Frame caption="Clearance के figures — KNB-SVG-04 (Kent M1) and KNB-SVG-05 (Kent G3)">
+  <img src="/images/svg/m1-clearances.svg" alt="Kent M1 inverter के चारों ओर minimum clearances" />
+  <img src="/images/svg/g3-clearances.svg" alt="Kent G3 inverter के चारों ओर minimum clearances और fan का airflow" />
+</Frame>
+
+## धूप और derating
+
+सीधी धूप दोनों platforms पर derating की condition है — output ठीक उन्हीं गरम दोपहरों में गिरता
+है जब customer को उसकी ज़रूरत है। छाया performance का feature है, सजावट नहीं।
+{/* CITE: Q-38 §8.x derating factors p.71(print)/p.76(PDF): "direct sunlight, high temperature"; Q-37 §3.1 p.14(print)/p.18(PDF) */}
+
+Access की planning करते समय गरम-सतह की याद: Kent G3 का heat-sink चलते हुए **75 °C** तक पहुँच
+सकता है। {/* CITE: Q-37 §3.1 p.15(print)/p.19(PDF) */}
+
+## वेंटिलेशन के "नहीं"
+
+- Unit के चारों ओर कोई sealed आला, meter cupboard या सजावटी box नहीं।
+- Clearance zone में समय के साथ बढ़ते पर्दे, बेलें या रखा सामान नहीं — कमीशनिंग पर खाली zone
+  की photo लें और मालिक को बताएँ कि यह खाली ही रहेगा।
+
+## आम गलतियाँ
+
+- Clearance दीवार के paint तक नापना, उस shelf तक नहीं जो मालिक अगले महीने लगाएगा — मालिक को
+  समझाएँ कि zone खाली रहेगा।
+- दो Kent G3 units 300 mm पर लगाना "क्योंकि objects का यही नियम है" — **inverters के बीच
+  700 mm है।**
+
+## Escalate कब करें
+
+<Escalate />
+
+## संबंधित पेज
+
+- [जगह का चुनाव](/hi/environment/choosing-the-location)
+- [Mounting और सर्विस एक्सेस](/hi/environment/mounting-and-service-access)

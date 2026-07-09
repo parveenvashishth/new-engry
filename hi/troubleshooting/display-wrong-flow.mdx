@@ -1,0 +1,60 @@
+---
+title: "Display गलत Flow दिखा रहा है"
+description: "On-device screen नामुमकिन energy flows दिखाए — pattern से कारण तक।"
+---
+
+import { SITE_NAME } from '/snippets/site.mdx';
+import { Applicability } from '/snippets/applicability-hi.mdx';
+import { Escalate } from '/snippets/escalation-hi.mdx';
+
+**लक्षण:** energy-flow वाली screen हक़ीक़त के उलट है — रात में export, पूरी धूप में PV zero,
+घर चलते हुए load 0 W, battery के arrows ग़लत दिशा में।
+
+<Applicability labels={["Common"]} />
+
+## सबसे पहले जाँचें
+
+1. **ठीक-ठीक कौन-सी reading नामुमकिन है?** एक ग़लत आँकड़ा अपने sensor पर उँगली रखता है; सारे
+   ग़लत हों तो grid point की पूरी sensing chain पर।
+2. **Physical सच से cross-check करें** — utility meter, clamp meter, सूरज।
+3. **साथ में कोई alarm?** Flow की गड़बड़ + कोई alarm string = पहले उस alarm का flow।
+
+## Pattern → कारण
+
+| Screen दिखाती है | हक़ीक़त की जाँच | संभावित कारण → fix |
+|---|---|---|
+| **रात में export** / battery grid में discharge | Utility meter मना करे या confirm करे | CT reversed — [गलत CT के लक्षण](/hi/ct-meter/wrong-ct-symptoms) {/* CITE: workbook T7/TP-37 */} |
+| घर साफ़ चलते हुए **load 0 W** | Incomer पर clamp meter current दिखाए | CT L+N दोनों के गिर्द → सिर्फ़ live पर re-clamp {/* CITE: workbook TP-38 */} |
+| पूरी धूप में **PV 0 W** | Platform के PV data page पर per-string voltage बनाम उम्मीद | PV isolator बंद, string fault, या connector का नुकसान — platform PV page से string जाँचें; Kent M1 पर **E300–E305** देखें {/* CITE: Q-38 §9.5 p.79(print)/p.84(PDF); workbook T9 solar-zero flow */} |
+| **आँकड़े बड़े factor से बेतुके** | Known loads से sanity | CT ratio ≠ clamp — nameplate का नियम [KNB-VAL-08] |
+| Steady loads पर **तेज़ उतार-चढ़ाव** | Loads verified steady | CT की दिशा — Kent G3 के FAQ की अपनी diagnosis {/* CITE: Q-37 §9 FAQ Q4 p.85(print)/p.89(PDF) */} |
+| **एक phase import, दूसरा discharge** | Per-phase load steps | Phase mapping — [Meter और Phase मैचिंग](/hi/ct-meter/meter-phase-matching) |
+| **Grid के आँकड़े जमे हुए** | Meter की comm state | Meter का RS485 / supply — [Comm Fault](/hi/troubleshooting/comm-fault) |
+| Voltage सामान्य पर **SOC जमा / 0 %** | Pack की indication बनाम display | BMS comms — [बैटरी Comm केबल की जाँच](/hi/battery/cable-checks) |
+
+## जो screen पढ़ रहे हैं, उसे जानें
+
+इनमें से आधी tickets screen को ग़लत पढ़ने से बनती हैं। दोनों displays का customer-level टूर —
+**Kent M1 LCD** के हर page/figure का मतलब (PV / Battery / Inverter / GEN / Grid / Load data
+pages) और **Kent G3 HMI** — [Display का टूर](/hi/handover/display-walkthrough) पर है।
+{/* CITE: Q-38 §6.1.2-§6.2 p.53-54(print)/p.58-59(PDF); Q-37 §4.1 p.36-37(print)/p.40-41(PDF) */}
+
+<Note>
+**Displays report करती हैं; अपने आप शायद ही झूठ बोलती हैं।** ग़लत flow लगभग हमेशा ग़लत input
+है — CT, meter या comms — ग़लत screen नहीं। Sensing ठीक करें, तस्वीर ख़ुद ठीक हो जाती है।
+Sensing chain साबित होने के बाद भी reading नामुमकिन रहे, तो photos capture करें और screen की
+नई व्याख्या करने की जगह escalate करें।
+</Note>
+
+## Escalate करें जब
+
+- Physically साबित हुई sensing chain के बाद भी reading नामुमकिन रहे।
+- Flow की गड़बड़ी internal-fault codes के साथ आए — code का flow आगे चलता है।
+
+<Escalate />
+
+## संबंधित पेज
+
+- [गलत CT के लक्षण](/hi/ct-meter/wrong-ct-symptoms)
+- [Energy-Flow टेस्ट](/hi/ct-meter/energy-flow-test)
+- [Display का टूर](/hi/handover/display-walkthrough)

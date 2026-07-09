@@ -1,0 +1,70 @@
+---
+title: "गलत CT के लक्षण"
+description: "ख़राब CT install का लक्षण-कोश — हर reading pattern का मतलब और ठीक करने का क्रम।"
+---
+
+import { SITE_NAME } from '/snippets/site.mdx';
+import { Applicability } from '/snippets/applicability-hi.mdx';
+import { Escalate } from '/snippets/escalation-hi.mdx';
+
+ग़लत CT शायद ही कभी अपना नाम लेकर आता है — वह *सिस्टम* को ख़राब दिखाता है। यह page हर reading
+pattern को वापस उसी clamp तक map करता है।
+
+<Applicability labels={["Common"]} />
+
+## लक्षणों का नक्शा
+
+| आप क्या देखते हैं | मतलब क्या है | Fix |
+|---|---|---|
+| Import/export के **signs उलटे**; battery grid में discharge होती दिखे | CT reversed, या ग़लत conductor पर | Physical दिशा [CT की दिशा और जगह](/hi/ct-meter/direction-and-location) के हिसाब से; live test दोबारा |
+| Loads साफ़ चालू होते हुए load **0 W** पढ़े | CT live **और** neutral दोनों के गिर्द — fields कट जाते हैं | सिर्फ़ live पर re-clamp {/* CITE: workbook TP-38/T7 */} |
+| Power **बड़े factor से ग़लत** | CT ratio setting clamp से नहीं मिलती | Ratio ठीक shipped CT की nameplate के हिसाब से [KNB-VAL-08] {/* CITE: workbook TP-39; C-16 handling */} |
+| Loads steady होते हुए **power का तेज़ उतार-चढ़ाव** | CT की दिशा ग़लत — control loop ख़ुद अपने पीछे भाग रहा है | Arrow-to-grid verify करें, फिर live test {/* CITE: Q-37 §9 FAQ p.85(print)/p.89(PDF) */} |
+| एक phase **import करे और दूसरा discharge** | CT-से-phase mismatch (three-phase) | [Meter और Phase मैचिंग](/hi/ct-meter/meter-phase-matching) के हिसाब से re-map {/* CITE: workbook T7 */} |
+| **Phantom import/export**, छोटी-छोटी शोर-भरी readings | बढ़ाई हुई या ख़राब CT lead noise पकड़ रही है | Design की lead बहाल करें; कोई extension नहीं [KNB-VAL-23] {/* CITE: workbook TP-40 */} |
+| Export logic मरी हुई, grid के आँकड़े जमे हुए | CT lead open-circuit या terminal block पर ढीली | Continuity + platform के CT page के हिसाब से reseat |
+
+## Display क्या कहता है
+
+Platforms CT की गड़बड़ अलग-अलग तरीके से flag करते हैं — अपने platform का signal पढ़ें:
+
+- **Kent M1:** LCD पर **E106 (Meter or CT abnormal)** उठता है — direction, phase और cable
+  continuity जाँचें — और **E107 (Meter or CT reverse connection)** — CT की wiring जाँचें।
+  Anti-backflow breach (अक्सर CT-जनित) **E105** उठाता है।
+  {/* CITE: Q-38 §9.5 p.78(print)/p.83(PDF) */}
+- **Kent G3:** उल्टे clamp का कोई dedicated CT alarm नहीं है — पहचान है ऊपर वाला
+  **तेज़ी से बदलती power** का pattern और screen पर ग़लत flow; source manual का FAQ आपको सीधे
+  CT के arrow पर भेजता है।
+  {/* CITE: Q-37 §9 FAQ Q4 p.85(print)/p.89(PDF) */}
+
+## Fix का क्रम — physical, फिर settings, फिर re-test
+
+1. **जगह** — grid connection point, सिर्फ़ live conductor।
+2. **दिशा** — arrow grid की तरफ़।
+3. **Phase mapping** (Kent G3) — CT, conductor और terminals सब matched।
+4. **Ratio** — बिल्कुल shipped CT की nameplate। [KNB-VAL-08]
+5. अब जाकर orientation settings छुएँ (M1 का *Meter CT orientation* / G3 का
+   *Forward–Reversal*), और सिर्फ़ physical सच बताने के लिए।
+   {/* CITE: Q-38 §6.3.7 p.65(print)/p.70(PDF); Q-37 §5.13.1 p.57(print)/p.61(PDF) */}
+6. **[Energy-Flow टेस्ट](/hi/ct-meter/energy-flow-test) दोबारा चलाएँ** — live test के बिना CT
+   fix अंदाज़ा है।
+
+## आम गलतियाँ
+
+- सामने पड़े उल्टे clamp को Reversal setting से "ठीक" करना — पहले physical; software direction
+  उन CTs के लिए है जो सचमुच अभी re-clamp नहीं हो सकते।
+- Load 0 W पढ़ रहा हो और घंटे-भर settings बदलना — वह हमेशा L+N वाला clamp है।
+- दोपहर में sign सही देखकर CT को fine घोषित करना — PV import को ढके हुए है, sign कुछ साबित
+  नहीं करता; grid-on/PV-off test करें।
+- "रात में battery grid में discharge हो रही है" के लिए battery को दोष — दस में नौ बार पलटा
+  हुआ CT।
+
+## Escalate कब करें
+
+<Escalate />
+
+## संबंधित पेज
+
+- [Energy-Flow टेस्ट](/hi/ct-meter/energy-flow-test)
+- [Troubleshooting: Zero Export फेल हो रहा है](/hi/troubleshooting/zero-export-failing)
+- [Troubleshooting: Display गलत Flow दिखा रहा है](/hi/troubleshooting/display-wrong-flow)

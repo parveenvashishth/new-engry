@@ -1,0 +1,88 @@
+---
+title: "Kent M1 Commissioning Checklist"
+description: "Single-phase platform additions — run after the Common checklist."
+---
+
+import { SITE_NAME } from '/snippets/site.mdx';
+import { Applicability } from '/snippets/applicability.mdx';
+import { Escalate } from '/snippets/escalation.mdx';
+
+Additions for the Kent M1 Hybrid Inverter (3 / 5 / 6 kW single-phase). Run the
+[Common checklist](/checklists/common-commissioning) first; this list never applies to Kent G3.
+
+<Applicability labels={["Kent M1 Hybrid Inverter", "Kent Lithium Battery"]} />
+
+<Warning>
+**For trained/authorized installers only.**
+</Warning>
+
+## Platform pre-checks
+
+- [ ] **Altitude** — site at or below **2000 m**. **Pass:** confirmed (higher sites are a
+      Kent G3 or Kent-query case). {/* CITE: Q-38 §4 p.21(print)/p.25(PDF) + §10 p.84(print) */}
+- [ ] **Dual PE connected** — the AC-connector system ground **and** the chassis
+      protective-earth point, never only one; chassis terminal paint-sealed after fitting.
+      **Pass:** both points landed and photographed. 📷
+      {/* CITE: Q-38 §5.2 p.27-28(print) via workbook TP-86 (official) */}
+- [ ] **Backup-port PE grounded** — backup will not operate in a grid failure without it.
+      **Pass:** verified continuity. {/* CITE: Q-38 §5.2 via TP-86 */}
+- [ ] **PV within platform limits** — string open-circuit voltage ≤ **500 V**; difference
+      between the two MPPT inputs **< 250 V**; one string per MPPT.
+      **Pass:** measured values logged. {/* CITE: Q-38 §5.3 PV requirements via workbook T8 */}
+
+## Power-up & first configuration (on-device display)
+
+<Frame caption="Kent M1 power-on sequence figure — figure KNB-M1-CR-13">
+  <img src="/images/m1/power-on.png" alt="Kent M1 power-on sequence from the manual" />
+</Frame>
+
+- [ ] **Power ON in the M1 sequence** — AC breaker → inverter PV DC switch → battery breaker →
+      battery switch → battery button. **Pass:** clean boot.
+      {/* CITE: Q-38 §7.2 p.72(print)/p.77(PDF), figure-verified steps 1-5 */}
+- [ ] **First-run settings entered in order** — time → meter/CT → grid standard → operation
+      mode → battery type + BMS protocol. Advanced items are unlocked by authorized installers
+      only (password is partner-gated). **Pass:** each screen confirmed and photographed. 📷
+      {/* CITE: Q-38 §6.3 p.55-66(print) + §7.1 p.71(print) via workbook TP-94 (official) */}
+- [ ] **Grid code set per Kent parameter sheet** for the site's DISCOM.
+      [KNB-VAL-01 — never improvise grid parameters]
+- [ ] **Kent Lithium Battery selected** — set the LV battery-brand protocol family per the Kent
+      battery pages; confirm live SOC. [KNB-VAL-05 — exact on-screen label under confirmation;
+      pairing and the crossover-cable rule are confirmed] 📷
+
+## Backup sizing honesty
+
+- [ ] **Backup loads within the per-model continuous rating** — max backup current
+      **15 A (3 kW) / 25 A (5 kW) / 30 A (6 kW)**; 3300 / 5500 / 6600 VA.
+      **Pass:** measured backup load at or below the model figure.
+      {/* CITE: Q-38 §10 spec p.84(print) — per-model backup currents */}
+
+<Warning>
+**Pending Kent validation — do not configure in the field.** [KNB-VAL-02]
+Backup surge capacity for Kent M1 is under confirmation. Until published here, size backup
+loads to rated power only (3300 / 5500 / 6600 VA) and do not promise motor-start headroom.
+</Warning>
+
+- [ ] **Transfer behaviour test** — open the grid breaker with real essential loads.
+      **Pass:** loads ride through; no figure is quoted to the customer.
+      [KNB-VAL-03 — no ms figure for Kent M1 until published]
+
+## Shutdown drill (before leaving)
+
+- [ ] **Power OFF in the M1 sequence** — battery button OFF (+ GEN source off) → AC breaker
+      OFF → DC isolator OFF → **wait the labelled 5 minutes**. Then power back ON in sequence.
+      **Pass:** clean shutdown and restart. {/* CITE: Q-38 §9.1 p.75(print); §2 p.6(print)/p.10(PDF) */}
+
+## Common mistakes
+
+- Connecting one PE point and skipping the chassis earth — dual PE is mandatory on this platform.
+- Promising "the AC will run in a power cut" without checking the per-model backup current.
+- Carrying Kent G3 menu habits (passwords, parallel DIP positions) onto this platform.
+
+## When to escalate
+
+<Escalate />
+
+## Related pages
+
+- [Common Commissioning Checklist](/checklists/common-commissioning)
+- [Isolation & Shutdown](/safety/isolation-and-shutdown)

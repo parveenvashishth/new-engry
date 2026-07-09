@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450" role="img" aria-label="Essential versus non-essential loads at the distribution board">
+<defs><marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2E9E5B"/></marker><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#C63D3D"/></marker><marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0057A8"/></marker><marker id="ad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#003F7D"/></marker></defs>
+<rect width="800" height="450" fill="#F2F6FB"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<rect x="0" y="0" width="800" height="44" fill="#0057A8"/><text x="400.0" y="29" font-size="19" font-weight="700" fill="#FFFFFF" text-anchor="middle">What belongs on the Backup port</text>
+<rect x="60" y="120" width="150" height="100" rx="10" fill="#FFFFFF" stroke="#0057A8" stroke-width="2.6"/>
+<rect x="74" y="132" width="122" height="30" rx="4" fill="#E8EFF7" stroke="#003F7D" stroke-width="1.6"/>
+<circle cx="84" cy="178" r="4" fill="#2E9E5B"/><circle cx="100" cy="178" r="4" fill="#E8A13A"/>
+<text x="135.0" y="198" font-size="13.5" font-weight="700" fill="#003F7D" text-anchor="middle">Kent Hybrid</text>
+<text x="135.0" y="213" font-size="12" font-weight="400" fill="#8A97A6" text-anchor="middle">Inverter</text>
+<text x="135" y="246" font-size="12.5" font-weight="700" fill="#2E9E5B" text-anchor="middle">BACKUP port</text>
+<line x1="212" y1="170" x2="292" y2="130" stroke="#2E9E5B" stroke-width="3.2" marker-end="url(#ag)"/>
+<rect x="300" y="76" width="220" height="300" rx="12" fill="#F1FAF4" stroke="#2E9E5B" stroke-width="2.4"/>
+<text x="410" y="106" font-size="14.5" font-weight="700" fill="#2E9E5B" text-anchor="middle">ESSENTIAL sub-DB</text>
+<text x="410" y="126" font-size="12" font-weight="400" fill="#003F7D" text-anchor="middle">fed from BACKUP</text>
+<circle cx="330" cy="156" r="9" fill="#2E9E5B"/><path d="M325,156 l4,4 l7,-8" stroke="#fff" stroke-width="2.4" fill="none"/>
+<text x="352" y="161" font-size="13.5" font-weight="700" fill="#003F7D" text-anchor="start">Lights</text>
+<circle cx="330" cy="194" r="9" fill="#2E9E5B"/><path d="M325,194 l4,4 l7,-8" stroke="#fff" stroke-width="2.4" fill="none"/>
+<text x="352" y="199" font-size="13.5" font-weight="700" fill="#003F7D" text-anchor="start">Fans</text>
+<circle cx="330" cy="232" r="9" fill="#2E9E5B"/><path d="M325,232 l4,4 l7,-8" stroke="#fff" stroke-width="2.4" fill="none"/>
+<text x="352" y="237" font-size="13.5" font-weight="700" fill="#003F7D" text-anchor="start">Wi-Fi router</text>
+<circle cx="330" cy="270" r="9" fill="#2E9E5B"/><path d="M325,270 l4,4 l7,-8" stroke="#fff" stroke-width="2.4" fill="none"/>
+<text x="352" y="275" font-size="13.5" font-weight="700" fill="#003F7D" text-anchor="start">TV</text>
+<circle cx="330" cy="308" r="9" fill="#2E9E5B"/><path d="M325,308 l4,4 l7,-8" stroke="#fff" stroke-width="2.4" fill="none"/>
+<text x="352" y="313" font-size="13.5" font-weight="700" fill="#003F7D" text-anchor="start">Phone charging</text>
+<line x1="212" y1="200" x2="548" y2="200" stroke="#8A97A6" stroke-width="3.2"/>
+<line x1="548" y1="200" x2="556" y2="200" stroke="#8A97A6" stroke-width="3.2" marker-end="url(#ad)"/>
+<text x="260" y="190" font-size="11.5" font-weight="400" fill="#8A97A6" text-anchor="start">grid-only feed</text>
+<rect x="560" y="76" width="220" height="300" rx="12" fill="#FBF1F1" stroke="#C63D3D" stroke-width="2.4"/>
+<text x="670" y="106" font-size="14.5" font-weight="700" fill="#C63D3D" text-anchor="middle">GRID-ONLY circuits</text>
+<text x="670" y="126" font-size="12" font-weight="400" fill="#003F7D" text-anchor="middle">never on backup</text>
+<circle cx="590" cy="156" r="9" fill="#C63D3D"/><path d="M586,152 l8,8 M594,152 l-8,8" stroke="#fff" stroke-width="2.4" fill="none"/>
+<text x="612" y="161" font-size="13.5" font-weight="700" fill="#003F7D" text-anchor="start">Air conditioners</text>
+<circle cx="590" cy="194" r="9" fill="#C63D3D"/><path d="M586,190 l8,8 M594,190 l-8,8" stroke="#fff" stroke-width="2.4" fill="none"/>
+<text x="612" y="199" font-size="13.5" font-weight="700" fill="#003F7D" text-anchor="start">Geyser / heater</text>
+<circle cx="590" cy="232" r="9" fill="#C63D3D"/><path d="M586,228 l8,8 M594,228 l-8,8" stroke="#fff" stroke-width="2.4" fill="none"/>
+<text x="612" y="237" font-size="13.5" font-weight="700" fill="#003F7D" text-anchor="start">Pumps &amp; motors</text>
+<circle cx="590" cy="270" r="9" fill="#C63D3D"/><path d="M586,266 l8,8 M594,266 l-8,8" stroke="#fff" stroke-width="2.4" fill="none"/>
+<text x="612" y="275" font-size="13.5" font-weight="700" fill="#003F7D" text-anchor="start">Oven / induction</text>
+<circle cx="590" cy="308" r="9" fill="#C63D3D"/><path d="M586,304 l8,8 M594,304 l-8,8" stroke="#fff" stroke-width="2.4" fill="none"/>
+<text x="612" y="313" font-size="13.5" font-weight="700" fill="#003F7D" text-anchor="start">EV charging</text>
+<rect x="60" y="396" width="720" height="40" rx="8" fill="#FFFFFF" stroke="#0057A8" stroke-width="1.8"/>
+<text x="420" y="421" font-size="12.8" font-weight="700" fill="#003F7D" text-anchor="middle">Sorting rule: if losing it for an evening hurts, it is essential — if it heats or has a big motor, it is not.</text>
+</g></svg>

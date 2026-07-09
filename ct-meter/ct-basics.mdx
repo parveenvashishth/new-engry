@@ -1,0 +1,95 @@
+---
+title: "CT Basics"
+description: "What the CT does for a hybrid system, the clamp rule, ratio discipline and lead-length limits."
+---
+
+import { SITE_NAME } from '/snippets/site.mdx';
+import { Applicability } from '/snippets/applicability.mdx';
+import { Escalate } from '/snippets/escalation.mdx';
+
+The CT is the hybrid's eyes on the grid connection. Everything smart — self-use, export
+limiting, the energy display — is only as correct as this one clamp.
+
+<Applicability labels={["Common"]} />
+
+<Warning>
+**For trained/authorized installers only.** Isolate the AC conductor before clamping anything
+around it. {/* CITE: Q-37 §3.9 caution p.26(print)/p.30(PDF) */}
+</Warning>
+
+## What the CT is for
+
+A CT (current transformer) clips around the grid conductor and reports the current flowing
+through it. From that, the inverter knows **whether the site is importing or exporting, and
+how much** — the signal that drives self-use logic, zero-export control and the power figures
+on the display. No healthy CT signal, no working control.
+{/* CITE: role per Q-37 §3.9 p.26(print)/p.30(PDF) + Q-38 §5.6.1.1 p.37(print)/p.41(PDF) */}
+
+## The clamp rule
+
+- The CT clamps around **one conductor: the live**. Clamping live and neutral together
+  cancels the magnetic fields — the CT reads 0 W and the control logic goes blind.
+  {/* CITE: workbook TP-38/T7 (field-validated physics) */}
+- Close the clamp until it **clicks** fully shut — a half-latched CT under-reads.
+  {/* CITE: Q-38 §5.6.1.1 close-until-click p.37(print)/p.41(PDF) */}
+- Where it clamps and which way the arrow faces is its own discipline:
+  [Direction & Location](/ct-meter/direction-and-location).
+
+## Ratio discipline
+
+A CT reports a scaled-down current; the **ratio setting tells the inverter the scale**. Wrong
+ratio = every power figure wrong by a large factor, and export limits enforced against the
+wrong numbers. {/* CITE: workbook TP-39 (official) */}
+
+<Warning>
+**Pending Kent validation.** [KNB-VAL-08]
+The shipped CT scheme and ratio per Kent SKU are under confirmation. Until published here:
+**read the ratio off the shipped CT's nameplate and set exactly that — never assume a
+default.** On the Kent G3, the box-kit CT and the meter-scheme CT carry different ratios;
+the kit table is on [Kent G3 CT & Meter](/g3/ct-and-meter).
+{/* CITE: Q-37 §1.3/§3.9 vs §5.13.1 — workbook C-16 handling */}
+</Warning>
+
+## Lead length — the quiet killer
+
+The CT's analog signal is millivolt-class: long or improvised extensions pick up noise, and
+noise reads as phantom import/export that the control chases.
+
+- The Kent G3 box kit ships with a **1 m, 2.3 mm² CT lead** — that is the design length.
+  {/* CITE: Q-37 §3.9 p.26(print)/p.30(PDF) */}
+
+<Warning>
+**Pending Kent validation.** [KNB-VAL-23]
+The approved CT-lead extension method per Kent SKU is under confirmation. Until published
+here: **do not extend CT leads.** If the supplied lead cannot reach the grid connection
+point, use the platform's **meter scheme** instead — never a spliced-on length of flex.
+{/* CITE: in-box lead Q-37 §3.9; risk pattern per workbook TP-40/T7 */}
+</Warning>
+
+## CT scheme vs meter scheme
+
+Both platforms can sense the grid either with CT(s) directly on the conductor or through a
+supported **energy meter** (which carries its own CTs and talks RS485 to the inverter). One
+scheme per site — if CTs are connected on the Kent G3, the smart meter is not essential.
+Platform specifics: [Kent M1 CT & Meter](/m1/ct-and-meter) ·
+[Kent G3 CT & Meter](/g3/ct-and-meter).
+{/* CITE: Q-37 §1.5 note p.5(print)/p.9(PDF); Q-38 §5.6.1.2 p.38(print)/p.42(PDF) */}
+
+## Common mistakes
+
+- CT around live + neutral — load reads 0 W. {/* CITE: workbook T7 */}
+- Ratio typed from memory instead of the shipped CT's nameplate. [KNB-VAL-08]
+- CT lead extended with random 1.5 mm flex "just two metres" — phantom export follows.
+  [KNB-VAL-23]
+- Half-latched clamp that never clicked — under-reads until someone leans on it.
+
+## When to escalate
+
+<Escalate />
+
+## Related pages
+
+- [Direction & Location](/ct-meter/direction-and-location)
+- [Wrong-CT Symptoms](/ct-meter/wrong-ct-symptoms)
+- [Kent M1 CT & Meter](/m1/ct-and-meter)
+- [Kent G3 CT & Meter](/g3/ct-and-meter)

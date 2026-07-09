@@ -1,0 +1,55 @@
+---
+title: "Battery Not Charging"
+description: "PV or grid available but the battery won't take charge — the triage flow."
+---
+
+import { SITE_NAME } from '/snippets/site.mdx';
+import { Applicability } from '/snippets/applicability.mdx';
+import { Escalate } from '/snippets/escalation.mdx';
+
+**Symptom:** sun or grid available, yet the battery sits at the same SOC — or charge current
+is far below expectation.
+
+<Applicability labels={["Common", "Kent Lithium Battery"]} />
+
+## Check first
+
+1. **Is SOC live and updating on the display?** No live SOC = comm problem — the crossover
+   cable check comes **before** any settings work.
+   {/* CITE: workbook T9 battery-comm flow + TP-98 */}
+2. **Is charging even scheduled right now?** Mode and TOU window on the platform's settings
+   page — a battery told to idle until a window opens is obeying, not failing.
+3. **What does the display flag?** Note the exact message and the SOC/voltage pair.
+
+## Causes
+
+| Cause | How to confirm | Fix |
+|---|---|---|
+| BMS comms down | SOC missing/stuck/0 %; Kent G3 **CAN Fail** · Kent M1 **E400–E402** | [Comm Fault](/troubleshooting/comm-fault) flow — cable first {/* CITE: Q-37 §7 p.70(print)/p.74(PDF); Q-38 §9.5 p.80(print)/p.85(PDF) */} |
+| Wrong battery selection | Kent G3 **BatName-FAIL** · model on display ≠ Pylon-family entry | Correct the battery selection per the platform commissioning page {/* CITE: Q-37 §9 FAQ Q2 p.85(print)/p.89(PDF); workbook TP-97 */} |
+| Grid-charge not enabled (grid was the expected source) | **Kent M1:** grid-charge is OFF by default · **Kent G3:** *Allow grid charging* OFF or charge-window current at 0 | Enable deliberately per the platform settings page; set the grid-charge current {/* CITE: Q-38 §6.3.4 p.59(print)/p.64(PDF); Q-37 §5.13.3 p.62-63(print)/p.66-67(PDF) */} |
+| Battery already at target | SOC at 100 % or at the mode's target; Kent M1 **E406 / OV-Vbatt-class** at full | Nothing to fix — verify against the mode's target {/* CITE: Q-38 §9.5 E406 p.80(print)/p.85(PDF) */} |
+| Charge current capped by the bank | Charge steady at packs × pack limit, no fault | Design behaviour — [Not Charging / Not Discharging](/battery/not-charging-discharging); add packs or set inverter currents to the bank {/* CITE: Q-39; workbook TP-99 */} |
+| Pack in temperature protection | Kent M1 **E409/E410**; extreme ambient | Wait for temperature to normalise; fix the siting if heat-driven {/* CITE: Q-38 §9.5 p.80(print)/p.85(PDF) */} |
+| Pack dormant after deep discharge | Voltage very low; pack unresponsive | Wake via the platform's official function — Kent G3 **Battery Wakeup switch** [KNB-VAL-18 — switch only, never keyed-in voltages] · Kent M1 **Activate Bat**; pack still silent → [KNB-VAL-21] battery-service case {/* CITE: Q-37 §5.8 p.50(print)/p.54(PDF); Q-38 §6.3.4 p.59(print)/p.64(PDF) */} |
+
+<Note>
+After any comm repair on this flow, finish with the full-charge SOC verification from
+[SOC Mismatch](/battery/soc-mismatch) — drift accumulated while the link was down does not
+clear itself.
+</Note>
+
+## Escalate when
+
+- BMS stays silent after the cable is verified against the pin card **and** the battery
+  selection is correct — battery-level case. {/* CITE: workbook T9 escalation trigger */}
+- **E400/E403-class** faults survive the one-restart rule.
+- A pack refuses the official wake procedure. [KNB-VAL-21]
+
+<Escalate />
+
+## Related pages
+
+- [Cable Checks](/battery/cable-checks)
+- [Not Charging / Not Discharging](/battery/not-charging-discharging)
+- [Battery Not Discharging](/troubleshooting/battery-not-discharging)

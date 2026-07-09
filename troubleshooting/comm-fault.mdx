@@ -1,0 +1,61 @@
+---
+title: "Comm Fault"
+description: "Battery, meter and parallel communication failures — the cable-first triage flow."
+---
+
+import { SITE_NAME } from '/snippets/site.mdx';
+import { Applicability } from '/snippets/applicability.mdx';
+import { Escalate } from '/snippets/escalation.mdx';
+
+**Symptom:** a comm alarm on the display, missing SOC, frozen meter data, or parallel units
+that stopped talking.
+
+<Applicability labels={["Common", "Kent Lithium Battery"]} />
+
+## Check first
+
+1. **Which link?** Battery (SOC/BMS), meter (grid data), or parallel bus — the alarm string
+   names it; fix one link at a time.
+2. **Kent battery link down? Crossover cable first.** A straight RJ45 on this pairing is a
+   guaranteed comm failure — verify the labelled cable before any settings work.
+   {/* CITE: workbook TP-98/C-21; Q-39 */}
+3. **Connectors seated, correct port?** Click-home RJ45s at both ends, on the port the
+   platform page names — before deeper diagnosis.
+
+## Causes
+
+| Link | How it shows | Fix |
+|---|---|---|
+| Battery — cable | Kent G3 **CAN Fail** · Kent M1 **E400–E402**; SOC missing/0 % | [Cable Checks](/battery/cable-checks): label, continuity vs the pin card, seating; field fallback re-termination {/* CITE: Q-37 §7 p.70(print)/p.74(PDF) + §9 FAQ Q1 p.85(print)/p.89(PDF); Q-38 §9.5 p.80(print)/p.85(PDF) */} |
+| Battery — selection | Kent G3 **BatName-FAIL** · wrong model shown | Select the Pylon-family entry per the platform commissioning page — after the cable is proven {/* CITE: Q-37 §9 FAQ Q2 p.85(print)/p.89(PDF); workbook TP-97 */} |
+| Battery — power/wake | Kent G3 **No-Battery**; pack dark | Battery breaker/switch states; wake per [Not Charging / Not Discharging](/battery/not-charging-discharging); "No Battery" menu option exists only to suppress the alarm while a battery is genuinely absent {/* CITE: Q-37 §9 FAQ Q7 p.85(print)/p.89(PDF) */} |
+| Meter | Kent G3 **MET-SLT-Fail** / meter-fault class; grid data frozen | A/B polarity per the platform pin map, meter type selection, meter supply live — see [Meter & Phase Matching](/ct-meter/meter-phase-matching) {/* CITE: Q-37 §9 FAQ Q3 p.85(print)/p.89(PDF); workbook T9 meter flow */} |
+| Parallel bus | Kent M1 **E606 (parallel machine abnormal)** · sharing erratic between units | Parallel cabling, DIP/termination and addresses per the platform page — [Kent M1 Comms & Datalogger](/m1/comms-and-datalogger) · [Kent G3 Comms & Parallel](/g3/comms-and-parallel); the DIP scheme differs per platform ([cheat card](/mixed-fleet/cheat-card)) {/* CITE: Q-38 §9.5 E606 p.81(print)/p.86(PDF); Q-37 §3.10.7 p.33(print)/p.37(PDF) */} |
+| Multi-pack bank internal | One pack's data missing; aggregation odd | Pack addresses per the address map on the commissioning sheet; master pack carries the bank {/* CITE: Q-39; workbook TP-100 */} |
+
+<Note>
+**Datalogger stick "offline" is not a display comm fault.** The stick is fitted physically
+per the installation pages and is **activated with Kent Central Command — documentation to
+follow.** Nothing in commissioning or troubleshooting here depends on it.
+{/* KENT POLICY: Centcom deferral per content standards */}
+</Note>
+
+<Note>
+After restoring a battery link, close with the **full-charge SOC verification** from
+[SOC Mismatch](/battery/soc-mismatch) — the drift accumulated offline doesn't clear itself.
+</Note>
+
+## Escalate when
+
+- BMS silent after cable **and** selection are verified — battery-level case for Kent
+  service. {/* CITE: workbook T9 escalation trigger */}
+- A meter is dead with wiring, selection and supply verified — replacement case.
+- Parallel sync fails on a verified cabling/DIP/address setup.
+
+<Escalate />
+
+## Related pages
+
+- [Cable Checks](/battery/cable-checks)
+- [BMS Comms Basics](/battery/bms-comms-basics)
+- [Meter & Phase Matching](/ct-meter/meter-phase-matching)

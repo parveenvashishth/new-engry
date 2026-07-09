@@ -1,0 +1,65 @@
+---
+title: "Nuisance Tripping"
+description: "RCD/ELCB or breaker trips around outages, mornings or backup tests — the triage flow."
+---
+
+import { SITE_NAME } from '/snippets/site.mdx';
+import { Applicability } from '/snippets/applicability.mdx';
+import { Escalate } from '/snippets/escalation.mdx';
+
+**Symptom:** the site's RCD/ELCB (or a breaker) trips — at every grid outage, on dewy
+mornings, during the backup test, or seemingly at random.
+
+<Applicability labels={["Common"]} />
+
+<Warning>
+**Never bypass, bridge or remove an RCD to "get it running".** Protection stays in the
+circuit, full stop. A trip is information — read it.
+{/* CITE: safety/authorized-only-actions never-list */}
+</Warning>
+
+## Check first
+
+1. **When exactly does it trip?** Outage-linked → neutral–earth behaviour in backup. Dewy
+   mornings → PV insulation. Under one appliance → that appliance. Random → measure, don't
+   guess. {/* CITE: workbook T9 RCD flow */}
+2. **Which device trips** — the main RCD, a sub-circuit RCD, or an MCB? An MCB is
+   overcurrent, not leakage — different flow ([Backup Not Working](/troubleshooting/backup-not-working)).
+3. **Record the site's N–E voltage** in both grid and backup states — Kent service will ask
+   for it. [KNB-VAL-04]
+
+## Causes
+
+| Cause | How to confirm | Fix |
+|---|---|---|
+| Neutral–earth behaviour during backup | Trips **only** when the grid drops or returns; N–E voltage shifts in backup | Bonding scheme is under Kent confirmation [KNB-VAL-04] — record N–E readings both states, wire backup earth exactly per the platform AC page, escalate the pattern with readings {/* CITE: Q-38 §5.7 backup-PE mandate p.46(print)/p.51(PDF) */} |
+| PV insulation low in damp | Trips/faults cluster on dew or rain mornings; Kent M1 **E304 (leakage current)** / **E305 (rainy-day ISO)** · Kent G3 **ILeak-PRO / PV ISO-PRO** | Insulation-test the strings; find the wet connector/chafed cable; E305's own guidance covers the drying-out case {/* CITE: Q-38 §9.5 p.79(print)/p.84(PDF); Q-37 §7 p.70-71(print)/p.74-75(PDF) */} |
+| RCD type/rating mismatch for inverter circuits | Trips with no measurable leakage; device nameplate vs Kent guide | Approved RCD types/ratings per Kent SKU are under confirmation [KNB-VAL-04] — do not swap protection ad hoc; escalate with the device's nameplate photo |
+| Genuine leakage on a load circuit | Trips isolate to one circuit/appliance on sectionalising | Fix the appliance/circuit — not an inverter matter |
+| Overcurrent, not leakage | The tripping device is an MCB; clamp confirms | Sizing/load flow — [Backup Not Working](/troubleshooting/backup-not-working) |
+
+<Warning>
+**Pending Kent validation.** [KNB-VAL-04]
+The neutral–earth bonding scheme in backup and the approved RCD types/ratings per Kent SKU
+are under confirmation with Kent engineering. Until published here: wire PE and backup earth
+exactly per the platform AC pages, **record N–E voltage in grid and backup states** on every
+affected site, change no protection devices ad hoc, and escalate persistent outage-linked
+tripping with those readings attached.
+</Warning>
+
+## Escalate when
+
+- Outage-linked tripping persists on a site wired exactly per the platform AC pages — send
+  the N–E readings, RCD nameplate photo and trip log. [KNB-VAL-04]
+- Leakage-class faults persist after the strings insulation-test clean and connectors are
+  verified dry/sound.
+- Anyone proposes running without the RCD "for now" — that is a stop-work, not a workaround.
+
+<Escalate />
+
+## Related pages
+
+- [Kent M1 AC Wiring](/m1/ac-wiring)
+- [Kent G3 AC Wiring](/g3/ac-wiring)
+- [Backup Not Working](/troubleshooting/backup-not-working)
+- [When to Escalate](/troubleshooting/when-to-escalate)

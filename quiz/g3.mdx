@@ -1,0 +1,102 @@
+---
+title: "Quiz — Kent G3 Hybrid Inverter"
+description: "10 questions on the Kent G3 group. Answer key with citations at the end."
+---
+
+import { Applicability } from '/snippets/applicability.mdx';
+
+Ten questions from the [Kent G3](/g3/overview) group. Attempt all ten before checking the key.
+Suggested pass mark: **8/10**.
+
+<Applicability labels={["Kent G3 Hybrid Inverter"]} />
+
+## Questions
+
+**1.** The Kent G3 Quick Setting sequence on the HMI runs in this order:
+
+- A. Grid code → Time → Battery → Storage mode → Meter/CT
+- B. Time → Meter/CT → Grid code → Storage mode → Battery setting
+- C. Battery setting → Meter/CT → Time → Grid code → Storage mode
+- D. Storage mode → Battery → Time → Meter/CT → Grid code
+
+**2.** The Kent G3 parallel limit is:
+
+- A. 4 units, any model mix
+- B. 8 units with a combiner
+- C. Unlimited on a shared bus
+- D. 6 identical units — different models never parallel
+
+**3.** Kent G3 AC terminal torque is:
+
+- A. 1.2 N·m
+- B. 2 N·m
+- C. 4–5 N·m
+- D. 8 N·m
+
+**4.** For the Kent Lithium Battery, the Kent G3 battery menu selection is:
+
+- A. The LV Pylon-family entry (PYLON_LV)
+- B. The HV entry
+- C. "No Battery"
+- D. Any lithium entry — they are equivalent
+
+**5.** The Kent G3 mounting rule (Kent SOP) is:
+
+- A. Vertical or ≤ 15° back tilt
+- B. Vertical ± 5°
+- C. Any angle up to 45°
+- D. Horizontal allowed on flat roofs
+
+**6.** In a Kent G3 parallel chain, HMI addresses are set as:
+
+- A. Master = 0, slaves 1, 2, …
+- B. All units = 1
+- C. Master = 1 (mandatory), slaves 2, 3, … — never 0
+- D. Addresses are automatic
+
+**7.** Kent G3 backup overload capability is:
+
+- A. 2× rated power for 10 seconds
+- B. 1.5× rated for 60 seconds
+- C. 3× rated for 5 seconds
+- D. None — rated power is the hard ceiling
+
+**8.** On the Kent G3 DRM port (RJ45 pins 5 & 6):
+
+- A. Open pins = normal operation
+- B. Shorted = inverter generates; open = shutdown within 5 s
+- C. It is the datalogger port
+- D. It is the meter RS485 port
+
+**9.** A generator on the Kent G3 GEN port must be:
+
+- A. Single-phase, any size
+- B. Inverter-type only
+- C. Below 5 kVA regardless of model
+- D. Three-phase, up to rated power, feeding backup loads — grid-side loads need an ATS
+
+**10.** Kent G3 ECO standby behaviour engages when:
+
+- A. The grid fails
+- B. PV is under 100 W and SOC is below the overdischarge point — the unit stands by from grid and the pack recharges first
+- C. SOC reaches 100 %
+- D. The customer presses the power key twice
+
+## Answer key
+
+1. **B** {/* CITE: Q-37 §5.13.1 p.57(print)/p.61(PDF) — Quick Setting order (Phase-2 erratum-fixed sequence) */}
+2. **D** {/* CITE: Q-37 §3.10.7 p.33(print)/p.37(PDF) — max 6, no model mixing */}
+3. **C** {/* CITE: Q-37 §3.8 torque/cross-section table p.25(print)/p.29(PDF) */}
+4. **A** {/* CITE: Q-37 §5.13.1 item 5 p.59(print)/p.63(PDF); §5.7 battery-setting screen via workbook TP-97 (official) */}
+5. **B** {/* CITE: Q-37 §3.3 p.17(print)/p.21(PDF) — stricter of the manual's two figures adopted per Kent SOP (workbook TP-71/C-15) */}
+6. **C** {/* CITE: Q-37 §5.11 p.55(print)/p.59(PDF); §5.13.3 Step 8 p.66(print)/p.70(PDF) */}
+7. **A** {/* CITE: Q-37 §8 p.74(print)/p.78(PDF) — 2× rated, 10 s */}
+8. **B** {/* CITE: Q-37 §3.10.5.1 p.32(print)/p.36(PDF) */}
+9. **D** {/* CITE: Q-37 §8 generator input p.74(print)/p.78(PDF); ATS + backup-loads rule per workbook TP-75 (official-anchored) */}
+10. **B** {/* CITE: Q-37 §5.8 ECO function p.50(print)/p.54(PDF) */}
+
+## Related pages
+
+- [Kent G3 Commissioning](/g3/commissioning)
+- [Kent G3 Settings Reference](/g3/settings-reference)
+- [Kent G3 Commissioning Checklist](/checklists/g3-commissioning)

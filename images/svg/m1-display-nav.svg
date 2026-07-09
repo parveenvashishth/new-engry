@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450" role="img" aria-label="Kent M1 display navigation mock-up">
+<defs><marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2E9E5B"/></marker><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#C63D3D"/></marker><marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0057A8"/></marker><marker id="ad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#003F7D"/></marker></defs>
+<rect width="800" height="450" fill="#F2F6FB"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<rect x="0" y="0" width="800" height="44" fill="#0057A8"/><text x="400.0" y="29" font-size="19" font-weight="700" fill="#FFFFFF" text-anchor="middle">Kent M1 — LCD keys and menu map</text>
+<rect x="52" y="76" width="300" height="210" rx="12" fill="#FFFFFF" stroke="#003F7D" stroke-width="2.6"/>
+<rect x="74" y="98" width="256" height="92" rx="6" fill="#0E2438" stroke="#0057A8" stroke-width="2"/>
+<text x="202.0" y="124" font-size="12.5" font-weight="400" fill="#9FD1FF" text-anchor="middle">Solar · Battery % </text>
+<text x="202.0" y="145" font-size="12.5" font-weight="400" fill="#9FD1FF" text-anchor="middle">Grid · Load flow</text>
+<text x="202.0" y="166" font-size="12.5" font-weight="400" fill="#9FD1FF" text-anchor="middle">status + alarms</text>
+<rect x="74.0" y="248" width="56.5" height="26" rx="6" fill="#EDF2F8" stroke="#8A97A6" stroke-width="1.6"/>
+<text x="102.25" y="266" font-size="11.5" font-weight="700" fill="#003F7D" text-anchor="middle">ESC</text>
+<rect x="140.5" y="248" width="56.5" height="26" rx="6" fill="#EDF2F8" stroke="#8A97A6" stroke-width="1.6"/>
+<text x="168.75" y="266" font-size="11.5" font-weight="700" fill="#003F7D" text-anchor="middle">UP</text>
+<rect x="207.0" y="248" width="56.5" height="26" rx="6" fill="#EDF2F8" stroke="#8A97A6" stroke-width="1.6"/>
+<text x="235.25" y="266" font-size="11.5" font-weight="700" fill="#003F7D" text-anchor="middle">DOWN</text>
+<rect x="273.5" y="248" width="56.5" height="26" rx="6" fill="#EDF2F8" stroke="#8A97A6" stroke-width="1.6"/>
+<text x="301.75" y="266" font-size="11.5" font-weight="700" fill="#003F7D" text-anchor="middle">ENTER</text>
+<text x="202" y="316" font-size="13" font-weight="700" fill="#003F7D" text-anchor="middle">Home screen = live energy flow</text>
+<text x="202" y="336" font-size="12.3" font-weight="400" fill="#003F7D" text-anchor="middle">UP / DOWN browse the read-only data pages</text>
+<rect x="420" y="76" width="330" height="250" rx="10" fill="#FFFFFF" stroke="#0057A8" stroke-width="2"/>
+<text x="585" y="104" font-size="15" font-weight="700" fill="#0057A8" text-anchor="middle">Menu map</text>
+<text x="444" y="132" font-size="13.5" font-weight="700" fill="#003F7D" text-anchor="start">Home → data pages</text>
+<text x="444" y="151" font-size="12.3" font-weight="400" fill="#8A97A6" text-anchor="start">solar · battery · grid · load — view only</text>
+<text x="444" y="176" font-size="13.5" font-weight="700" fill="#003F7D" text-anchor="start">Settings (first run, in order)</text>
+<text x="444" y="195" font-size="12.3" font-weight="400" fill="#003F7D" text-anchor="start">time → meter/CT → grid standard →</text>
+<text x="444" y="220" font-size="12.3" font-weight="400" fill="#003F7D" text-anchor="start">operation mode → battery type + BMS</text>
+<text x="444" y="245" font-size="13.5" font-weight="700" fill="#C63D3D" text-anchor="start">Advanced settings</text>
+<text x="444" y="264" font-size="12.3" font-weight="400" fill="#003F7D" text-anchor="start">authorized installers only — partner-gated</text>
+<rect x="52" y="360" width="698" height="56" rx="10" fill="#FFF9EE" stroke="#E8A13A" stroke-width="2"/>
+<text x="400" y="384" font-size="13.5" font-weight="700" fill="#003F7D" text-anchor="middle">ENTER opens · ESC backs out — nothing is saved until the screen confirms.</text>
+<text x="400" y="404" font-size="12.6" font-weight="400" fill="#003F7D" text-anchor="middle">Alarm code on screen? Photograph it and call Kent service.</text>
+</g></svg>

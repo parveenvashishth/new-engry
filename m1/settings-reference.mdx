@@ -1,0 +1,117 @@
+---
+title: "Kent M1 Settings Reference"
+description: "Work modes, TOU, battery thresholds, zero-export stack and grid parameters — what each setting does."
+---
+
+import { SITE_NAME } from '/snippets/site.mdx';
+import { Applicability } from '/snippets/applicability.mdx';
+import { Escalate } from '/snippets/escalation.mdx';
+
+What every field-relevant Kent M1 LCD setting does, and the Kent rules around it. This page
+never applies to the Kent G3 — parameter names and units differ between platforms.
+
+<Applicability labels={["Kent M1 Hybrid Inverter", "Kent Lithium Battery"]} />
+
+<Warning>
+**For trained/authorized installers only.** Advanced pages are password-locked
+(partner-gated). Grid protection points may be changed **only with utility consent**.
+{/* CITE: Q-38 §6.3.6-6.3.7 p.62-66(print)/p.67-71(PDF); KENT POLICY: partner gating */}
+</Warning>
+
+## Work modes (System Setting)
+
+{/* CITE: Q-38 §6.3.3 p.57(print)/p.62(PDF) */}
+
+| Mode | Behaviour |
+|---|---|
+| **Self Use** | PV → loads first, surplus → battery, remainder → grid; battery covers loads when PV is short. |
+| **Sell First** | Maximise PV feed-in to the grid. |
+| **Back Up** | Battery held at a set SOC while the grid allows — the outage-first mode. |
+| **Custom** | Site-specific combination. |
+
+For lithium batteries targets are in **SOC**; for other types, in **voltage**.
+{/* CITE: Q-38 §6.3.3 item ② p.57(print)/p.62(PDF) */}
+
+## Time of Use (TOU)
+
+- **6 time slots that must tile the full 24 hours**; slot boundaries are linked — changing
+  one end moves its neighbour. Each slot: Idle / Charge / Discharge, a **Max Power in
+  watts**, a target SOC (Li) or voltage (lead-acid), and day-of-week selection.
+  {/* CITE: Q-38 §6.3.3 TOU table p.58(print)/p.63(PDF) */}
+- In Sell First, the battery may discharge to the grid even inside a charge window if SOC
+  exceeds the set point. {/* CITE: Q-38 §6.3.3 TOU note p.58(print)/p.63(PDF) */}
+
+## Battery settings
+
+{/* CITE: Q-38 §6.3.4 p.59-60(print)/p.64-65(PDF) */}
+
+- Battery type, capacity, **max charge current**, **max discharge current**, **BMS protocol**.
+  Set max currents to the bank's real capability when below the inverter maximum — see
+  [Battery Wiring](/m1/battery-wiring).
+- **Charging from grid is DISABLED by default.** For outage-first Indian sites, enable it
+  deliberately and set the max grid-charge current — otherwise the battery may be empty when
+  the first cut comes.
+- **Shutdown / Warn / Restart SOC:** inverter shuts down below Shutdown, alarms below Warn,
+  resumes AC output at Restart.
+- **Activate Bat:** timed wake-up that prevents deep discharge on idle systems.
+- Lead-acid page: float / constant-voltage / equalization voltages, equalization interval and
+  duration, temperature compensation (PT1000), and cable-impedance compensation.
+
+## Zero-export stack
+
+{/* CITE: Q-38 §6.3.3 items ⑤⑥⑧ + peak shaving p.57-58(print)/p.62-63(PDF) */}
+
+| Setting | What it does |
+|---|---|
+| **Solar Sell** | Enables feed-in. **Leave OFF for zero-export intent.** |
+| **Max sell power** | Caps feed-in power (meter/CT required). |
+| **Sell offset** | Compensates metering error so anti-backflow never over-sells. |
+| **Grid Peak-shaving** | Caps grid draw at the set value; PV + battery supplement; grid rises only if the load is still short. Set to the site's sanctioned load. |
+
+An anti-backflow breach raises **E105** on the LCD.
+{/* CITE: Q-38 §9.5 fault table via workbook TP-90/TP-95 (official) */}
+
+<Warning>
+**Pending Kent validation — witness test mandatory.** [KNB-VAL-07]
+The exact zero-feed behaviour of "Max sell power = 0" is under bench confirmation. Until
+published here, every export-limited site gets the zero-export witness test before sign-off.
+</Warning>
+
+## Grid settings
+
+- Safety code selection confirms with **"Setting" → "OK"**. Grid pages expose
+  connect/reconnect voltage-frequency windows and slopes, reconnection delay, PF, the
+  10-minute overvoltage threshold, and two-level OV/UV/OF/UF thresholds with detection times.
+  **Change protection points only with utility consent**, and only per the Kent parameter
+  sheet. [KNB-VAL-01]
+  {/* CITE: Q-38 §6.3.6 p.62-64(print)/p.67-69(PDF) */}
+
+## Advanced page (partner-gated unlock)
+
+Parallel switch, number of parallel inverters, master/slave role, multi-inverter-one-pack
+option, feedback source, **Meter CT orientation** and **CT Ratio**; DRM enable, NPE Relay
+Check, GridSeamlessSwitch, insulation-protection enable, enclosure grounding test, NPE
+voltage threshold, AFCI enable/clearance, system self-check.
+{/* CITE: Q-38 §6.3.7 p.65-66(print)/p.70-71(PDF) */}
+
+<Note>
+If a value you expect is not printed here, check for a **KNB-VAL block** — it is pending
+confirmation, not hidden.
+</Note>
+
+## Common mistakes
+
+- Grid charging left at default OFF on a backup-first site.
+- TOU slots that don't tile 24 h — the linked boundaries fight back.
+- "Solar Sell ON, Max sell power 0" configured without the witness test. [KNB-VAL-07]
+- Editing grid protection thresholds without utility consent.
+
+## When to escalate
+
+<Escalate />
+
+## Related pages
+
+- [Kent M1 Commissioning](/m1/commissioning)
+- [Kent M1 GEN Port](/m1/gen-port)
+- [Mixed-Fleet Cheat Card](/mixed-fleet/cheat-card)

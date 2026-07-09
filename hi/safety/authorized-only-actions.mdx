@@ -1,0 +1,63 @@
+---
+title: "सिर्फ़ Authorized के लिए काम"
+description: "वे settings और काम जो Kent-authorized लोगों के लिए reserved हैं — और क्यों।"
+---
+
+import { SITE_NAME } from '/snippets/site.mdx';
+import { Applicability } from '/snippets/applicability-hi.mdx';
+import { Escalate } from '/snippets/escalation-hi.mdx';
+
+Kent सिस्टम पर कुछ काम gated हैं। आपको धीमा करने के लिए नहीं — बल्कि इसलिए कि इनमें से हर
+काम, ग़लत होने पर, ऐसा safety event, compliance breach या warranty void बनाता है जिसकी क़ीमत
+पूरा channel चुकाता है।
+
+<Applicability labels={["Common", "Kent M1 Hybrid Inverter", "Kent G3 Hybrid Inverter", "Kent Lithium Battery"]} />
+
+<Warning>
+**सिर्फ़ trained/authorized installers के लिए।** बिना authorization gated काम की कोशिश partner
+accreditation ख़त्म कर सकती है और सिस्टम की warranty void कर सकती है।
+</Warning>
+
+## Gated: Kent training वाले authorized installers
+
+- **किसी भी platform पर advanced-menu access।** Parameter-lock और advanced-menu के passwords
+  partner-gated हैं और Kent M1 व Kent G3 में अलग-अलग हैं — mixed-fleet की classic ठोकर।
+  Public pages इन्हें कभी नहीं छापेंगे।
+- **कमीशनिंग के समय grid code का चुनाव** — site के DISCOM के लिए Kent parameter sheet के
+  मुताबिक, हूबहू। [KNB-VAL-01]
+- **Kent G3 की पहली कमीशनिंग** — पहला login **Installer** account से होना चाहिए।
+  {/* CITE: Q-37 §5.3 p.39-40(print) via workbook TP-77 (official) */}
+- **Battery protocol का चुनाव और BMS wiring** — battery pages पर दिया Kent F1 comm-cable नियम
+  भी इसमें शामिल है।
+
+## Gated: सिर्फ़ Kent service / utility की सहमति से
+
+- **Grid-protection के trip points।** Over/under-voltage और frequency protection की values
+  सिर्फ़ utility की सहमति और Kent के निर्देश से बदलती हैं — nuisance trips चुप कराने के लिए
+  कभी नहीं।
+  {/* CITE: Q-38 §9.5 p.78-81(print): protection points settable only with utility consent */}
+- **Wiring compartment से आगे कोई भी cover खोलना**; internal repairs।
+  {/* CITE: Q-37 §2.2 p.12(print)/p.16(PDF): no serviceable parts inside */}
+- **Firmware बदलना।** Field में कोई flashing नहीं; Kent से आई unit अनजानी screen के साथ boot
+  हो, तो photo लें और report करें। [KNB-VAL-12]
+- **Battery pack के internals** — cells, BMS boards और fuses factory/service का इलाक़ा हैं।
+
+## कभी नहीं — कोई भी नहीं
+
+- "आज चालू करके देना है" के नाम पर interlocks, RCDs या SPDs को bypass करना।
+- Backup board पर जुगाड़ के external N-E bonds। [KNB-VAL-04]
+- दूसरे brands/models के videos या documents की settings Kent unit पर लगाना।
+
+## आम गलतियाँ
+
+- "Customer ने दबाव डाला" — दबाव liability transfer नहीं करता; gated gated है।
+- Subcontractor crew से unlock password बाँटना — हर unlock attributable है।
+
+## Escalate कब करें
+
+<Escalate />
+
+## संबंधित पेज
+
+- [Public बनाम Partner कंटेंट](/hi/start-here/public-vs-partner)
+- [सर्विस टेक्नीशियन का रास्ता](/hi/start-here/service-tech-path)

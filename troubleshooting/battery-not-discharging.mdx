@@ -1,0 +1,56 @@
+---
+title: "Battery Not Discharging"
+description: "Full battery, yet the house runs on grid — the triage flow."
+---
+
+import { SITE_NAME } from '/snippets/site.mdx';
+import { Applicability } from '/snippets/applicability.mdx';
+import { Escalate } from '/snippets/escalation.mdx';
+
+**Symptom:** the battery holds charge but never supports the load — the site imports from
+the grid with a full bank, day after day.
+
+<Applicability labels={["Common", "Kent Lithium Battery"]} />
+
+## Check first
+
+1. **Mode and thresholds** on the platform's settings page — most "won't discharge" calls
+   are a reserve, a mode, or a TOU window doing its job.
+2. **Is the sensing right?** If the CT/meter is wrong, the inverter doesn't know the house
+   has load — [Energy-Flow Test](/ct-meter/energy-flow-test) direction check.
+3. **Is SOC live?** Comms down can freeze discharge decisions — verify the SOC updates.
+
+## Causes
+
+| Cause | How to confirm | Fix |
+|---|---|---|
+| Reserve / hold thresholds reached | **Kent G3:** SOC sits exactly at *Battery reserve* (default 80 %) on-grid · **Kent M1:** *Back Up* mode holding its SOC target | Working as designed — adjust the design values per the platform settings page if the customer's intent differs {/* CITE: Q-37 §5.13.3 Step 3 p.62(print)/p.66(PDF); Q-38 §6.3.3 p.57(print)/p.62(PDF) */} |
+| TOU window says idle/charge now | Slot table on the platform settings page vs the clock — and check the inverter time itself | Correct the windows (or the RTC) per the platform page {/* CITE: Q-38 §6.3.3 p.58(print)/p.63(PDF); Q-37 §5.6 p.48(print)/p.52(PDF) */} |
+| Low-SOC cut-offs reached | SOC at/below the platform's overdischarge/shutdown point | Legitimate protection — let it recharge; revisit reserve settings for backup-heavy homes {/* CITE: Q-37 §5.3 Step 4.2 p.40(print)/p.44(PDF); Q-38 §6.3.4 p.59(print)/p.64(PDF) */} |
+| Sensing wrong — inverter blind to the load | Direction test fails; load reads 0 W or signs flipped | Fix per [Wrong-CT Symptoms](/ct-meter/wrong-ct-symptoms), then re-test |
+| Kent G3 ECO standby behaviour | PV under 100 W **and** SOC below the overdischarge point; unit standby from grid | Design behaviour — the pack recharges first {/* CITE: Q-37 §5.8 ECO p.50(print)/p.54(PDF) */} |
+| Discharge capped by the bank | Discharge flatlines at packs × pack limit under big loads | Design behaviour — pack count vs the pairing matrix {/* CITE: Q-39; workbook TP-99 */} |
+| Comms down | SOC frozen; comm alarm present | [Comm Fault](/troubleshooting/comm-fault) flow |
+
+<Note>
+**"Inverter buys from grid with a full battery"** is this page. Walk mode → TOU → reserve →
+sensing in that order, and demonstrate the corrected behaviour to the customer before
+leaving — it is the highest-repeat complaint on hybrid sites.
+{/* CITE: workbook T9 mode/TOU flow */}
+</Note>
+
+## Escalate when
+
+- Configuration verified correct, sensing test passed, and the battery still never
+  discharges — collect the settings snapshot and SOC/voltage readings for Kent service.
+  {/* CITE: workbook T9 escalation trigger */}
+- Discharge stops far above any configured threshold with comms healthy.
+
+<Escalate />
+
+## Related pages
+
+- [Not Charging / Not Discharging](/battery/not-charging-discharging)
+- [Energy-Flow Test](/ct-meter/energy-flow-test)
+- [Kent M1 Settings Reference](/m1/settings-reference)
+- [Kent G3 Settings Reference](/g3/settings-reference)

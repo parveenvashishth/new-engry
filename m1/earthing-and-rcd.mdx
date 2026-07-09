@@ -1,0 +1,83 @@
+---
+title: "Kent M1 Earthing & RCD"
+description: "Dual PE is mandatory, backup PE is non-negotiable, and the RCD ratings that fit this platform."
+---
+
+import { SITE_NAME } from '/snippets/site.mdx';
+import { Applicability } from '/snippets/applicability.mdx';
+import { Escalate } from '/snippets/escalation.mdx';
+
+The Kent M1 has **two protective-earth points and both are mandatory**. This page covers both
+PE connections, the backup-port earth rule, and residual-current protection.
+
+<Applicability labels={["Kent M1 Hybrid Inverter"]} />
+
+<Warning>
+**For trained/authorized installers only.** Earthing errors on this platform cause shock risk
+and backup failure — not just alarms.
+</Warning>
+
+## Before you start
+
+- Earthing is done **before** PV, battery or AC wiring.
+  {/* CITE: Q-38 §5.2 p.27(print)/p.31(PDF) — mandatory ground connection */}
+- Earth pit measured and photographed per
+  [Earthing & Protection](/safety/earthing-and-protection). [KNB-VAL-14 — measure and record;
+  escalate poor soil before energising]
+
+## Dual PE — never only one
+
+<Frame caption="Kent M1 dual protective-earth points — both must be connected — figure KNB-M1-CR-04">
+  <img src="/images/m1/dual-pe.png" alt="Kent M1 chassis earth terminal and AC connector system ground" />
+</Frame>
+
+1. **System ground in the AC output connector** — the PE position of the GRID connector.
+2. **Chassis protective earth** — the case terminal, fixed with an **M4×10** screw at
+   **1.2 N·m**.
+
+Connect **both**. Connecting only one is forbidden by the source manual. Use **10 mm²
+outdoor single-core copper**, and **paint the chassis earth terminal after fitting** for
+corrosion resistance. With multiple inverters, every unit is earthed reliably.
+{/* CITE: Q-38 §5.2 p.27-28(print)/p.31-32(PDF): both points mandatory; 10mm² single-core copper; paint terminal; torque figure p.28(print)/p.32(PDF) */}
+
+## Backup-port PE
+
+The **BACKUP port PE must be grounded, or backup will not operate in a grid failure**. This is
+the single most expensive earth wire to forget — the customer discovers it during their first
+power cut. {/* CITE: Q-38 §5.7 note p.47(print)/p.52(PDF); §5.4 connector notice p.34(print)/p.38(PDF) */}
+
+## Residual-current protection
+
+- The inverter has **built-in residual-current detection** and disconnects from the grid when
+  leakage exceeds its threshold. {/* CITE: Q-38 §5.4 p.32(print)/p.36(PDF) */}
+- External RCDs are supported: **grid side 100–300 mA (recommended)**, **backup side 30 mA**.
+  {/* CITE: Q-38 §5.7 wiring diagram p.47(print)/p.52(PDF) — RCD ratings marked */}
+
+<Warning>
+**Pending Kent validation — do not configure in the field.** [KNB-VAL-04]
+Written confirmation of the backup N-E bond-relay behaviour and the approved RCD scheme is
+under way. Until published here: follow the Kent N-E test in the commissioning checklist and
+never improvise an external N-E bond.
+</Warning>
+
+<Info>
+The Advanced menu contains an **NPE Relay Check** and an **NPE voltage protection threshold**
+— evidence of internal N-E supervision. Leave both at factory state unless a Kent parameter
+sheet instructs otherwise. {/* CITE: Q-38 §6.3.7 p.66(print)/p.71(PDF) */}
+</Info>
+
+## Common mistakes
+
+- Landing one PE point and calling it done — dual PE is a hard rule here.
+- Backup PE left floating because "backup worked fine on grid" — it fails exactly when needed.
+- Improvised N-E bonding in the backup panel to stop RCD trips. [KNB-VAL-04]
+
+## When to escalate
+
+<Escalate />
+
+## Related pages
+
+- [Earthing & Protection](/safety/earthing-and-protection)
+- [Kent M1 AC Wiring](/m1/ac-wiring)
+- [Kent M1 Commissioning Checklist](/checklists/m1-commissioning)

@@ -1,0 +1,57 @@
+---
+title: "बैटरी डिस्चार्ज नहीं हो रही"
+description: "Battery भरी, फिर भी घर grid पर — triage flow।"
+---
+
+import { SITE_NAME } from '/snippets/site.mdx';
+import { Applicability } from '/snippets/applicability-hi.mdx';
+import { Escalate } from '/snippets/escalation-hi.mdx';
+
+**लक्षण:** battery charge रखती है पर load को कभी सहारा नहीं देती — भरे bank के साथ site
+रोज़-रोज़ grid से import करती है।
+
+<Applicability labels={["Common", "Kent Lithium Battery"]} />
+
+## सबसे पहले जाँचें
+
+1. **Platform के settings page पर mode और thresholds** — ज़्यादातर "discharge नहीं करती"
+   calls में reserve, mode या TOU window अपना काम कर रही होती है।
+2. **Sensing सही है?** CT/meter ग़लत हो तो inverter को पता ही नहीं कि घर में load है —
+   [Energy-Flow टेस्ट](/hi/ct-meter/energy-flow-test) की direction जाँच।
+3. **SOC live है?** Comms down होने पर discharge के फ़ैसले जम सकते हैं — verify करें कि SOC
+   update हो रहा है।
+
+## कारण
+
+| कारण | कैसे confirm करें | Fix |
+|---|---|---|
+| Reserve / hold thresholds पर पहुँची | **Kent G3:** on-grid SOC ठीक *Battery reserve* (default 80 %) पर बैठा · **Kent M1:** *Back Up* mode अपना SOC target hold कर रहा | Design के हिसाब से चल रहा है — customer की मंशा अलग हो तो platform settings page से design values बदलें {/* CITE: Q-37 §5.13.3 Step 3 p.62(print)/p.66(PDF); Q-38 §6.3.3 p.57(print)/p.62(PDF) */} |
+| TOU window अभी idle/charge कह रही है | Platform settings page की slot table बनाम घड़ी — inverter का अपना time भी जाँचें | Platform page से windows (या RTC) ठीक करें {/* CITE: Q-38 §6.3.3 p.58(print)/p.63(PDF); Q-37 §5.6 p.48(print)/p.52(PDF) */} |
+| Low-SOC cut-offs पर पहुँची | SOC platform के overdischarge/shutdown point पर/नीचे | जायज़ protection — recharge होने दें; backup-heavy घरों के लिए reserve settings पर दोबारा सोचें {/* CITE: Q-37 §5.3 Step 4.2 p.40(print)/p.44(PDF); Q-38 §6.3.4 p.59(print)/p.64(PDF) */} |
+| Sensing ग़लत — inverter load के लिए अंधा | Direction test fail; load 0 W या signs उलटे | [गलत CT के लक्षण](/hi/ct-meter/wrong-ct-symptoms) से ठीक करें, फिर re-test |
+| Kent G3 का ECO standby behaviour | PV 100 W से नीचे **और** SOC overdischarge point से नीचे; unit grid से standby | Design behaviour — pack पहले recharge होता है {/* CITE: Q-37 §5.8 ECO p.50(print)/p.54(PDF) */} |
+| Discharge bank से capped | बड़े loads पर discharge packs × pack limit पर flatline | Design behaviour — pairing matrix बनाम pack की गिनती {/* CITE: Q-39; workbook TP-99 */} |
+| Comms down | SOC जमा हुआ; comm alarm मौजूद | [Comm Fault](/hi/troubleshooting/comm-fault) flow |
+
+<Note>
+**"भरी battery के साथ inverter grid से ख़रीदता है"** — वह यही page है। Mode → TOU → reserve →
+sensing, इसी क्रम में चलें, और निकलने से पहले ठीक हुआ behaviour customer को दिखाएँ — hybrid
+sites की सबसे ज़्यादा दोहराई जाने वाली शिकायत यही है।
+{/* CITE: workbook T9 mode/TOU flow */}
+</Note>
+
+## Escalate करें जब
+
+- Configuration verified सही, sensing test pass, और battery फिर भी कभी discharge न करे —
+  Kent service के लिए settings snapshot और SOC/voltage readings इकट्ठी करें।
+  {/* CITE: workbook T9 escalation trigger */}
+- Comms healthy होते हुए discharge किसी भी configured threshold से बहुत ऊपर रुक जाए।
+
+<Escalate />
+
+## संबंधित पेज
+
+- [चार्ज / डिस्चार्ज नहीं हो रही](/hi/battery/not-charging-discharging)
+- [Energy-Flow टेस्ट](/hi/ct-meter/energy-flow-test)
+- [Kent M1 Settings Reference](/m1/settings-reference)
+- [Kent G3 Settings Reference](/g3/settings-reference)

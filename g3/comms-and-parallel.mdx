@@ -1,0 +1,102 @@
+---
+title: "Kent G3 Comms & Parallel"
+description: "COM ports, the communication terminal map, parallel rules up to 6 units, DRM and the datalogger."
+---
+
+import { SITE_NAME } from '/snippets/site.mdx';
+import { Applicability } from '/snippets/applicability.mdx';
+import { Escalate } from '/snippets/escalation.mdx';
+
+The Kent G3's communication side: which cable goes through which COM gland, the terminal map,
+the parallel rules, and the datalogger port.
+
+<Applicability labels={["Kent G3 Hybrid Inverter", "Kent Lithium Battery"]} />
+
+<Warning>
+**For trained/authorized installers only.**
+</Warning>
+
+## COM ports
+
+{/* CITE: Q-37 §3.10.1 p.27(print)/p.31(PDF) */}
+
+| Port | Type | Used for |
+|---|---|---|
+| COM1 | USB | Datalogger stick **only** |
+| COM2 / COM3 | 4-hole glands (Ø6 mm) | RJ45 runs: BMS, meter, parallel |
+| COM4 / COM5 | 6-hole glands (Ø2 mm) | 16-pin terminal-block wires (CTs, G-V) |
+
+Keep unused gland holes plugged with their watertight caps; the COM2/3 fastening rings open
+at the side — squeeze cables in through the side openings.
+{/* CITE: Q-37 §3.10.1 steps + note p.27(print)/p.31(PDF) */}
+
+## Communication terminals
+
+<Frame caption="Kent G3 communication terminals — figure KNB-G3-CR-08">
+  <img src="/images/g3/comm-terminals.png" alt="Kent G3 terminal row: ATS, CT, GEN-V, heat pump, P-A/P-B, DRM, RS485, BMS, METER and DIP switch" />
+</Frame>
+
+{/* CITE: Q-37 §3.10.2 p.28(print)/p.32(PDF) */}
+
+| Terminal | Function |
+|---|---|
+| METER (RJ45) | Meter RS485 (A pin 1, B pin 2) |
+| BMS (RJ45) | Battery CAN — **CAN-H pin 4, CAN-L pin 5** (RS485A pin 6, B pin 3) |
+| RS485 (RJ45) | Third-party external devices |
+| DRM (RJ45) | Remote shutdown / demand response (optional) |
+| P-A / P-B | Parallel bus |
+| L1CT / L2CT / L3CT | CT inputs (16-pin block) |
+| GEN-V | Generator start dry contact (pins 8/9) |
+| HS-/HG- pins, GEN-S, GND-DI/GEN-DI, ATS | Reserved |
+
+The BMS pinout and the Kent battery crossover rule are covered on
+[Battery Wiring](/g3/battery-wiring). {/* CITE: Q-37 §3.10.3 p.29(print)/p.33(PDF) */}
+
+## Parallel systems — the rules
+
+{/* CITE: Q-37 §3.10.7 p.33(print)/p.37(PDF) */}
+
+<Frame caption="Kent G3 parallel connection figures — figure KNB-G3-CR-09">
+  <img src="/images/g3/parallel.png" alt="Kent G3 parallel connection wiring between units" />
+</Frame>
+
+- **Up to 6 identical units.** Different models never parallel (a 12 kW and a 15 kW cannot
+  pair).
+- Chain **P-A / P-B** with **shielded CAT5, ≤ 5 m between adjacent units**.
+- **DIP switch (2-way, "1 2 ON"):** both pins ON at the **first and the last** inverter in
+  the chain; OFF on the middle units.
+- **One shared battery bank**; its BMS connects to the **master** inverter.
+- Addresses set on the HMI: **master = 1** (mandatory), slaves 2, 3, … — never 0.
+  {/* CITE: Q-37 §5.11 p.55(print)/p.59(PDF); §5.13.3 Step 8 p.66(print)/p.70(PDF) */}
+- **Every unit gets its own datalogger stick**, or remote upgrade of the fleet is impossible.
+- All paralleled units share one ground point — see [Earthing](/g3/earthing).
+
+## DRM port (optional)
+
+RJ45 pins **5 & 6**: shorted = inverter generates; open = shutdown within 5 s. A hidden cause
+of "inverter won't start" on sites where someone wired it and forgot.
+{/* CITE: Q-37 §3.10.5.1 p.32(print)/p.36(PDF) */}
+
+## Datalogger
+
+The USB COM port accepts the approved datalogger stick **only — other use is forbidden**;
+keep the dust cover on when unused. Fit the stick physically; it is **activated with Kent
+Central Command — documentation to follow**.
+{/* CITE: Q-37 §3.11 p.35(print)/p.39(PDF); KENT POLICY: Centcom deferral */}
+
+## Common mistakes
+
+- DIP pins left OFF at the chain ends (or ON in the middle) — intermittent parallel faults.
+- 12 kW + 15 kW "temporarily" paralleled — unsupported, full stop.
+- One datalogger "for the site" on a 4-unit array.
+- Something other than the datalogger plugged into the USB COM port.
+
+## When to escalate
+
+<Escalate />
+
+## Related pages
+
+- [Kent G3 Battery Wiring](/g3/battery-wiring)
+- [Kent G3 Commissioning](/g3/commissioning)
+- [Kent G3 GEN & Smart Port](/g3/gen-and-smart-port)

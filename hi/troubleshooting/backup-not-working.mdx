@@ -1,0 +1,61 @@
+---
+title: "Backup काम नहीं कर रहा"
+description: "बिजली गई, backup नहीं आया — मरा backup port, overload trips, या loads जो टिकते नहीं।"
+---
+
+import { SITE_NAME } from '/snippets/site.mdx';
+import { Applicability } from '/snippets/applicability-hi.mdx';
+import { Escalate } from '/snippets/escalation-hi.mdx';
+
+**लक्षण:** grid fail होती है और essential loads अँधेरे में — या हर outage के कुछ सेकंड में
+backup trip कर जाता है।
+
+<Applicability labels={["Common", "Kent Lithium Battery"]} />
+
+<Warning>
+**सिर्फ़ trained/authorized installers के लिए।** Simulated-outage testing customer के loads
+लगे हुए live breakers खोलती है — पहले उन्हें बताएँ।
+</Warning>
+
+## सबसे पहले जाँचें
+
+1. **Failure के वक़्त backup पर क्या-क्या था?** Peak load की history और customer की बात — एक
+   appliance ज़्यादा होना सबसे बड़ी वजह है।
+   {/* CITE: workbook T9 backup-overload flow */}
+2. **उस वक़्त battery की हालत** — खाली या threshold पर parked bank के पास देने को कुछ नहीं;
+   वह branch है [बैटरी डिस्चार्ज नहीं हो रही](/hi/troubleshooting/battery-not-discharging)।
+3. **Trip किसने किया** — inverter का alarm, backup का MCB, या कोई RCD? RCD का इशारा
+   [बेवजह Tripping](/hi/troubleshooting/nuisance-tripping) की तरफ़ है।
+
+## कारण
+
+| कारण | कैसे confirm करें | Fix |
+|---|---|---|
+| Backup overloaded | Kent M1 **E202 (off-grid overload)** / **E405 (battery output overload)** · Kent G3 **Over-Load / OV-ILLC**; loads switch करते हुए clamp-meter | भारी loads grid side पर ले जाएँ; essential panel [Essential Loads](/hi/handover/essential-loads) के हिसाब से resize करें {/* CITE: Q-38 §9.5 p.79-80(print)/p.84-85(PDF); Q-37 §7 p.69(print)/p.73(PDF) + §9 FAQ Q5 p.85(print)/p.89(PDF) */} |
+| Motor start capability से बाहर | Trip सिर्फ़ compressor/pump start होते ही | **Kent M1:** सिर्फ़ rated power तक size करें — motor-start headroom का कोई वादा नहीं [KNB-VAL-02] · **Kent G3:** overload capability 10 s के लिए 2× rated है — असली inrush उसमें बैठता है, verify करें {/* CITE: Q-37 §8 p.74(print)/p.78(PDF); Q-38 §10 backup p.83(print)/p.88(PDF) */} |
+| Battery खाली / thresholds पर parked | Outage के वक़्त SOC cut-off पर | Platform settings page से reserve strategy; outage-first घरों पर Kent M1 का grid-charge जान-बूझकर enable करें {/* CITE: Q-38 §6.3.4 p.59(print)/p.64(PDF); Q-37 §5.13.3 p.62(print)/p.66(PDF) */} |
+| एक phase overloaded (Kent G3) | Trip किसी एक भारी phase से जुड़ा | Unbalanced output ON के साथ per-phase limit total rating का 50 % है — phases फिर से बाँटें [KNB-VAL-06 — per-phase rating के 100 % से आगे का वादा नहीं] {/* CITE: Q-37 §5.5.1 p.43-44(print)/p.47-48(PDF) */} |
+| Transfer में loads गिरकर लौटते हैं | Sensitive loads हर outage पर reset | Pass criterion है "loads ride through" — black-start test से verify करें; Kent M1 के लिए कोई milliseconds आँकड़ा publish नहीं [KNB-VAL-03] {/* CITE: Q-37 §8 switch time p.74(print)/p.78(PDF); workbook T8 black-start */} |
+| Grid Backup port पर उतरी | Wiring की trace; "एक बार चला फिर मर गया" transfer की history | Hardware नतीजों वाला installation fault — isolate करें और escalate; जैसा है वैसा कभी re-energise न करें {/* CITE: workbook T7 grid-on-backup mistake */} |
+| Backup का voltage fault | Kent M1 **E200/E201** (off-grid output V high/low) | E201 अक्सर = source ख़त्म (PV+battery low); code की guidance के हिसाब से settings और energy की हालत जाँचें {/* CITE: Q-38 §9.5 p.79(print)/p.84(PDF) */} |
+
+## Fix साबित करें
+
+असली essential loads के साथ **black-start test** दोबारा चलाएँ: grid breaker खोलें, loads
+चलते रहें, बहाली पर साफ़ वापसी, कोई RCD trip नहीं। 📷
+{/* CITE: workbook T8 black-start check */}
+
+## Escalate करें जब
+
+- नापा गया load platform की ratings के भीतर होते हुए भी overload trips दोहराएँ — hardware
+  जाँच। {/* CITE: workbook T9 escalation trigger */}
+- ज़रा भी शक हो कि Grid supply कभी Backup port तक पहुँची।
+- ऊपर के कारण साफ़ होने के बाद भी transfer का behaviour अटपटा रहे।
+
+<Escalate />
+
+## संबंधित पेज
+
+- [Backup क्या कर सकता है, क्या नहीं](/hi/handover/backup-can-and-cant)
+- [Essential Loads](/hi/handover/essential-loads)
+- [बेवजह Tripping](/hi/troubleshooting/nuisance-tripping)

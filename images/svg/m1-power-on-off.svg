@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450" role="img" aria-label="Kent M1 power on and off sequence">
+<defs><marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2E9E5B"/></marker><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#C63D3D"/></marker><marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0057A8"/></marker><marker id="ad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#003F7D"/></marker></defs>
+<rect width="800" height="450" fill="#F2F6FB"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<rect x="0" y="0" width="800" height="44" fill="#0057A8"/><text x="400.0" y="29" font-size="19" font-weight="700" fill="#FFFFFF" text-anchor="middle">Kent M1 — power ON and power OFF sequence</text>
+<text x="60" y="86" font-size="16" font-weight="700" fill="#2E9E5B" text-anchor="start">POWER ON — grid AC first</text>
+<rect x="60.0" y="100" width="108.8" height="64" rx="9" fill="#FFFFFF" stroke="#2E9E5B" stroke-width="2.2"/>
+<circle cx="77.0" cy="117" r="11" fill="#2E9E5B"/><text x="77.0" y="121.5" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+<text x="120.4" y="126" font-size="12.3" font-weight="700" fill="#003F7D" text-anchor="middle">AC breaker</text>
+<text x="120.4" y="141" font-size="12.3" font-weight="400" fill="#003F7D" text-anchor="middle">ON</text>
+<rect x="202.8" y="100" width="108.8" height="64" rx="9" fill="#FFFFFF" stroke="#2E9E5B" stroke-width="2.2"/>
+<circle cx="219.8" cy="117" r="11" fill="#2E9E5B"/><text x="219.8" y="121.5" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+<text x="263.2" y="126" font-size="12.3" font-weight="700" fill="#003F7D" text-anchor="middle">PV DC</text>
+<text x="263.2" y="141" font-size="12.3" font-weight="400" fill="#003F7D" text-anchor="middle">switch ON</text>
+<rect x="345.6" y="100" width="108.8" height="64" rx="9" fill="#FFFFFF" stroke="#2E9E5B" stroke-width="2.2"/>
+<circle cx="362.6" cy="117" r="11" fill="#2E9E5B"/><text x="362.6" y="121.5" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+<text x="406.0" y="126" font-size="12.3" font-weight="700" fill="#003F7D" text-anchor="middle">Battery</text>
+<text x="406.0" y="141" font-size="12.3" font-weight="400" fill="#003F7D" text-anchor="middle">breaker ON</text>
+<rect x="488.40000000000003" y="100" width="108.8" height="64" rx="9" fill="#FFFFFF" stroke="#2E9E5B" stroke-width="2.2"/>
+<circle cx="505.40000000000003" cy="117" r="11" fill="#2E9E5B"/><text x="505.40000000000003" y="121.5" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">4</text>
+<text x="548.8000000000001" y="126" font-size="12.3" font-weight="700" fill="#003F7D" text-anchor="middle">Battery</text>
+<text x="548.8000000000001" y="141" font-size="12.3" font-weight="400" fill="#003F7D" text-anchor="middle">switch ON</text>
+<rect x="631.2" y="100" width="108.8" height="64" rx="9" fill="#FFFFFF" stroke="#2E9E5B" stroke-width="2.2"/>
+<circle cx="648.2" cy="117" r="11" fill="#2E9E5B"/><text x="648.2" y="121.5" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">5</text>
+<text x="691.6" y="126" font-size="12.3" font-weight="700" fill="#003F7D" text-anchor="middle">Battery</text>
+<text x="691.6" y="141" font-size="12.3" font-weight="400" fill="#003F7D" text-anchor="middle">button</text>
+<line x1="171.8" y1="132" x2="199.8" y2="132" stroke="#2E9E5B" stroke-width="3" marker-end="url(#ag)"/>
+<line x1="314.6" y1="132" x2="342.6" y2="132" stroke="#2E9E5B" stroke-width="3" marker-end="url(#ag)"/>
+<line x1="457.40000000000003" y1="132" x2="485.40000000000003" y2="132" stroke="#2E9E5B" stroke-width="3" marker-end="url(#ag)"/>
+<line x1="600.2" y1="132" x2="628.2" y2="132" stroke="#2E9E5B" stroke-width="3" marker-end="url(#ag)"/>
+<text x="60" y="226" font-size="16" font-weight="700" fill="#C63D3D" text-anchor="start">POWER OFF — exact reverse, battery first</text>
+<rect x="60.0" y="240" width="108.8" height="64" rx="9" fill="#FFFFFF" stroke="#C63D3D" stroke-width="2.2"/>
+<circle cx="77.0" cy="257" r="11" fill="#C63D3D"/><text x="77.0" y="261.5" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">5</text>
+<text x="120.4" y="266" font-size="12.3" font-weight="700" fill="#003F7D" text-anchor="middle">AC breaker</text>
+<text x="120.4" y="281" font-size="12.3" font-weight="400" fill="#003F7D" text-anchor="middle">OFF</text>
+<rect x="202.8" y="240" width="108.8" height="64" rx="9" fill="#FFFFFF" stroke="#C63D3D" stroke-width="2.2"/>
+<circle cx="219.8" cy="257" r="11" fill="#C63D3D"/><text x="219.8" y="261.5" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">4</text>
+<text x="263.2" y="266" font-size="12.3" font-weight="700" fill="#003F7D" text-anchor="middle">PV DC</text>
+<text x="263.2" y="281" font-size="12.3" font-weight="400" fill="#003F7D" text-anchor="middle">switch OFF</text>
+<rect x="345.6" y="240" width="108.8" height="64" rx="9" fill="#FFFFFF" stroke="#C63D3D" stroke-width="2.2"/>
+<circle cx="362.6" cy="257" r="11" fill="#C63D3D"/><text x="362.6" y="261.5" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+<text x="406.0" y="266" font-size="12.3" font-weight="700" fill="#003F7D" text-anchor="middle">Battery</text>
+<text x="406.0" y="281" font-size="12.3" font-weight="400" fill="#003F7D" text-anchor="middle">breaker OFF</text>
+<rect x="488.40000000000003" y="240" width="108.8" height="64" rx="9" fill="#FFFFFF" stroke="#C63D3D" stroke-width="2.2"/>
+<circle cx="505.40000000000003" cy="257" r="11" fill="#C63D3D"/><text x="505.40000000000003" y="261.5" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+<text x="548.8000000000001" y="266" font-size="12.3" font-weight="700" fill="#003F7D" text-anchor="middle">Battery</text>
+<text x="548.8000000000001" y="281" font-size="12.3" font-weight="400" fill="#003F7D" text-anchor="middle">switch OFF</text>
+<rect x="631.2" y="240" width="108.8" height="64" rx="9" fill="#FFFFFF" stroke="#C63D3D" stroke-width="2.2"/>
+<circle cx="648.2" cy="257" r="11" fill="#C63D3D"/><text x="648.2" y="261.5" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+<text x="691.6" y="266" font-size="12.3" font-weight="700" fill="#003F7D" text-anchor="middle">Battery</text>
+<text x="691.6" y="281" font-size="12.3" font-weight="400" fill="#003F7D" text-anchor="middle">button</text>
+<line x1="199.8" y1="272" x2="171.8" y2="272" stroke="#C63D3D" stroke-width="3" marker-end="url(#ar)"/>
+<line x1="342.6" y1="272" x2="314.6" y2="272" stroke="#C63D3D" stroke-width="3" marker-end="url(#ar)"/>
+<line x1="485.40000000000003" y1="272" x2="457.40000000000003" y2="272" stroke="#C63D3D" stroke-width="3" marker-end="url(#ar)"/>
+<line x1="628.2" y1="272" x2="600.2" y2="272" stroke="#C63D3D" stroke-width="3" marker-end="url(#ar)"/>
+<rect x="60" y="344" width="680" height="72" rx="10" fill="#FFF9EE" stroke="#E8A13A" stroke-width="2"/>
+<text x="400" y="372" font-size="14.5" font-weight="700" fill="#003F7D" text-anchor="middle">Never break the battery under load out of order —</text>
+<text x="400" y="394" font-size="13" font-weight="400" fill="#003F7D" text-anchor="middle">follow the numbered order every time. Full checklist on the Kent M1 commissioning page.</text>
+</g></svg>

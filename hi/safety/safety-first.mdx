@@ -1,0 +1,66 @@
+---
+title: "सुरक्षा सबसे पहले"
+description: "किसी भी Kent New Energy equipment को छूने से पहले की non-negotiable बातें।"
+---
+
+import { SITE_NAME } from '/snippets/site.mdx';
+import { Applicability } from '/snippets/applicability-hi.mdx';
+import { Escalate } from '/snippets/escalation-hi.mdx';
+
+Hybrid सिस्टम में एक साथ तीन live sources होते हैं — PV, battery और grid। ये नियम सलाह नहीं
+हैं; Kent equipment पर काम करने की शर्तें हैं।
+
+<Applicability labels={["Common"]} />
+
+<Warning>
+**सिर्फ़ trained/authorized installers के लिए।** Kent New Energy inverters में जानलेवा voltage
+होता है, और इन्हें सिर्फ़ ऐसे qualified electrical या service लोग ही install और service कर
+सकते हैं जिन्हें ऐसे voltages का अनुभव हो। {/* CITE: Q-37 Important Notes (front matter, PDF p.2); Q-38 §2.1 p.4(print)/p.8(PDF) */}
+</Warning>
+
+## छह पक्के नियम
+
+1. **तीन sources — हमेशा live मानें।** PV दिन की किसी भी रोशनी में voltage बनाता है, battery
+   हमेशा तैयार है, और grid बिना चेतावनी लौट सकती है। Isolation का मतलब है तीनों —
+   देखें [Isolation और Shutdown](/hi/safety/isolation-and-shutdown)।
+2. **Switch-off के बाद भी stored energy।** Power off के बाद inverter में residual voltage
+   रहता है और discharge होने में **5 मिनट** लगते हैं — कोई भी cover खोलने से पहले पूरे 5 मिनट
+   रुकें।
+   {/* CITE: Q-38 §2 safety symbols p.6(print)/p.10(PDF): "needs 5 min to discharge. Wait 5 minutes before opening the cover." */}
+3. **Load के नीचे DC कभी न तोड़ें।** Current बहते हुए PV या battery connectors न निकालें;
+   पहले inverter shutdown करें और sequence में isolate करें। DC isolators load-break switch
+   नहीं होते, जब तक उनकी rating ऐसी न हो। {/* CITE: workbook TP-02 (official, both platforms); Q-37 §3.6 p.23(print)/p.27(PDF) 0.5 A rule */}
+4. **गरम सतहें।** चलती हुई unit गरम होती है — Kent G3 का heat-sink **75 °C** तक पहुँच सकता है।
+   चलते सिस्टम को छूना नहीं, आस-पास कोई जलने वाली चीज़ नहीं।
+   {/* CITE: Q-37 §3.1 p.15(print)/p.19(PDF) "heat-sink can reach 75℃"; Q-38 §2 p.6(print)/p.10(PDF) hot-surface symbol */}
+5. **Cover नहीं खुलेगा — कोई exception नहीं।** अंदर कोई user-serviceable part नहीं है; covers
+   सिर्फ़ Kent-authorized काम के लिए, पूरे isolation और discharge के इंतज़ार के बाद ही खुलते हैं।
+   {/* CITE: Q-37 §2.2 p.12(print)/p.16(PDF) "no serviceable parts inside" */}
+6. **PPE पहनें, metal उतारें।** पूरे काम के दौरान personal protective equipment; battery के
+   काम में घड़ी और अँगूठियाँ उतारें — देखें [PPE और टूल्स](/hi/safety/ppe-and-tools)।
+   {/* CITE: Q-37 §2.2 p.12(print)/p.16(PDF); Q-38 battery safety p.8(print)/p.12(PDF) */}
+
+## कोई भी काम शुरू करने से पहले
+
+- [ ] आप इस platform के लिए trained और authorized हैं (Kent M1 और Kent G3 अलग हैं)।
+- [ ] Site पर मौजूद exact model के लिए यह knowledge base या printed pack आपके पास है।
+- [ ] आपका meter, clamp ammeter और PPE मौजूद हैं और काम कर रहे हैं।
+- [ ] Site पर कोई ज़िम्मेदार व्यक्ति जानता है कि आप सिस्टम पर काम कर रहे हैं।
+
+## आम गलतियाँ
+
+- बुझी हुई display को "dead" मान लेना — capacitors को इससे फ़र्क़ नहीं पड़ता कि screen क्या
+  दिखा रही है।
+- "सिर्फ़ 50 volt ही तो है" कहकर DC side पर लापरवाही — इन currents पर battery DC tools को
+  weld कर देता है और आग लगाता है।
+- दूर से supervise करते हुए किसी unqualified helper से connections करवाना।
+
+## Escalate कब करें
+
+<Escalate />
+
+## संबंधित पेज
+
+- [Isolation और Shutdown](/hi/safety/isolation-and-shutdown)
+- [Hybrid की इलेक्ट्रिकल बेसिक्स](/hi/safety/electrical-basics)
+- [PPE और टूल्स](/hi/safety/ppe-and-tools)

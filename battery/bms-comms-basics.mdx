@@ -1,0 +1,91 @@
+---
+title: "BMS Comms Basics"
+description: "Closed-loop CAN comms: what the inverter must show, CAN vs RS485, and the pinout facts."
+---
+
+import { SITE_NAME } from '/snippets/site.mdx';
+import { Applicability } from '/snippets/applicability.mdx';
+import { Escalate } from '/snippets/escalation.mdx';
+
+A lithium bank without live BMS comms is a system running blind. This page is what
+"closed loop" means, how to recognise it on the display, and the pin facts behind it.
+
+<Applicability labels={["Common", "Kent Lithium Battery"]} />
+
+## Closed loop is mandatory for lithium
+
+<Frame caption="Closed-loop BMS: what the inverter must show — figure KNB-SVG-14">
+  <img src="/images/svg/knb-svg-14-closed-loop-bms.svg" alt="Inverter display showing live battery SOC and model, fed by the BMS communication link" />
+</Frame>
+
+**Closed loop** = the inverter reads live data from the battery's BMS over the comm cable —
+state of charge, limits, temperatures — and manages charging to what the pack reports.
+**Open loop** = the inverter only sees a DC voltage and estimates everything else.
+
+- On a Kent lithium installation, closed loop is the **only** acceptable state: the display
+  must show the **battery model and a live SOC % that updates**. Voltage-only operation is
+  reserved for lead-acid banks.
+  {/* CITE: workbook TP-31 (official); handshake pass condition per workbook T8 */}
+- If SOC is missing, stuck, or reads 0 % while voltage looks normal, the comm link is down —
+  go to [Cable Checks](/battery/cable-checks) before touching a single setting.
+  {/* CITE: workbook T9 battery-comm flow */}
+
+## CAN vs RS485 — which link is in play
+
+- **CAN is the lithium link on both Kent platforms.** The Kent Lithium Battery talks CAN to
+  the inverter's BMS port.
+  {/* CITE: Q-37 §3.10.3.1 p.29(print)/p.33(PDF); Q-38 §10 battery communication p.82(print)/p.87(PDF); Q-39 */}
+- **RS485 exists as the alternative battery interface** on the same RJ45 port for battery
+  types that use it — it is not the Kent Lithium Battery's link.
+  {/* CITE: Q-37 §3.10.3 RS485 note p.29(print)/p.33(PDF) */}
+- Lead-acid banks use no data link at all: the inverter manages them by voltage, with the
+  PT1000 temperature sensor on the Kent M1 — see
+  [Kent M1 Battery Wiring](/m1/battery-wiring).
+  {/* CITE: Q-38 §5.6.3 p.45(print)/p.50(PDF) */}
+
+## The pin facts (identical on both inverters)
+
+Both Kent inverters define their BMS RJ45 port the same way (EIA/TIA 568B):
+**CAN-H on pin 4, CAN-L on pin 5**; the RS485 alternative sits on **A = pin 6, B = pin 3**.
+{/* CITE: Q-37 §3.10.3 p.29(print)/p.33(PDF); Q-38 §5.6.2.4 p.45(print)/p.49(PDF) */}
+
+The **Kent battery's RJ45 is the mirror of that** — CAN-L on pin 4, CAN-H on pin 5 — which is
+exactly why the labelled crossover comm cable exists. The full rule, the pin card and the
+field fallback live on [Cable Checks](/battery/cable-checks).
+{/* CITE: Q-39 Kent F1 spec pack; workbook TP-98/C-21 */}
+
+<Note>
+Both source manuals carry the same instruction for pin-sequence mismatches: check the pin
+definitions on both ends **before** connecting, and if they differ, cut off the RJ45 at one
+end and re-terminate to match. On a Kent pairing that check always concludes: use the
+labelled Kent crossover cable.
+{/* CITE: Q-37 §3.10.3 note p.29(print)/p.33(PDF); Q-38 §5.6.2.4 via workbook TP-98 (official) */}
+</Note>
+
+## Where the link plugs in
+
+- **Kent G3:** CAN cable enters through **COM1 or COM2** and lands on the **BMS RJ45** —
+  routing and glanding per [Kent G3 Battery Wiring](/g3/battery-wiring).
+  {/* CITE: Q-37 §3.10.3.1 p.29(print)/p.33(PDF) */}
+- **Kent M1:** the BMS RJ45 sits on the comm interface — routing per
+  [Kent M1 Comms & Datalogger](/m1/comms-and-datalogger).
+  {/* CITE: Q-38 §5.6.2.4 p.45(print)/p.49(PDF) */}
+- **Multi-pack banks:** packs parallel among themselves; **one master pack's CAN port**
+  carries the whole bank to the inverter. {/* CITE: Q-39; workbook TP-100 */}
+
+## Common mistakes
+
+- Chasing menu settings for a comm fault that is the cable — cable first, always.
+- Reading "battery voltage visible" as "comms fine" — voltage is analog; comms is the SOC.
+- Plugging the battery link into the wrong RJ45 on a multi-port comm strip — label and trace.
+- Accepting a one-time SOC reading as a handshake — it must **update**.
+
+## When to escalate
+
+<Escalate />
+
+## Related pages
+
+- [Cable Checks](/battery/cable-checks)
+- [SOC Mismatch](/battery/soc-mismatch)
+- [Troubleshooting: Comm Fault](/troubleshooting/comm-fault)

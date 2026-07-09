@@ -1,0 +1,61 @@
+---
+title: "इंस्टॉलर का रास्ता"
+description: "पहली बार Kent New Energy install करने वाले के लिए पढ़ने और काम करने का क्रम।"
+---
+
+import { SITE_NAME } from '/snippets/site.mdx';
+import { Applicability } from '/snippets/applicability-hi.mdx';
+import { Escalate } from '/snippets/escalation-hi.mdx';
+
+पहली बार इसी क्रम में चलें; उसके बाद सीधे checklists पर जा सकते हैं।
+
+<Applicability labels={["Common"]} />
+
+## अपनी पहली site से पहले
+
+<Steps>
+  <Step title="सुरक्षा — सभी छह pages पढ़ें">
+    [सुरक्षा सबसे पहले](/hi/safety/safety-first) से शुरू करें। Isolation और shutdown का क्रम
+    ही वह जगह है जहाँ field की ज़्यादातर चोटें और equipment का नुकसान होता है — इसे सबसे पहले
+    सीखें।
+  </Step>
+  <Step title="जगह और वातावरण">
+    [जगह का चुनाव](/hi/environment/choosing-the-location) से लेकर
+    [साइट फोटो चेकलिस्ट](/hi/environment/site-photo-checklist) तक। Siting की गलतियाँ warranty
+    विवादों और गर्मी में derating की #1 वजह हैं।
+  </Step>
+  <Step title="अपने platform के pages">
+    Kent M1 या Kent G3 overview → installation → commissioning — पूरे platform groups इस
+    site पर live हैं। इन्हें अपनी Kent training deck और अपने platform की checklist के साथ
+    इस्तेमाल करें; हर cited parameter platform pages पर है।
+  </Step>
+  <Step title="कमीशनिंग चेकलिस्ट">
+    [Common कमीशनिंग](/hi/checklists/common-commissioning) और अपने platform की checklist
+    print करें या खोलें। हर pass box tick हुए बिना और photos लिए बिना कोई sign-off नहीं।
+  </Step>
+</Steps>
+
+## Site पर — golden order
+
+1. **सबसे पहले environment audit** — tools निकलने से पहले photos।
+2. **Electrical pre-checks सब कुछ dead करके** — polarity, earth, port की पहचान — सब OFF के साथ।
+3. **Power up official sequence में** — पहले AC, battery सबसे आख़िर में {/* CITE: Q-38 §7.2 p.72(print)/p.77(PDF); Q-37 §5.2 p.38(print) */}।
+4. **Function tests** — BMS handshake, charge और discharge, CT sanity, backup transfer।
+5. **Documentation** — photo set, settings snapshot, customer sign-off।
+
+## आम गलतियाँ
+
+- "समय बचाने" के लिए environment photos छोड़ देना — वही आपकी warranty की ढाल हैं।
+- किसी दूसरे brand या model के video से settings copy करना। Kent units पर सिर्फ़ यह knowledge
+  base और Kent training material लागू होते हैं।
+- Kent M1 और Kent G3 को एक ही मशीन मानना — ये अलग-अलग platforms हैं।
+
+## Escalate कब करें
+
+<Escalate />
+
+## संबंधित पेज
+
+- [कमीशनिंग चेकलिस्ट](/hi/checklists)
+- [सुरक्षा सबसे पहले](/hi/safety/safety-first)
+- [साइट फोटो चेकलिस्ट](/hi/environment/site-photo-checklist)

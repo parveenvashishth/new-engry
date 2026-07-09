@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450" role="img" aria-label="Closed-loop BMS: what the inverter must show">
+<defs><marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2E9E5B"/></marker><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#C63D3D"/></marker><marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0057A8"/></marker><marker id="ad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#003F7D"/></marker></defs>
+<rect width="800" height="450" fill="#F2F6FB"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<rect x="0" y="0" width="800" height="44" fill="#0057A8"/><text x="400.0" y="29" font-size="19" font-weight="700" fill="#FFFFFF" text-anchor="middle">Closed-loop BMS — the inverter shows LIVE battery data</text>
+<rect x="80" y="150" width="100" height="60" rx="6" fill="#FFFFFF" stroke="#003F7D" stroke-width="2.4"/>
+<rect x="180" y="171.0" width="7" height="18" rx="2" fill="#003F7D"/>
+<rect x="87" y="158" width="48.36" height="44" rx="3" fill="#2E9E5B" stroke="#2E9E5B" stroke-width="1"/>
+<text x="130.0" y="227" font-size="13" font-weight="700" fill="#003F7D" text-anchor="middle">Kent Lithium Battery</text>
+<text x="130" y="246" font-size="12" font-weight="400" fill="#8A97A6" text-anchor="middle">BMS inside</text>
+<line x1="188" y1="180" x2="320" y2="180" stroke="#0057A8" stroke-width="3.4" marker-end="url(#ab)"/>
+<text x="254" y="168" font-size="12" font-weight="700" fill="#0057A8" text-anchor="middle">comm cable (CAN)</text>
+<rect x="322" y="132" width="160" height="108" rx="10" fill="#FFFFFF" stroke="#0057A8" stroke-width="2.6"/>
+<rect x="336" y="144" width="132" height="30" rx="4" fill="#E8EFF7" stroke="#003F7D" stroke-width="1.6"/>
+<circle cx="346" cy="190" r="4" fill="#2E9E5B"/><circle cx="362" cy="190" r="4" fill="#E8A13A"/>
+<text x="402.0" y="218" font-size="13.5" font-weight="700" fill="#003F7D" text-anchor="middle">Kent Hybrid</text>
+<text x="402.0" y="233" font-size="12" font-weight="400" fill="#8A97A6" text-anchor="middle">Inverter</text>
+<line x1="484" y1="180" x2="546" y2="180" stroke="#003F7D" stroke-width="3" marker-end="url(#ad)"/>
+<rect x="550" y="92" width="200" height="190" rx="10" fill="#0E2438" stroke="#0057A8" stroke-width="2.6"/>
+<text x="650" y="122" font-size="13.5" font-weight="700" fill="#9FD1FF" text-anchor="middle">Inverter display</text>
+<text x="650" y="156" font-size="13" font-weight="400" fill="#FFFFFF" text-anchor="middle">Battery model: shown</text>
+<text x="650" y="184" font-size="15" font-weight="700" fill="#7CE3A5" text-anchor="middle">SOC: 78 % (live)</text>
+<text x="650" y="212" font-size="13" font-weight="400" fill="#FFFFFF" text-anchor="middle">Charge / discharge A</text>
+<text x="650" y="240" font-size="13" font-weight="700" fill="#7CE3A5" text-anchor="middle">No comm alarm</text>
+<rect x="70" y="310" width="660" height="108" rx="10" fill="#F1FAF4" stroke="#2E9E5B" stroke-width="2.2"/>
+<text x="400" y="340" font-size="14" font-weight="700" fill="#003F7D" text-anchor="middle">Closed loop = the inverter READS the BMS. Prove it at commissioning:</text>
+<circle cx="200" cy="363" r="8" fill="#2E9E5B"/><path d="M195,363 l4,4 l6,-8" stroke="#fff" stroke-width="2.2" fill="none"/>
+<text x="220" y="368" font-size="13" font-weight="400" fill="#003F7D" text-anchor="start">battery model name on screen</text>
+<circle cx="200" cy="387" r="8" fill="#2E9E5B"/><path d="M195,387 l4,4 l6,-8" stroke="#fff" stroke-width="2.2" fill="none"/>
+<text x="220" y="392" font-size="13" font-weight="400" fill="#003F7D" text-anchor="start">SOC changes as the battery works</text>
+<circle cx="200" cy="411" r="8" fill="#2E9E5B"/><path d="M195,411 l4,4 l6,-8" stroke="#fff" stroke-width="2.2" fill="none"/>
+<text x="220" y="416" font-size="13" font-weight="400" fill="#003F7D" text-anchor="start">no battery-comm alarm</text>
+<text x="560" y="380" font-size="12.6" font-weight="700" fill="#C63D3D" text-anchor="middle">A fixed, never-moving SOC</text>
+<text x="560" y="400" font-size="12.6" font-weight="700" fill="#C63D3D" text-anchor="middle">means the loop is NOT closed.</text>
+</g></svg>

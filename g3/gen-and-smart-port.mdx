@@ -1,0 +1,78 @@
+---
+title: "Kent G3 GEN & Smart Port"
+description: "Three-phase DG only, the ATS route for grid-side loads, and the smart port's three exclusive roles."
+---
+
+import { SITE_NAME } from '/snippets/site.mdx';
+import { Applicability } from '/snippets/applicability.mdx';
+import { Escalate } from '/snippets/escalation.mdx';
+
+The Kent G3's GEN/smart port takes **one of three exclusive roles** — generator input,
+AC-coupled PV inverter, or smart-load output — and its generator rules are stricter than most
+crews expect.
+
+<Applicability labels={["Kent G3 Hybrid Inverter"]} />
+
+<Warning>
+**For trained/authorized installers only.**
+</Warning>
+
+## Role 1 — Generator (three-phase only)
+
+- The GEN port accepts a **three-phase DG only**, sized **≤ the inverter's rated power**
+  (max input 10 / 12 / 15 kW at 15.2 / 18.2 / 22.8 A).
+  {/* CITE: Q-37 §8 generator input p.74(print)/p.78(PDF) + p.77(print)/p.81(PDF); workbook TP-75 */}
+- Via the GEN port, the DG serves **backup loads only**. To also feed grid-side loads,
+  connect the DG through an **ATS on the grid side** — the CT/meter is then mandatory.
+  {/* CITE: workbook TP-75 (official-anchored) */}
+- **Never combine a DG with a grid-tied inverter on the same system** — damage risk.
+  {/* CITE: workbook TP-75 (official-anchored) */}
+- The generator position must be **correctly selected in the settings** — a wrong selection
+  can fail the system. {/* CITE: Q-37 §5.9.1 p.51(print)/p.55(PDF); workbook TP-75 */}
+- **G-V dry contact (16-pin block pins 8/9)**: voltage-free, wired to the DG's NO start
+  relay. Open = DG off; short = DG start. In Auto mode the DG starts at the **ON SOC** and
+  stops at the **OFF SOC**; Manual mode gives a start/stop control.
+  {/* CITE: Q-37 §3.10.8.2 p.34(print)/p.38(PDF); §5.9.1 p.51(print)/p.55(PDF) */}
+
+<Note>
+**Single-phase-DG homes cannot use the Kent G3 GEN port.** Route such a DG through a grid-side
+ATS — or the site belongs on the single-phase Kent platform. Raise it at survey, not at
+commissioning. {/* CITE: workbook TP-75 sales alert */}
+</Note>
+
+## Role 2 — AC-couple (retrofit PV inverter)
+
+- The coupled grid-tied inverter must be **three-phase** and **≤ the hybrid's rated power**.
+- Control is **frequency-watt**: set **Max frequency = the PV inverter's first-level
+  over-frequency value + 0.1 Hz** (confirm the PV inverter's freq-watt response with its
+  manufacturer first). At **SOC ≥ 85 %** the hybrid raises frequency to that value and stops
+  the coupled inverter.
+- **Max Export Control (Based on Export Power & SOC)**: on a sustained export breach the
+  smart-port relay opens.
+{/* CITE: Q-37 §5.9.2 p.52(print)/p.56(PDF); workbook TP-76 */}
+
+## Role 3 — Smart load
+
+- Select **Smart load output**; choose **On-grid always on** (load powered whenever grid is
+  present) or **Off-grid always off**; set the **OFF** and **ON** SOC/voltage thresholds that
+  shed and restore the load on battery level — backup loads always win.
+  {/* CITE: Q-37 §5.9.3 p.53(print)/p.57(PDF) */}
+- Backup load + smart load together stay **≤ rated power**.
+  {/* CITE: workbook TP-74 (official-anchored) */}
+
+## Common mistakes
+
+- A single-phase DG wired to the three-phase GEN port — discovered at the first outage.
+- DG feeding grid-side loads through the GEN port instead of an ATS.
+- Generator position not selected (or wrong) in settings after correct wiring.
+- Max frequency guessed instead of matched to the coupled inverter's over-frequency setting.
+
+## When to escalate
+
+<Escalate />
+
+## Related pages
+
+- [Kent G3 AC Wiring](/g3/ac-wiring)
+- [Kent G3 Settings Reference](/g3/settings-reference)
+- [Kent G3 Commissioning](/g3/commissioning)

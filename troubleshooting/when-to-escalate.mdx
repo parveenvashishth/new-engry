@@ -1,0 +1,75 @@
+---
+title: "When to Escalate"
+description: "The hard stops, the one-restart rule, and exactly what Kent service needs from site."
+---
+
+import { SITE_NAME } from '/snippets/site.mdx';
+import { Applicability } from '/snippets/applicability.mdx';
+import { Escalate } from '/snippets/escalation.mdx';
+
+Escalating early with good evidence is professional; power-cycling for an hour and calling
+with nothing is not. This page is the line between the two.
+
+<Applicability labels={["Common"]} />
+
+<Escalate />
+
+## The one-restart rule
+
+For a fault message: power off in the correct order per
+[Isolation & Shutdown](/safety/isolation-and-shutdown), **wait 5 minutes, restart once**.
+Same fault back → stop and escalate with the evidence pack below. Repeated power-cycling
+erases nothing but your diagnostic trail.
+{/* CITE: Q-37 §7 note p.72(print)/p.76(PDF); Q-38 §9.5 restart-first pattern p.78-81(print)/p.83-86(PDF) */}
+
+## Hard stops — escalate immediately, no second restart
+
+- **Internal-fault codes that survive one restart** — Kent M1 **E600–E602** class · Kent G3
+  **INI-FAULT / DSP-B-FAULT / GRID-INTF / IGBT-OV-I** class.
+  {/* CITE: Q-38 §9.5 p.81(print)/p.86(PDF); Q-37 §7 p.71-72(print)/p.75-76(PDF) */}
+- **Anything on the gated lists** — protection points, firmware, covers beyond the wiring
+  compartment, battery internals: [Authorized-Only Actions](/safety/authorized-only-actions).
+  [KNB-VAL-01] [KNB-VAL-12]
+- **A swollen, leaking, hissing or burnt-smelling pack** — isolate if safe, clear the area,
+  straight to Kent: [Battery Safety](/battery/safety).
+- **Any suspicion grid supply reached the Backup port** — do not re-energise.
+- **BMS silent after cable + selection verified** — battery-level case.
+  {/* CITE: workbook T9 */}
+- **Chronic out-of-band grid on logged readings** — Kent leads the DISCOM route:
+  [Grid Fault](/troubleshooting/grid-fault).
+
+## The evidence pack Kent service needs
+
+Have this ready **before** the call — it converts a site visit into a phone fix more often
+than anything else:
+{/* CITE: information list adapted from Q-37 §7 keep-ready guidance p.72(print)/p.76(PDF); KENT POLICY record set per workbook T8 */}
+
+1. **Serial numbers** — inverter (and battery packs if battery-related).
+2. **Platform and model** — e.g. Kent M1 Hybrid Inverter 5 kW / Kent G3 Hybrid Inverter
+   12 kW.
+3. **The exact alarm string**, letter-for-letter, with date/time and what the site was doing.
+4. **Photos** — the display message, the installation, the suspect area. 📷
+5. **The settings snapshot** from commissioning (photo set or written record).
+6. **What you already tried** — including the one restart and its result.
+7. **Site readings** where the flow asked for them — e.g. N–E voltages
+   ([Nuisance Tripping](/troubleshooting/nuisance-tripping)), grid voltage log
+   ([Grid Fault](/troubleshooting/grid-fault)).
+
+## Never, while you wait
+
+- No protection-point edits, no firmware, no opened covers, no bypassed RCDs.
+- No "temporary" straight comm cable, no jump-charging a dormant pack.
+- No promises to the customer about the cause before Kent has the evidence.
+
+## Common mistakes
+
+- Ten restarts before the first photo — the trail is gone.
+- Calling with "it shows some error" — the exact string is half the diagnosis.
+- Fixing the symptom (silenced alarm) and leaving the cause (loose termination) for the next
+  visit.
+
+## Related pages
+
+- [Authorized-Only Actions](/safety/authorized-only-actions)
+- [Isolation & Shutdown](/safety/isolation-and-shutdown)
+- [Battery Safety](/battery/safety)

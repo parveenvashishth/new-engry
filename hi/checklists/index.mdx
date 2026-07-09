@@ -1,0 +1,61 @@
+---
+title: "चेकलिस्ट कैसे इस्तेमाल करें"
+description: "Pass/fail का अनुशासन, photo सबूत और sign-off — Kent कमीशनिंग ऐसे चलती है।"
+---
+
+import { SITE_NAME } from '/snippets/site.mdx';
+import { Applicability } from '/snippets/applicability-hi.mdx';
+import { Escalate } from '/snippets/escalation-hi.mdx';
+
+Kent सिस्टम तब commissioned है जब हर box tick हो, हर pass condition पूरी हो, photo set upload
+हो और customer ने sign किया हो — उससे पहले नहीं।
+
+<Applicability labels={["Common"]} />
+
+## तीन checklists
+
+<CardGroup cols={3}>
+  <Card title="Common" icon="list-check" href="/hi/checklists/common-commissioning">
+    हर Kent hybrid site, दोनों platforms — पहले यही चलाएँ।
+  </Card>
+  <Card title="Kent M1" icon="bolt" href="/hi/checklists/m1-commissioning">
+    Single-phase platform की additions।
+  </Card>
+  <Card title="Kent G3" icon="bolt" href="/hi/checklists/g3-commissioning">
+    Three-phase platform की additions।
+  </Card>
+</CardGroup>
+
+**पहले Common, फिर अपने platform की list।** Items कभी platforms के आर-पार नहीं जाते।
+
+## Pass/fail का अनुशासन
+
+- हर item अपनी **pass condition** बताता है। पूरी हो, तो tick करें। पूरी न हो — item **fail**
+  है, और failed safety या sequence item ठीक होने तक कमीशनिंग रोक देता है।
+- 📷 उन items पर है जिन्हें record में photo चाहिए — shot list है
+  [साइट फोटो चेकलिस्ट](/hi/environment/site-photo-checklist)।
+- जिन items पर **KNB-VAL** tag है, उनकी value Kent से confirm हो रही है: बताया गया interim
+  नियम हूबहू लागू करें और जो नापा वह record करें।
+
+## कमीशनिंग record
+
+1. हर tick के साथ पूरी की गई checklist(s)।
+2. पूरा photo set, उसी दिन uploaded।
+3. **Settings snapshot** — final configuration के बाद हर settings screen की photo; यही भविष्य
+   की service का restore point है। {/* KENT POLICY: settings snapshot per workbook T8 */}
+4. **Customer sign-off** — walkthrough दिया गया, DO/DON'T handover card site पर छोड़ा गया,
+   signature record के साथ capture हुआ। {/* CITE: workbook T8 handover check */}
+
+## आम गलतियाँ
+
+- अभी tick, photo "बाद में" — 'बाद में' की बचने की दर 40% है।
+- KNB-VAL के interim नियम को optional मानना क्योंकि "असली number आ रहा है"।
+
+## Escalate कब करें
+
+<Escalate />
+
+## संबंधित पेज
+
+- [Common कमीशनिंग चेकलिस्ट](/hi/checklists/common-commissioning)
+- [साइट फोटो चेकलिस्ट](/hi/environment/site-photo-checklist)

@@ -1,0 +1,63 @@
+---
+title: "Mounting और सर्विस एक्सेस"
+description: "दीवार की मज़बूती, level, angle और वह access जिसके लिए service tech आपका शुक्रिया करेगा।"
+---
+
+import { SITE_NAME } from '/snippets/site.mdx';
+import { Applicability } from '/snippets/applicability-hi.mdx';
+import { Escalate } from '/snippets/escalation-hi.mdx';
+
+दीवार पर हिलती unit अपनी ही ingress seals में दरार डालती है; और जिस unit तक कोई पहुँच न सके,
+वह हर service visit पर scaffold का ख़र्चा है।
+
+<Applicability labels={["Common", "Kent M1 Hybrid Inverter", "Kent G3 Hybrid Inverter"]} />
+
+## शुरू करने से पहले
+
+- दीवार की बनावट confirm करें — ठोस चिनाई या engineered mounting surface; दीवार unit के वज़न
+  और dimensions के लिए उपयुक्त होनी चाहिए।
+  {/* CITE: Q-38 §4 p.21(print)/p.25(PDF); Q-37 §3.1 */}
+- Planning के लिए वज़न: Kent M1 ≈ **19 kg**; Kent G3 ≈ **42 kg-class** plus bracket — Kent G3
+  के लिए दो लोगों की lift। {/* CITE: Q-38 §10 spec p.84(print); Q-37 §8 spec p.75(print)/p.79(PDF) */}
+- Battery packs battery pages के हिसाब से mount होते हैं; floor-standing stacks के लिए फ़र्श की
+  bearing जाँचें।
+
+## Mounting के नियम
+
+1. **Anchors platform manual के हिसाब से** — type, size, गिनती और embedment platform
+   installation page से आते हैं; खोखली ईंट पर कोई substitution नहीं।
+2. **Bracket level में** — तिरछा bracket chassis को मरोड़ता है और gaskets पर stress डालता है।
+3. **Vertical mounting।** Kent G3 vertical लगता है, **ज़्यादा से ज़्यादा ±5° के झुकाव** के साथ —
+   उससे आगे output derate होता है। कभी आगे झुका नहीं, कभी horizontal नहीं।
+   {/* CITE: Q-37 §3.3 p.17(print)/p.21(PDF); stricter of the manual's two figures adopted per Kent SOP */}
+4. **टाँगें और secure करें** — unit bracket में ठीक से बैठे और wiring शुरू होने से पहले
+   platform page के हिसाब से secure हो।
+5. टाँगने से पहले anchors का **pull-check**; उसके बाद **कोई हिलना नहीं** — यह कमीशनिंग का pass
+   item है।
+
+## सर्विस एक्सेस
+
+- **Display आँखों की ऊँचाई पर**, जहाँ दीवार इजाज़त दे — बारिश में सीढ़ी पर चढ़कर codes पढ़ना ही
+  गलतियों का रास्ता है।
+- **Breakers और isolators** खड़े व्यक्ति की पहुँच में।
+- **Covers अपनी जगह पर पूरे खुल सकें** — door का swing pipes और कोनों से अभी check करें, पहली
+  service call पर नहीं।
+- **Kent G3 का निचला हिस्सा ज़मीन से ≥ 500 mm ऊपर** — यही splash-और-service की line भी है।
+  {/* CITE: Q-37 §3.1.1 p.15(print)/p.19(PDF) */}
+
+## आम गलतियाँ
+
+- 42 kg की unit के लिए पुराने छेदों के plastic plugs दोबारा — नए anchors, rated, torqued।
+- "बच्चों की पहुँच से दूर" के नाम पर इतना ऊँचा कि हर technician की पहुँच से भी दूर — safety
+  locks और covers सँभालते हैं, ऊँचाई नहीं।
+- Rainwater pipe के बगल में door swing भूल जाना — wiring compartment tool के लिए पहुँच से
+  बाहर हो जाता है।
+
+## Escalate कब करें
+
+<Escalate />
+
+## संबंधित पेज
+
+- [गर्मी, धूप और वेंटिलेशन](/hi/environment/heat-sun-and-ventilation)
+- [कमीशनिंग चेकलिस्ट](/hi/checklists)

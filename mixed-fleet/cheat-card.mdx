@@ -1,0 +1,98 @@
+---
+title: "Mixed-Fleet Cheat Card — Kent M1 vs Kent G3"
+description: "The one page where both platforms sit side by side: every difference a mixed crew must not confuse."
+---
+
+import { SITE_NAME } from '/snippets/site.mdx';
+import { Applicability } from '/snippets/applicability.mdx';
+import { Escalate } from '/snippets/escalation.mdx';
+
+Crews that touch both Kent hybrid platforms make one class of error more than any other:
+**carrying a number from one machine to the other.** This is the only page in the
+{SITE_NAME} where Kent M1 and Kent G3 values appear side by side — print it, laminate it,
+keep it in the van.
+
+<Applicability labels={["Kent M1 Hybrid Inverter", "Kent G3 Hybrid Inverter"]} />
+
+<Warning>
+**For trained/authorized installers only.** This card is for *telling the platforms apart* —
+work is always executed from the platform's own pages, never from memory of the other
+machine.
+</Warning>
+
+<Frame caption="Mixed-fleet cheat card: the settings that differ between Kent M1 and Kent G3 — figure KNB-SVG-08">
+  <img src="/images/svg/mixed-fleet-cheat-card.svg" alt="Side-by-side comparison graphic of Kent M1 and Kent G3 platforms" />
+</Frame>
+
+## Identity
+
+| | **Kent M1** | **Kent G3** |
+|---|---|---|
+| Phase / models | Single-phase · 3 / 5 / 6 kW | Three-phase · 10 / 12 / 15 kW |
+| Cooling / weight | Fanless · 19 kg | Fan (in LEFT, out RIGHT) · ≤ 42 kg |
+| Max altitude | 2000 m | 4000 m |
+| Commissioning surface | On-device **LCD** | On-device **HMI** (4 keys) |
+
+{/* CITE: M1 Q-38 §10 p.82-84(print)/p.87-89(PDF); G3 Q-37 §8 p.73-80(print)/p.77-84(PDF); G3 airflow §3.1.1 p.15(print)/p.19(PDF) */}
+
+## The dangerous differences
+
+| Topic | **Kent M1** | **Kent G3** |
+|---|---|---|
+| **AC terminal torque** | **1.2 N·m** — compact connectors | **4–5 N·m** — bolted R-lugs |
+| Battery power torque | 4 N·m (16/35 mm² cable) | Wire-box label (M8, 2 AWG ×4) |
+| **Menu password** | Partner-gated (M1 value) — never the G3 code | Partner-gated (G3 value) — never the M1 code |
+| **Mounting angle** | Vertical or **≤ 15° back-tilt** | **Vertical ±5°** — stricter |
+| Clearances | ≥ 300 sides/top · ≥ 500 below (mm) | ≥ 300 objects · **700 between units** · 500 front/bottom (mm) |
+| **Parallel DIP** | 3-way switch — **pins 1 & 3 enabled** at first + last unit | 2-way switch — **both pins ON** at first + last unit |
+| Parallel limit | Under confirmation [KNB-VAL-11] — published examples only | **6 identical units** max |
+| **TOU units** | 6 slots tiling 24 h — power in **WATTS** | 6+6 windows — current in **AMPS** |
+| **Generator** | **Single-phase** DG, ≤ 6600 VA / 30 A, any model | **Three-phase** DG only, ≤ rated power, backup loads only — grid-side loads need an **ATS** |
+| Battery menu entry | Pylon-family entry [KNB-VAL-05 — exact label] | **PYLON_LV** (never the HV entry) |
+| Export naming | *Solar Sell* · *Max sell power* · *Sell offset* | *Allow Export* · *Max export power* (=0 if no feed-in) · *Export calibration* |
+
+{/* CITE: torque — Q-38 §5.4 p.33(print)/p.37(PDF) & §5.5 p.35(print)/p.39(PDF); Q-37 §3.8 p.25(print)/p.29(PDF) & §3.7 p.24(print)/p.28(PDF) */}
+{/* CITE: angle — Q-38 §4.4.1 p.22(print)/p.26(PDF); Q-37 §3.3 p.17(print)/p.21(PDF) (Kent ±5° per workbook TP-71/C-15) */}
+{/* CITE: clearances — Q-38 §4.4 p.21(print)/p.25(PDF); Q-37 §3.1.1 p.15(print)/p.19(PDF) */}
+{/* CITE: DIP/parallel — Q-38 §5.6.1 p.36(print)/p.40(PDF) & §5.9 p.49(print)/p.54(PDF); Q-37 §3.10.2 p.28(print)/p.32(PDF) & §3.10.7 p.33(print)/p.37(PDF) */}
+{/* CITE: TOU — Q-38 §6.3.3 p.58(print)/p.63(PDF); Q-37 §5.6 p.48(print)/p.52(PDF) */}
+{/* CITE: DG — Q-38 §10 GEN p.83(print)/p.88(PDF) & §5.8 p.48(print)/p.53(PDF); Q-37 §8 p.74(print)/p.78(PDF) + workbook TP-75 */}
+{/* CITE: battery menu — workbook TP-97; export naming — Q-38 §6.3.3 p.57-58(print)/p.62-63(PDF); Q-37 §5.13.3 Step 3 p.62(print)/p.66(PDF) */}
+
+## What is the SAME on both platforms
+
+- **CT arrow points toward the grid**, clamped at the grid connection point — the universal
+  Kent rule. {/* CITE: Q-38 §5.6.1.1 p.37(print)/p.41(PDF); Q-37 §3.9.1 p.26(print)/p.30(PDF) */}
+- **Power sequences:** ON is grid-AC first; OFF is battery first (exact reverse). The steps
+  live on each platform's commissioning page.
+  {/* CITE: Q-38 §7.2 p.72(print)/p.77(PDF); Q-37 §5.2 p.38(print)/p.42(PDF) + Kent standard per workbook TP-50 */}
+- **Battery window 40–60 V DC**, BMS over CAN, and the Kent Lithium Battery's **4-5 crossover
+  comm cable** rule. {/* CITE: Q-38 §10 p.82(print)/p.87(PDF) & §5.6.2.4 p.45(print)/p.49(PDF); Q-37 §8 p.73(print)/p.77(PDF) & §3.10.3 p.29(print)/p.33(PDF); workbook TP-98 */}
+- **CT ratio is read off the shipped CT's nameplate** — never assumed. [KNB-VAL-08]
+- Datalogger: fit physically, keep the port clean — **activated with Kent Central Command —
+  documentation to follow.** {/* KENT POLICY: Centcom deferral */}
+- Escalation: **Kent New Energy service only.**
+
+## Sizing traps — both platforms, different numbers
+
+| | **Kent M1** | **Kent G3** |
+|---|---|---|
+| Grid-side max **input** current | 27.3 A (3 kW) · **43 A** (5 & 6 kW) | 22.8 / 27.3 / **34.2 A per phase** |
+| Backup capability | **15 / 25 / 30 A** per model — rated VA only [KNB-VAL-02] | 2× rated for 10 s · < 10 ms transfer · pass-through 50 A |
+
+{/* CITE: Q-38 §10 p.82-84(print)/p.87-89(PDF); Q-37 §8 p.74(print)/p.78(PDF) + p.77(print)/p.81(PDF) */}
+
+## The rule that overrides this card
+
+When in doubt: **stop, open the platform's own page, and work from there.** The cheat card
+identifies the difference — it never replaces the procedure.
+
+## When to escalate
+
+<Escalate />
+
+## Related pages
+
+- [Kent M1 Commissioning](/m1/commissioning)
+- [Kent G3 Commissioning](/g3/commissioning)
+- [Kent M1 Settings Reference](/m1/settings-reference) · [Kent G3 Settings Reference](/g3/settings-reference)

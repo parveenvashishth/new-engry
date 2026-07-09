@@ -1,0 +1,71 @@
+---
+title: "Grid Fault"
+description: "Grid voltage/frequency alarms — separating a weak grid from a weak connection, the compliant way."
+---
+
+import { SITE_NAME } from '/snippets/site.mdx';
+import { Applicability } from '/snippets/applicability.mdx';
+import { Escalate } from '/snippets/escalation.mdx';
+
+**Symptom:** grid-class alarms — over/under-voltage, over/under-frequency, no-grid — once in
+a storm, or every afternoon like clockwork.
+
+<Applicability labels={["Common"]} />
+
+<Warning>
+**Grid protection points are not a tuning knob.** They move only with utility consent and
+Kent instruction — never to silence a nuisance trip. On the Kent G3 the protection levels
+load from the selected grid code; do not hand-edit them.
+{/* CITE: Q-38 §9.5 E101/E102 utility-consent rule p.78(print)/p.83(PDF); Q-37 §5.13.3 Step 6 p.65(print)/p.69(PDF) */}
+</Warning>
+
+## Check first
+
+1. **Occasional or chronic?** A one-off during grid disturbance self-clears by design; a
+   daily pattern needs measurement. {/* CITE: Q-38 §9.5 E101 guidance p.78(print)/p.83(PDF) */}
+2. **Measure at the inverter's AC terminals across the problem window** — the terminal
+   voltage, not the DB's, is what the inverter sees.
+3. **Terminations tight?** Loose AC terminations mimic a bad grid at every load step.
+
+## Causes
+
+| Cause | How to confirm | Fix |
+|---|---|---|
+| Genuine grid excursion (transient) | Alarm self-clears; grid normal on measurement | None — the inverter reconnects automatically when the grid returns to range {/* CITE: Q-38 §9.5 E101/E102 p.78(print)/p.83(PDF); Q-37 §7 grid-class rows p.69(print)/p.73(PDF) */} |
+| Chronically out-of-band grid | Logged terminal readings out of range at peak hours | DISCOM case: Kent compiles the evidence; protection changes only per the utility-consent rule above {/* CITE: workbook T9 grid-OV flow */} |
+| Loose/undersized AC connection | Voltage sags at the terminals under load steps; heat marks | Re-terminate/torque per the platform AC page; re-check across a day {/* CITE: Q-38 §9.5 E101 item 3 p.78(print)/p.83(PDF) */} |
+| Wrong grid code selected | Commissioning record vs the Kent parameter sheet | Set the grid code per the Kent parameter sheet only [KNB-VAL-01] {/* CITE: platform commissioning pages */} |
+| No grid detected | Kent M1 **E100** · Kent G3 **NO-Grid**; upstream breaker/phase | Restore the AC path — see [Not Starting](/troubleshooting/not-starting) |
+| Unbalanced/distorted grid (Kent G3) | **G-PHASE / GRID-INTF02** class alongside measurements | Confirm the grid and the AC cabling; one restart; persistent → escalate {/* CITE: Q-37 §7 p.69(print)/p.73(PDF) + p.71(print)/p.75(PDF) */} |
+
+<Note>
+**Alarm names differ per platform.** Kent M1 uses **E101 (grid voltage) / E102 (grid
+frequency) / E108 (other grid abnormalities)**; Kent G3 uses the **OV-G-V / UN-G-V /
+OV-G-F / UN-G-F** families. Same triage, different vocabulary — record the exact string.
+{/* CITE: Q-38 §9.5 p.78(print)/p.83(PDF); Q-37 §7 p.69(print)/p.73(PDF) */}
+</Note>
+
+<Warning>
+**Pending Kent validation — do not configure in the field.** [KNB-VAL-01]
+The India grid-code parameter set for both platforms (V/F windows, reconnect, PF) is under
+confirmation. Until published here: set the grid code only per the Kent-issued parameter
+sheet for the site's DISCOM, and never improvise protection values.
+</Warning>
+
+## Escalate when
+
+- The grid is chronically out of band on logged measurements — Kent leads the DISCOM letter;
+  bring the readings, timestamps and photos.
+  {/* CITE: workbook T9 DISCOM trigger */}
+- Grid alarms persist with a verified-healthy grid and tight terminations.
+- Any request lands to "just widen the limits" — that path runs through utility consent and
+  Kent, or not at all.
+
+<Escalate />
+
+## Related pages
+
+- [Not Starting](/troubleshooting/not-starting)
+- [Kent M1 AC Wiring](/m1/ac-wiring)
+- [Kent G3 AC Wiring](/g3/ac-wiring)
+- [When to Escalate](/troubleshooting/when-to-escalate)

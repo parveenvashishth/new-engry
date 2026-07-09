@@ -1,0 +1,79 @@
+---
+title: "Earthing & Protection Overview"
+description: "PE, earth pits, SPDs and RCDs on Kent New Energy systems — the overview."
+---
+
+import { SITE_NAME } from '/snippets/site.mdx';
+import { Applicability } from '/snippets/applicability.mdx';
+import { Escalate } from '/snippets/escalation.mdx';
+
+Good earthing is the difference between protection devices that work and expensive decoration.
+This page is the overview; exact conductor sizes and torques live on each platform's
+installation pages.
+
+<Applicability labels={["Common", "Kent M1 Hybrid Inverter", "Kent G3 Hybrid Inverter"]} />
+
+<Warning>
+**For trained/authorized installers only.**
+</Warning>
+
+## Protective earth (PE) — first on, last off
+
+- Connect the inverter's PE **before any AC or DC wiring**, and remove it last.
+- **Kent M1 — dual PE is mandatory.** Both the AC-connector system ground **and** the chassis
+  protective-earth point must be connected — never only one. Use 10 mm² outdoor single-core
+  copper and paint-seal the chassis earth terminal after fitting. The **Backup-port PE must be
+  grounded or backup will not operate in a grid failure.**
+  {/* CITE: Q-38 §5.2 p.27-28(print) via workbook TP-86 (official) */}
+- **Kent G3** — connect the external grounding conductor and the heat-sink grounding terminal
+  per the manual figure; copper conductor recommended.
+  {/* CITE: Q-37 §3.5 p.19-20(print)/p.23-24(PDF), fig 3.7 */}
+- **PV module frames** are earthed to the array earth per IS 3043 practice; PV+/PV− conductors
+  are **not** earthed on these transformerless platforms — platform pages carry the specifics.
+
+<Frame caption="System earthing overview — figure KNB-SVG-12; site example KNB-PH-05">
+  <img src="/images/svg/earthing-overview.svg" alt="Earthing overview for a Kent hybrid system" />
+</Frame>
+
+## The earth pit
+
+Measure pit resistance with a proper earth tester at every site, photograph the reading, and
+log it on the commissioning checklist. Poor or unmeasurable earth = stop and fix before
+energizing.
+
+<Warning>
+**Pending Kent validation.** [KNB-VAL-14]
+Kent's published earth-resistance limit is under confirmation. Until published here: measure
+and photograph the reading at every site, do not attribute any specific ohm figure to the
+manual, and escalate poor-soil sites to Kent before energizing.
+</Warning>
+
+## Surge protection (SPD)
+
+Kent requires external **Type II SPDs on both the AC and DC sides** on Indian sites regardless
+of built-in protection — the surge and lightning profile demands it. Check SPD health flags at
+every service visit. {/* KENT POLICY per workbook TP-27; platform pages give wiring positions */}
+
+## RCDs
+
+- **Kent M1:** residual-current monitoring is built in; external **Type A** RCDs are supported —
+  grid side 100-300 mA recommended. {/* CITE: Q-38 via workbook TP-86 (official) */}
+- **Kent G3:** RCD selection and the backup-side scheme follow the platform installation page.
+- The approved backup-side RCD scheme for both platforms is tied to the N-E behaviour item —
+  see the validation block on [Electrical Basics](/safety/electrical-basics) [KNB-VAL-04].
+
+## Common mistakes
+
+- Connecting one Kent M1 PE point and calling it done — **both** are mandatory, and backup
+  will not run in an outage without the Backup-port PE.
+- Landing the SPD earth on a paint-covered bracket bolt — SPDs need a real, low-impedance earth.
+- Skipping the pit measurement because "the building has earthing" — measure, photograph, log.
+
+## When to escalate
+
+<Escalate />
+
+## Related pages
+
+- [Electrical Basics for Hybrids](/safety/electrical-basics)
+- [Site Photo Checklist](/environment/site-photo-checklist)

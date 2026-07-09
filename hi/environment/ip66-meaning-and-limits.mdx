@@ -1,0 +1,64 @@
+---
+title: "IP66 — मतलब और सीमाएँ"
+description: "Kent inverters की rating असल में किससे बचाती है, और किससे कभी नहीं बचाती।"
+---
+
+import { SITE_NAME } from '/snippets/site.mdx';
+import { Applicability } from '/snippets/applicability-hi.mdx';
+import { Escalate } from '/snippets/escalation-hi.mdx';
+
+दोनों Kent hybrid platforms **IP66** rated हैं। सही समझें तो यह ताक़त है; ग़लत पढ़ें तो field
+की आधी siting गलतियों की जड़ यही है।
+{/* CITE: Q-38 spec p.17(print)/p.21(PDF) "Ingress Protection IP66" + §4 p.21(print)/p.25(PDF) "designed for outdoor installation (IP 66)"; Q-37 §8 spec p.75(print)/p.79(PDF) IP66 */}
+
+<Applicability labels={["Common", "Kent M1 Hybrid Inverter", "Kent G3 Hybrid Inverter"]} />
+
+## IP66 का मतलब क्या है
+
+- **6 —** dust-tight enclosure। बारीक धूल sealed compartment के अंदर नहीं जा सकती।
+- **6 —** किसी भी दिशा से आते तेज़ पानी के jets से सुरक्षा।
+
+तो हाँ: enclosure पर मानसून की बारिश अंदर नहीं जाएगी — **लेकिन सिर्फ़ बिना छेड़े, सही ढंग से
+assemble हुए seal system से होकर।**
+
+## IP66 का मतलब क्या नहीं है
+
+| IP66 किससे बचाता है | IP66 किस पर कुछ नहीं करता |
+|---|---|
+| Enclosure के अंदर धूल जाना | **बाहर heatsink पर धूल जमना** और cooling का घटना |
+| बारिश और पानी के jets | **गर्मी** — सीधी धूप electronics को फिर भी पकाती है |
+| छींटे और पानी की धार | Plastics, labels और cable jackets की **UV** से उम्र घटना |
+| — | **Corrosion** — नमक-धुंध और ammonia metal पर IP की परवाह किए बिना हमला करते हैं |
+| — | ऊपर लगे pipe या AC drain से **सालों तक की लगातार टपकन** |
+
+इसीलिए manuals outdoor-rated unit के लिए भी छाया और बारिश का सीधा रास्ता न होना माँगते हैं —
+outdoor-rated का मतलब लापरवाही से outdoor नहीं है।
+{/* CITE: Q-37 §3.1 p.14(print)/p.18(PDF); Q-38 §4 p.21(print)/p.25(PDF) */}
+
+## Seal system उतना ही अच्छा है जितनी उसकी सबसे कमज़ोर gland
+
+IP66 मानकर चलता है: factory gaskets से छेड़छाड़ नहीं, **हर gland सही size की और torqued**, और
+**हर खाली port उसकी bung से sealed**। एक खुला knockout IP66 को IP-कुछ-नहीं बना देता है —
+देखें [Glands और पानी की ट्रैकिंग](/hi/environment/glands-and-water-tracking)।
+
+## हर inverter outdoor-rated नहीं होता
+
+Market में indoor-only models (IP2x class) भी हैं। "Inverter तो outdoor होते हैं" वाली बात
+site के दूसरे equipment पर कभी न लगाएँ, और कभी न मानें कि customer की पुरानी unit Kent unit
+वाली दीवार की exposure झेल लेगी। **कुछ भी site करने से पहले nameplate पर IP class देखें।**
+
+## आम गलतियाँ
+
+- "IP66 है, धूप झेल लेगा" कहना — IP ingress है, thermodynamics नहीं।
+- Façade की सफ़ाई में unit पर point-blank pressure-wash — jets ठीक हैं; gasket की seams पर
+  सीधी lance, नहीं।
+- निकाली हुई gland को "अगले हफ़्ते extra cable आने तक" खुला छोड़ना — मानसून इंतज़ार नहीं करता।
+
+## Escalate कब करें
+
+<Escalate />
+
+## संबंधित पेज
+
+- [जगह का चुनाव](/hi/environment/choosing-the-location)
+- [बारिश, धूल और मानसून](/hi/environment/rain-dust-and-monsoon)

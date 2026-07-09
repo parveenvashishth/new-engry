@@ -1,0 +1,83 @@
+---
+title: "Kent M1 CT & Meter"
+description: "The in-box CT, arrow-to-grid rule, terminal wiring, supported meters and the CT fault codes."
+---
+
+import { SITE_NAME } from '/snippets/site.mdx';
+import { Applicability } from '/snippets/applicability.mdx';
+import { Escalate } from '/snippets/escalation.mdx';
+
+The Kent M1 senses grid flow with the in-box CT or a supported meter. Get placement and
+direction right here, and zero-export, self-use and the energy display all behave.
+
+<Applicability labels={["Kent M1 Hybrid Inverter"]} />
+
+<Warning>
+**For trained/authorized installers only.** Isolate the AC conductor before clamping anything
+around it.
+</Warning>
+
+## The CT rule
+
+<Frame caption="Kent M1 CT installation — arrow toward the grid — figure KNB-M1-CR-09">
+  <img src="/images/m1/ct-figure.png" alt="Kent M1 CT clamped on the grid live conductor, arrow pointing to the grid" />
+</Frame>
+
+1. Clamp the CT on the **grid main L (live) conductor** at the grid connection point — never
+   on a load branch, never around L and N together.
+2. The **arrow on the CT points toward the grid** — the universal Kent rule on every platform.
+3. Close the CT cap until it clicks; land the leads on **CT+ / CT−** of the 16-way strip.
+{/* CITE: Q-38 §5.6.1.1 p.37(print)/p.41(PDF): grid main L, arrow to grid, CT+/CT- */}
+
+The LCD Advanced page holds **Meter CT orientation (towards the grid)** and **CT Ratio** —
+set the ratio exactly to the shipped CT's nameplate.
+{/* CITE: Q-38 §6.3.7 p.65(print)/p.70(PDF) */}
+
+<Warning>
+**Pending Kent validation.** [KNB-VAL-08]
+The shipped CT scheme and ratio per Kent SKU are under confirmation. Until published here:
+**read the ratio off the shipped CT's nameplate and set exactly that** — never assume a
+default.
+</Warning>
+
+## Meter option
+
+Where a meter is used instead of (or with) the CT, the supported models in the source manual
+are: **DDSU666** (single-phase, 2P 1CT), **DTSU666** (three-phase, 4P 3CT or 4P 6CT), and
+**ADL200N-CT / ADL400N-CT / ADW200-D16-2S**. Wire meter RS485 **A → METER(A)** and
+**B → METER(B)** on the strip; on the three-phase meter's RJ45 view, A maps to pin 3 and B to
+pin 6. Follow the wiring figure for the exact meter model and CT count — position and
+direction errors show up as wrong power and energy.
+{/* CITE: Q-38 §5.6.1.2 meter types + pin callouts p.38(print)/p.42(PDF); wiring options p.39-42(print)/p.43-46(PDF) */}
+
+For AC-coupled retrofits: single-phase homes use a **3-CT meter with CTA on the grid and CTB
+on the existing solar inverter**; three-phase supplies use the 6-CT scheme.
+{/* CITE: Q-38 §5.6.1.2 AC-couple metering p.40-42(print)/p.44-46(PDF) */}
+
+## Wrong-CT symptoms
+
+- **E106 (CT abnormal)** and **E107 (CT reverse)** flag CT miswiring directly on the LCD.
+  {/* CITE: Q-38 §9.5 fault table via workbook TP-89/TP-95 (official) */}
+- Load reading 0 W → CT clamped around L+N together.
+- Import/export signs flipped, battery discharging to the grid → CT reversed or on the wrong
+  conductor. {/* CITE: workbook T7 mistakes bank */}
+
+**Witness test at commissioning:** with grid on and PV off, the display must show import;
+then step a heavy load and watch the sign. 📷
+
+## Common mistakes
+
+- CT on a sub-circuit "because the main was hard to reach" — control logic goes blind.
+- Ratio typed from memory instead of the CT nameplate. [KNB-VAL-08]
+- Meter RS485 A/B swapped — meter comm fault, no grid data.
+- CT lead extended with random cable — keep the run within the supplied lead's design.
+
+## When to escalate
+
+<Escalate />
+
+## Related pages
+
+- [Kent M1 Commissioning](/m1/commissioning)
+- [Kent M1 Settings Reference](/m1/settings-reference)
+- [Kent M1 AC Wiring](/m1/ac-wiring)

@@ -1,0 +1,69 @@
+---
+title: "जगह का चुनाव"
+description: "भारतीय site पर Kent hybrid inverter कहाँ लगता है — और कहाँ कभी नहीं।"
+---
+
+import { SITE_NAME } from '/snippets/site.mdx';
+import { Applicability } from '/snippets/applicability-hi.mdx';
+import { Escalate } from '/snippets/escalation-hi.mdx';
+
+Wiring से ज़्यादा warranty के फ़ैसले siting करती है। जगह इसी page को खोलकर चुनें।
+
+<Applicability labels={["Common", "Kent M1 Hybrid Inverter", "Kent G3 Hybrid Inverter"]} />
+
+## शुरू करने से पहले
+
+मालिक के साथ site का चक्कर लगाएँ। आपको ऐसी दीवार चाहिए जो नीचे के **सभी** नियम पूरे करे —
+कोई न करे, तो जवाब है दूसरी दीवार या canopy, कोई समझौता नहीं।
+
+## Siting के नियम
+
+1. **छाया, हमेशा।** सीधी धूप में नहीं — heat radiation output घटाता है और display व plastics
+   को पका देता है। Kent G3 के लिए ideal जगह ambient को **40 °C** या उससे नीचे रखती है;
+   **eave के नीचे north-facing दीवार** textbook जगह है।
+   {/* CITE: Q-38 §4 siting bullet p.21(print)/p.25(PDF) "Not in direct sunlight"; Q-37 §3.1 p.14(print)/p.18(PDF) */}
+2. **बारिश और बर्फ़ के रास्ते से बाहर।** Unit outdoor-rated है, पर बारिश या बर्फ़ सीधे उस पर
+   नहीं गिरनी चाहिए — canopy, eave या overhang के नीचे लगाएँ।
+   {/* CITE: Q-37 §3.1 p.14(print)/p.18(PDF); Q-38 §4 p.21(print)/p.25(PDF) "Not in environment of precipitation or humidity" */}
+3. **मज़बूत, load उठाने वाली सतह।** Mounting की दीवार unit का वज़न उठाने लायक हो — खोखली या
+   सजावटी-cavity वाली दीवारें नहीं। {/* CITE: Q-38 §4 p.21(print)/p.25(PDF); Q-37 §3.1 */}
+4. **ऊँचाई — platforms का बँटवारा।** Kent M1 **2000 m** तक चलता है; Kent G3 **4000 m** तक।
+   Hill-station और हिमालयी sites Kent G3 पर जाती हैं, या पहले Kent से query करें।
+   {/* CITE: Q-38 §4 p.21(print)/p.25(PDF) + §10 p.84(print); Q-37 §8 spec p.75(print)/p.79(PDF) */}
+5. **जलने वाले सामान से दूर।** आस-पास fuel, gas cylinders, भूसा या chemical का भंडार नहीं।
+   {/* CITE: Q-38 §4 p.21(print)/p.25(PDF) */}
+6. **Antenna और सीधी ठंडी हवा से दूर।** TV antenna की cabling के बगल में नहीं; AC outlet की
+   ठंडी धार में नहीं। {/* CITE: Q-38 §4 p.21(print)/p.25(PDF) */}
+7. **ऊपर से टपकने वाला कुछ नहीं।** Unit के ऊपर पानी के pipes, AC drains या window sills नहीं —
+   देखें [Glands और पानी की ट्रैकिंग](/hi/environment/glands-and-water-tracking) [KNB-VAL-16]।
+8. **पहुँच में।** Display आँखों की ऊँचाई पर, breakers हाथ की पहुँच में, covers खुल सकें — देखें
+   [Mounting और सर्विस एक्सेस](/hi/environment/mounting-and-service-access)।
+
+<Warning>
+**Kent validation pending — ख़ास environments।** [KNB-VAL-17]
+Corrosive माहौल (समुद्री नमक-धुंध, chemical belts, पशु-शेड की ammonia) के लिए formal siting
+classes confirm हो रही हैं। जब तक यहाँ publish न हो: **ऐसी sites को quote या install करने से
+पहले Kent को escalate करें।**
+</Warning>
+
+<Frame caption="सही siting: छायादार north दीवार, eave के नीचे — figure KNB-PH-02">
+  <img src="/images/placeholder-pending.svg" alt="छायादार दीवार पर eave के नीचे लगे inverter की अच्छी siting का उदाहरण" />
+</Frame>
+
+## आम गलतियाँ
+
+- Meter के पास वाली "आसान" west दीवार — वह पूरी दोपहर की धूप खाती है और पूरी गर्मी derate
+  करती है।
+- "Security के लिए" बंद cupboard के अंदर — देखें
+  [गर्मी, धूप और वेंटिलेशन](/hi/environment/heat-sun-and-ventilation)।
+- सीढ़ी के void में 3.5 m ऊपर की "सुंदर" जगह, जहाँ कोई service ही नहीं कर सकता।
+
+## Escalate कब करें
+
+<Escalate />
+
+## संबंधित पेज
+
+- [IP66 — मतलब और सीमाएँ](/hi/environment/ip66-meaning-and-limits)
+- [गर्मी, धूप और वेंटिलेशन](/hi/environment/heat-sun-and-ventilation)
+- [साइट फोटो चेकलिस्ट](/hi/environment/site-photo-checklist)

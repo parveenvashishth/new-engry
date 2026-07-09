@@ -1,0 +1,61 @@
+---
+title: "Display Shows Wrong Flow"
+description: "The on-device screen shows impossible energy flows — reading the pattern back to the cause."
+---
+
+import { SITE_NAME } from '/snippets/site.mdx';
+import { Applicability } from '/snippets/applicability.mdx';
+import { Escalate } from '/snippets/escalation.mdx';
+
+**Symptom:** the energy-flow screen contradicts reality — export at night, zero PV in full
+sun, load at 0 W with the house running, battery arrows pointing the wrong way.
+
+<Applicability labels={["Common"]} />
+
+## Check first
+
+1. **Which reading is impossible, exactly?** One wrong figure implicates its sensor; all of
+   them wrong implicates the sensing chain at the grid point.
+2. **Cross-check against physical truth** — utility meter, a clamp meter, the sun.
+3. **Any alarm alongside?** A flow oddity plus an alarm string is that alarm's flow first.
+
+## Pattern → cause
+
+| The screen shows | Reality check | Likely cause → fix |
+|---|---|---|
+| **Export at night** / battery discharging to grid | Utility meter disagrees or confirms | CT reversed — [Wrong-CT Symptoms](/ct-meter/wrong-ct-symptoms) {/* CITE: workbook T7/TP-37 */} |
+| **Load 0 W** with the house clearly running | Clamp meter on the incomer shows current | CT around L+N together → re-clamp live only {/* CITE: workbook TP-38 */} |
+| **PV 0 W in full sun** | Per-string voltage on the platform's PV data page vs expected | PV isolator off, string fault, or connector damage — string checks per the platform PV page; on Kent M1 note **E300–E305** {/* CITE: Q-38 §9.5 p.79(print)/p.84(PDF); workbook T9 solar-zero flow */} |
+| **Numbers absurd by a large factor** | Sanity vs known loads | CT ratio ≠ clamp — nameplate rule [KNB-VAL-08] |
+| **Fast fluctuation** with steady loads | Loads verified steady | CT direction — the Kent G3 FAQ's own diagnosis {/* CITE: Q-37 §9 FAQ Q4 p.85(print)/p.89(PDF) */} |
+| **One phase imports, another discharges** | Per-phase load steps | Phase mapping — [Meter & Phase Matching](/ct-meter/meter-phase-matching) |
+| **Grid figures frozen** | Meter comm state | Meter RS485 / supply — [Comm Fault](/troubleshooting/comm-fault) |
+| **SOC frozen / 0 %** with normal voltage | Pack indication vs display | BMS comms — [Cable Checks](/battery/cable-checks) |
+
+## Know the screen you're reading
+
+Misreading causes half these tickets. The customer-level tour of both displays — what each
+page/figure means on the **Kent M1 LCD** (PV / Battery / Inverter / GEN / Grid / Load data
+pages) and the **Kent G3 HMI** — is on
+[Display Walkthrough](/handover/display-walkthrough).
+{/* CITE: Q-38 §6.1.2-§6.2 p.53-54(print)/p.58-59(PDF); Q-37 §4.1 p.36-37(print)/p.40-41(PDF) */}
+
+<Note>
+**Displays report; they rarely lie on their own.** A wrong flow is almost always a wrong
+input — CT, meter or comms — not a wrong screen. Fix the sensing, and the picture fixes
+itself. If a reading stays impossible after the sensing chain is proven, capture photos and
+escalate rather than reinterpreting the screen.
+</Note>
+
+## Escalate when
+
+- A physically-proven sensing chain still yields an impossible reading.
+- Flow anomalies coincide with internal-fault codes — the code's flow leads.
+
+<Escalate />
+
+## Related pages
+
+- [Wrong-CT Symptoms](/ct-meter/wrong-ct-symptoms)
+- [Energy-Flow Test](/ct-meter/energy-flow-test)
+- [Display Walkthrough](/handover/display-walkthrough)

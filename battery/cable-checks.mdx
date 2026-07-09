@@ -1,0 +1,103 @@
+---
+title: "Battery Comm Cable Checks"
+description: "The 4-5 crossover rule, the pin card, continuity checks and the field fallback."
+---
+
+import { SITE_NAME } from '/snippets/site.mdx';
+import { Applicability } from '/snippets/applicability.mdx';
+import { Escalate } from '/snippets/escalation.mdx';
+
+One cable decides whether a Kent lithium installation communicates at all. This page is the
+pin card for that cable and the checks that prove it.
+
+<Applicability labels={["Common", "Kent Lithium Battery"]} />
+
+<Warning>
+**For trained/authorized installers only.** Comm-cable work happens next to live battery
+terminals — [Battery Safety](/battery/safety) rules apply throughout.
+</Warning>
+
+<Warning>
+**A straight RJ45 patch lead never communicates on this pairing.** The Kent battery carries
+CAN-L on pin 4 and CAN-H on pin 5; both Kent inverters expect the opposite. Use only the
+**labelled Kent battery comm cable** (pins 4 and 5 swapped). Symptom of a straight cable:
+battery comm fault at first power-up, every time.
+{/* CITE: Q-39 Kent F1 spec; Q-37 §3.10.3 p.29(print)/p.33(PDF); Q-38 §5.6.2.4 p.45(print)/p.49(PDF); workbook TP-98/C-21 */}
+</Warning>
+
+## The pin card
+
+<Frame caption="Kent battery comm cable: pins 4 and 5 cross between battery and inverter — figure KNB-SVG-13">
+  <img src="/images/svg/knb-svg-13-battery-comm-crossover.svg" alt="Pin map showing CAN lines swapped between the Kent battery RJ45 and the inverter BMS RJ45" />
+</Frame>
+
+| RJ45 pin | Kent battery end | Inverter BMS end (both platforms) |
+|---|---|---|
+| **4** | CAN-L | CAN-H |
+| **5** | CAN-H | CAN-L |
+
+{/* CITE: battery end — Q-39; inverter end — Q-37 §3.10.3 p.29(print)/p.33(PDF) + Q-38 §5.6.2.4 p.45(print)/p.49(PDF) */}
+
+So the correct cable is **straight on all pins except 4 and 5, which swap** — that is the
+labelled Kent cable. One such cable per bank: it runs from the **master pack's CAN port** to
+the inverter BMS port. {/* CITE: Q-39; workbook TP-100 */}
+
+## Before power-up: three cable checks
+
+1. **Label check** — the Kent crossover label is on the cable in use. A generic LAN patch
+   lead anywhere in the battery comm path is an automatic fail. 📷
+2. **Continuity check** — meter the cable against the pin card above: pin 4 to pin 5,
+   pin 5 to pin 4, all other used pins straight. Do this off-line, both connectors in hand.
+   {/* CITE: check method per workbook T7 mistakes bank + TP-32 */}
+3. **Seating check** — RJ45s click home at the master pack and at the inverter BMS port;
+   the run is strain-relieved and away from the DC power cables' pinch points.
+
+## Field fallback — re-terminating one end
+
+No labelled cable on site? Both source manuals give the same authorised fallback for a
+pin-sequence mismatch: **cut off the RJ45 at one end and re-crimp it with pins 4 and 5
+swapped**, then re-run the continuity check and mark the cable clearly as crossover.
+{/* CITE: Q-37 §3.10.3 note p.29(print)/p.33(PDF); Q-38 §5.6.2.4 via workbook TP-98 (official) */}
+
+<Warning>
+**Never "fix" a comm fault in the menus.** No battery-model selection, protocol entry or
+setting compensates for a wrong cable. Cable first, settings second — in that order, always.
+{/* CITE: workbook TP-98 rule */}
+</Warning>
+
+## Multi-pack banks
+
+- Packs interconnect per the battery guide with **DIP/address-based parallel comms**; set
+  each pack's address before power-up and record the address map on the commissioning sheet.
+  {/* CITE: Q-39; workbook TP-100 */}
+- Only the **master pack** connects to the inverter — one crossover cable per bank, however
+  many packs.
+- Up to **16 packs per bank**. {/* CITE: Q-39 */}
+
+<Warning>
+**Pending Kent validation.** [KNB-VAL-05]
+The F1 cable-kit contents (and the exact Kent M1 on-screen battery-brand label) are under
+confirmation. Pairing, the minimum-pack matrix and the 4-5 crossover rule are **confirmed**.
+Until published here: use only the labelled Kent battery comm cable, and verify any
+re-terminated cable against the pin card above.
+</Warning>
+
+## Common mistakes
+
+- Straight LAN patch lead "because it fit" — guaranteed comm failure on this pairing.
+- Re-terminating **both** ends — the swap belongs at one end only; two swaps make it straight
+  again.
+- Crossover cable fitted between packs instead of pack-to-inverter — the inter-pack link
+  follows the battery guide, not this card.
+- No label on a field-made crossover — the next technician will "fix" it back to straight.
+
+## When to escalate
+
+<Escalate />
+
+## Related pages
+
+- [BMS Comms Basics](/battery/bms-comms-basics)
+- [Troubleshooting: Comm Fault](/troubleshooting/comm-fault)
+- [Kent M1 Battery Wiring](/m1/battery-wiring)
+- [Kent G3 Battery Wiring](/g3/battery-wiring)

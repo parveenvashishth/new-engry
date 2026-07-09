@@ -1,0 +1,114 @@
+---
+title: "Kent G3 Settings Reference"
+description: "Storage modes, TOU in amps, battery thresholds and functions, zero export, unbalanced output and peak shaving."
+---
+
+import { SITE_NAME } from '/snippets/site.mdx';
+import { Applicability } from '/snippets/applicability.mdx';
+import { Escalate } from '/snippets/escalation.mdx';
+
+What every field-relevant Kent G3 setting does, and the Kent rules around it. This page never
+applies to the Kent M1 — parameter names and units differ between platforms.
+
+<Applicability labels={["Kent G3 Hybrid Inverter", "Kent Lithium Battery"]} />
+
+<Warning>
+**For trained/authorized installers only.** The professional menu is password-locked
+(partner-gated). Grid protection levels load from the grid code — never hand-edit them.
+{/* CITE: Q-37 §5.13.3 Step 6 p.65(print)/p.69(PDF); KENT POLICY: partner gating */}
+</Warning>
+
+## Storage modes
+
+{/* CITE: Q-37 §5.13.1 mode table p.58(print)/p.62(PDF) */}
+
+| Mode | Load priority | Supply priority |
+|---|---|---|
+| **Self-use** | load > battery > grid | PV > battery > grid > DG |
+| **Selling first** | load > grid > battery | PV > battery > grid > DG |
+| **Off-grid** | load > battery | PV > battery > DG |
+
+Modes are exclusive — one at a time. Off-grid also engages automatically on a grid outage,
+supplying backup loads only. {/* CITE: Q-37 §5.5.3 p.46(print)/p.50(PDF) */}
+
+## Mode options
+
+{/* CITE: Q-37 §5.13.3 Step 3 table p.62(print)/p.66(PDF); §5.5.1 p.43-44(print)/p.47-48(PDF) */}
+
+| Setting | What it does |
+|---|---|
+| **Allow Export** | Enables feed-in in Self-use. Leave OFF where feed-in is not wanted. |
+| **Max export power** | Caps feed-in (default 1.1× rated). **If feed-in is not allowed, set Max export power to 0.** |
+| **Export calibration** | −500 to +500 W (default 20 W) to compensate CT/meter error; a small negative value backs off residual export. |
+| **Battery reserve** | 5–95 %, default 80 %; below it the battery stops discharging (on-grid only). |
+| **Allow grid charging** | Grid charges the battery when it drains to Force-charge SOC, or when PV can't meet the set current in a charge window. |
+| **Unbalanced output** | ON = each phase feeds its own load, one phase up to 50 % of total power (15 kW unit → 7.5 kW on a phase). OFF = rated/3 per phase. |
+| **Grid peak shaving** | Caps grid draw at the set value by curtailing battery charging; exceeded only to keep the load alive. Set to the site's sanctioned load. |
+
+<Warning>
+**Pending Kent validation.** [KNB-VAL-06]
+The shipped-firmware default for unbalanced output and the 150 % unbalanced-load figure are
+under bench confirmation. Until published here: do not promise more than 100 % of the
+per-phase rating on any single phase, and record the per-phase test at commissioning.
+</Warning>
+
+## Time of Use (TOU)
+
+- Up to **6 charge + 6 discharge windows**; each window sets a **current (amperes)** and a
+  SOC/voltage cut-off, with an enable box per window. Available in Self-use and Selling
+  first. Grid charges in charge windows only if **Allow grid charging** is ON.
+  {/* CITE: Q-37 §5.6 p.48(print)/p.52(PDF); §5.13.3 Step 4 p.63(print)/p.67(PDF) */}
+
+## Battery settings and functions
+
+- Core thresholds: **Max charge / discharge current**, **Overdischarge SOC** (default 20 %),
+  **Recovery SOC**, **Force-charge SOC** (default 10 %), **Max charge SOC** (default 100 %),
+  **Battery saving**. Ordering rule: **Force-charge < Overdischarge < Recovery**.
+  {/* CITE: Q-37 §5.13.3 Step 5 p.64(print)/p.68(PDF); defaults per §5.3 Step 4.2 p.40(print)/p.44(PDF) */}
+- **ECO function:** with PV under 100 W and SOC below overdischarge, standby power comes from
+  the grid, not the battery. {/* CITE: Q-37 §5.8 p.50(print)/p.54(PDF) */}
+- **Battery Healing:** after long low-SOC operation, charges to the healing SOC before
+  allowing discharge, restoring SOC accuracy. {/* CITE: Q-37 §5.8 p.50(print)/p.54(PDF) */}
+
+<Warning>
+**Pending Kent validation — leave battery wake-up at factory values.** [KNB-VAL-18]
+The battery wake-up voltage range printed in the source manual's text does not match this
+platform's 40–60 V battery window (a known documentation errata). Until Kent publishes the
+confirmed range: use the Battery Wakeup switch only, and do not key in wake-up voltage values
+from any manual text.
+{/* CITE: Q-37 §5.8 wake-up text p.50(print)/p.54(PDF) vs §8 battery window p.73(print)/p.77(PDF) — workbook C-17 handling */}
+</Warning>
+
+## Zero-export recipe (export-limited sites)
+
+1. **Allow Export OFF** (or **Max export power = 0** where the DISCOM requires an explicit
+   cap). {/* CITE: Q-37 §5.13.3 Step 3 notice p.62(print)/p.66(PDF) */}
+2. **Export calibration** trimmed slightly negative if residual export shows.
+   {/* CITE: Q-37 §5.5.1 item D p.43(print)/p.47(PDF) */}
+3. **Witness test:** high PV, minimum load, watch the utility meter for sustained export;
+   then a heavy-load step for CT sign sanity. 📷 {/* CITE: workbook T8 check 13 */}
+
+## Only-PV-power-load (special cases)
+
+OFF by default; auto-disabled when PV exceeds 510 V. If PV falls below the load, the load
+shuts and auto-restart retries after 3, then 5, then 10 minutes — after the third failure a
+**manual reset** is required. Know it exists before chasing a "mystery shutdown".
+{/* CITE: Q-37 §5.12 p.55-56(print)/p.59-60(PDF) */}
+
+## Common mistakes
+
+- Feed-in "disabled" by hope instead of Allow Export OFF / Max export power 0 + witness test.
+- TOU windows set in watts by M1 habit — this platform's windows are **current-based**.
+- Battery reserve dropped to 20 % "for more savings" — the first outage lands on an empty
+  battery.
+- Wake-up voltage typed from the manual text. [KNB-VAL-18]
+
+## When to escalate
+
+<Escalate />
+
+## Related pages
+
+- [Kent G3 Commissioning](/g3/commissioning)
+- [Kent G3 GEN & Smart Port](/g3/gen-and-smart-port)
+- [Mixed-Fleet Cheat Card](/mixed-fleet/cheat-card)

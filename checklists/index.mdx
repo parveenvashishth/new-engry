@@ -1,0 +1,61 @@
+---
+title: "Using the Checklists"
+description: "Pass/fail discipline, photo evidence and sign-off — how Kent commissioning works."
+---
+
+import { SITE_NAME } from '/snippets/site.mdx';
+import { Applicability } from '/snippets/applicability.mdx';
+import { Escalate } from '/snippets/escalation.mdx';
+
+A Kent system is commissioned when every box is ticked, every pass condition met, the photo set
+uploaded and the customer has signed — not before.
+
+<Applicability labels={["Common"]} />
+
+## The three checklists
+
+<CardGroup cols={3}>
+  <Card title="Common" icon="list-check" href="/checklists/common-commissioning">
+    Every Kent hybrid site, both platforms — run this first.
+  </Card>
+  <Card title="Kent M1" icon="bolt" href="/checklists/m1-commissioning">
+    Single-phase platform additions.
+  </Card>
+  <Card title="Kent G3" icon="bolt" href="/checklists/g3-commissioning">
+    Three-phase platform additions.
+  </Card>
+</CardGroup>
+
+Run **Common first, then your platform's list.** Items never cross platforms.
+
+## Pass/fail discipline
+
+- Every item states its **pass condition**. Meet it, tick it. Cannot meet it — the item is a
+  **fail**, and a failed safety or sequence item stops the commissioning until fixed.
+- 📷 marks items that require a photo in the record — the shot list is the
+  [Site Photo Checklist](/environment/site-photo-checklist).
+- Items carrying a **KNB-VAL** tag have a value pending Kent confirmation: apply the stated
+  interim rule exactly and record what you measured.
+
+## The commissioning record
+
+1. The completed checklist(s) with every tick.
+2. The full photo set, uploaded same-day.
+3. **Settings snapshot** — photograph every settings screen after final configuration; this is
+   the restore point for future service. {/* KENT POLICY: settings snapshot per workbook T8 */}
+4. **Customer sign-off** — walkthrough given, DO/DON'T handover card left on site, signature
+   captured with the record. {/* CITE: workbook T8 handover check */}
+
+## Common mistakes
+
+- Ticking now, photographing "later" — later has a 40% survival rate.
+- Treating a KNB-VAL interim rule as optional because "the real number is coming".
+
+## When to escalate
+
+<Escalate />
+
+## Related pages
+
+- [Common Commissioning Checklist](/checklists/common-commissioning)
+- [Site Photo Checklist](/environment/site-photo-checklist)

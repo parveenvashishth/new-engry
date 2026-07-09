@@ -1,0 +1,61 @@
+---
+title: "Service Technician Path"
+description: "The reading and working order for service visits on Kent New Energy systems."
+---
+
+import { SITE_NAME } from '/snippets/site.mdx';
+import { Applicability } from '/snippets/applicability.mdx';
+import { Escalate } from '/snippets/escalation.mdx';
+
+Service work means opening live-capable equipment someone else installed. The order below keeps
+you safe and your tickets clean.
+
+<Applicability labels={["Common"]} />
+
+## Before your first ticket
+
+<Steps>
+  <Step title="Isolation and Shutdown — word for word">
+    [Isolation & Shutdown](/safety/isolation-and-shutdown). Both platforms power OFF
+    battery-first and require a discharge wait before covers open
+    {/* CITE: Q-38 §9.1 p.75(print) + §2 p.6(print)/p.10(PDF); Q-37 §5.4 p.41(print) */}.
+  </Step>
+  <Step title="Know what you may not touch">
+    [Authorized-Only Actions](/safety/authorized-only-actions) — settings and internals that are
+    Kent-service or partner-gated.
+  </Step>
+  <Step title="Environment pages">
+    Half of all "inverter faults" in summer are siting faults. Learn to spot them from
+    [Heat, Sun & Ventilation](/environment/heat-sun-and-ventilation).
+  </Step>
+  <Step title="Troubleshooting flows">
+    Symptom-based flows (battery not charging, backup not working, comm faults and more) are
+    live in [Troubleshooting](/troubleshooting/not-starting) — work them alongside the platform
+    display codes and the checklists.
+  </Step>
+</Steps>
+
+## Every service visit, in order
+
+1. **Talk, then look.** Get the symptom history and any display message from the customer first.
+2. **Photograph the display** before changing anything — the code screen is evidence.
+3. **Isolate correctly** if you must open anything — never shortcut the discharge wait.
+4. **Verify siting** — clearances, sun, glands — while you are there; log deviations.
+5. **Record what you changed** — every setting before/after, in the ticket.
+
+## Common mistakes
+
+- Restarting repeatedly to "clear" a fault without reading the code — you erase the evidence.
+- Fixing the symptom and leaving the cause (a cooked, sun-blasted unit will fault again).
+- Adjusting grid-protection settings to stop nuisance trips — those settings move only with
+  utility consent and Kent instruction {/* CITE: Q-38 §9.5 p.78-81(print) — protection points settable only with utility consent */}.
+
+## When to escalate
+
+<Escalate />
+
+## Related pages
+
+- [Isolation & Shutdown](/safety/isolation-and-shutdown)
+- [Authorized-Only Actions](/safety/authorized-only-actions)
+- [Commissioning Checklists](/checklists)

@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450" role="img" aria-label="Kent M1 Hybrid Inverter system topology">
+<defs><marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2E9E5B"/></marker><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#C63D3D"/></marker><marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0057A8"/></marker><marker id="ad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#003F7D"/></marker></defs>
+<rect width="800" height="450" fill="#F2F6FB"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<rect x="0" y="0" width="800" height="44" fill="#0057A8"/><text x="400.0" y="29" font-size="19" font-weight="700" fill="#FFFFFF" text-anchor="middle">Kent M1 Hybrid Inverter — system topology</text>
+<rect x="70" y="88" width="76" height="48" rx="3" fill="#FFFFFF" stroke="#003F7D" stroke-width="2"/>
+<line x1="70" y1="104.0" x2="146" y2="104.0" stroke="#8A97A6" stroke-width="1.2"/>
+<line x1="70" y1="120.0" x2="146" y2="120.0" stroke="#8A97A6" stroke-width="1.2"/>
+<line x1="89.0" y1="88" x2="89.0" y2="136" stroke="#8A97A6" stroke-width="1.2"/>
+<line x1="108.0" y1="88" x2="108.0" y2="136" stroke="#8A97A6" stroke-width="1.2"/>
+<line x1="127.0" y1="88" x2="127.0" y2="136" stroke="#8A97A6" stroke-width="1.2"/>
+<text x="108.0" y="153" font-size="13" font-weight="700" fill="#003F7D" text-anchor="middle">PV strings</text>
+<rect x="70" y="168" width="76" height="48" rx="3" fill="#FFFFFF" stroke="#003F7D" stroke-width="2"/>
+<line x1="70" y1="184.0" x2="146" y2="184.0" stroke="#8A97A6" stroke-width="1.2"/>
+<line x1="70" y1="200.0" x2="146" y2="200.0" stroke="#8A97A6" stroke-width="1.2"/>
+<line x1="89.0" y1="168" x2="89.0" y2="216" stroke="#8A97A6" stroke-width="1.2"/>
+<line x1="108.0" y1="168" x2="108.0" y2="216" stroke="#8A97A6" stroke-width="1.2"/>
+<line x1="127.0" y1="168" x2="127.0" y2="216" stroke="#8A97A6" stroke-width="1.2"/>
+<rect x="62" y="268" width="92" height="54" rx="6" fill="#FFFFFF" stroke="#003F7D" stroke-width="2.4"/>
+<rect x="154" y="286.0" width="7" height="18" rx="2" fill="#003F7D"/>
+<rect x="69" y="276" width="43.4" height="38" rx="3" fill="#2E9E5B" stroke="#2E9E5B" stroke-width="1"/>
+<text x="108.0" y="339" font-size="13" font-weight="700" fill="#003F7D" text-anchor="middle">Kent Lithium</text>
+<text x="108" y="352" font-size="12.5" font-weight="400" fill="#003F7D" text-anchor="middle">Battery (BMS link)</text>
+<rect x="320" y="150" width="170" height="120" rx="10" fill="#FFFFFF" stroke="#0057A8" stroke-width="2.6"/>
+<rect x="334" y="162" width="142" height="30" rx="4" fill="#E8EFF7" stroke="#003F7D" stroke-width="1.6"/>
+<circle cx="344" cy="208" r="4" fill="#2E9E5B"/><circle cx="360" cy="208" r="4" fill="#E8A13A"/>
+<text x="405.0" y="248" font-size="13.5" font-weight="700" fill="#003F7D" text-anchor="middle">Kent M1 Hybrid Inverter</text>
+<text x="405.0" y="263" font-size="12" font-weight="400" fill="#8A97A6" text-anchor="middle">single-phase · 3 / 5 / 6 kW</text>
+<line x1="150" y1="130" x2="318" y2="190" stroke="#003F7D" stroke-width="2.5" marker-end="url(#ad)"/>
+<line x1="150" y1="195" x2="318" y2="205" stroke="#003F7D" stroke-width="2.5" marker-end="url(#ad)"/>
+<line x1="158" y1="292" x2="318" y2="240" stroke="#003F7D" stroke-width="2.5" marker-end="url(#ad)"/>
+<line x1="160" y1="278" x2="316" y2="252" stroke="#0057A8" stroke-width="1.8" stroke-dasharray="6 5"/>
+<text x="226" y="258" font-size="11.5" font-weight="400" fill="#0057A8" text-anchor="middle">BMS comm</text>
+<g stroke="#003F7D" stroke-width="2.4" fill="none" transform="translate(700,128) scale(1.0)"><path d="M-16,38 L-5,-30 L5,-30 L16,38 M-12,20 L12,20 M-14,30 L14,30 M-9,0 L9,0 M-5,-30 L9,0 M5,-30 L-9,0 M-9,0 L14,30 M9,0 L-14,30"/><path d="M-22,-18 L22,-18 M-18,-18 L-14,-8 M18,-18 L14,-8"/></g><text x="700" y="186.0" font-size="14" font-weight="700" fill="#003F7D" text-anchor="middle">GRID (1-ph)</text>
+
+<line x1="492" y1="185" x2="662" y2="132" stroke="#003F7D" stroke-width="2.5" marker-end="url(#ad)"/>
+<line x1="662" y1="132" x2="492" y2="185" stroke="#003F7D" stroke-width="2.5" marker-end="url(#ad)"/>
+<rect x="576" y="146" width="28" height="32" rx="5" fill="#FFFFFF" stroke="#003F7D" stroke-width="2.6"/>
+<circle cx="590" cy="162" r="7" fill="none" stroke="#003F7D" stroke-width="2.2"/>
+<line x1="606" y1="162" x2="636" y2="162" stroke="#C63D3D" stroke-width="4" marker-end="url(#ar)"/>
+<text x="590" y="192" font-size="12.5" font-weight="700" fill="#003F7D" text-anchor="middle">CT</text>
+<g transform="translate(700,250) scale(1.1)" stroke="#003F7D" stroke-width="2.4" fill="#FFFFFF"><path d="M-26,2 L0,-22 L26,2 Z"/><rect x="-19" y="2" width="38" height="26"/><rect x="-6" y="12" width="12" height="16" fill="#F2F6FB"/></g><text x="700" y="300.6" font-size="13" font-weight="700" fill="#003F7D" text-anchor="middle">BACKUP loads</text>
+
+<line x1="492" y1="215" x2="664" y2="246" stroke="#2E9E5B" stroke-width="2.8" marker-end="url(#ag)"/>
+<g transform="translate(700,360) scale(1.0)" stroke="#003F7D" stroke-width="2.4" fill="#FFFFFF"><path d="M-26,2 L0,-22 L26,2 Z"/><rect x="-19" y="2" width="38" height="26"/><rect x="-6" y="12" width="12" height="16" fill="#F2F6FB"/></g>
+<text x="700" y="402" font-size="12.5" font-weight="700" fill="#003F7D" text-anchor="middle">GEN port — DG (1-ph)</text>
+<line x1="492" y1="245" x2="666" y2="356" stroke="#8A97A6" stroke-width="2.5"/>
+<rect x="60" y="396" width="480" height="40" rx="8" fill="#FFFFFF" stroke="#0057A8" stroke-width="1.8"/>
+<text x="300" y="421" font-size="12.8" font-weight="700" fill="#003F7D" text-anchor="middle">PV + battery + grid in one unit · backup keeps essentials alive in an outage</text>
+</g></svg>

@@ -1,0 +1,96 @@
+---
+title: "Kent G3 Hybrid Inverter — Overview"
+description: "What the Kent G3 is, the three models, key ratings, and the wire-box connection points."
+---
+
+import { SITE_NAME } from '/snippets/site.mdx';
+import { Applicability } from '/snippets/applicability.mdx';
+import { Escalate } from '/snippets/escalation.mdx';
+
+The Kent G3 Hybrid Inverter is Kent's **three-phase** hybrid platform — PV, low-voltage
+battery, grid, backup and a generator port — in 10, 12 and 15 kW models.
+
+<Applicability labels={["Kent G3 Hybrid Inverter"]} />
+
+<Frame caption="Kent G3 three-phase system topology: PV, battery, grid, backup, GEN — figure KNB-SVG-07">
+  <img src="/images/svg/g3-topology.svg" alt="Kent G3 system topology: PV, battery, grid, backup, GEN" />
+</Frame>
+
+## The three models
+
+{/* CITE: Q-37 §8 spec tables p.73-80(print)/p.77-84(PDF) */}
+
+| | Kent G3 10KW | Kent G3 12KW | Kent G3 15KW |
+|---|---|---|---|
+| Rated output (grid / backup) | 10 kW | 12 kW | 15 kW |
+| Max output current per phase | 15.2 A | 18.2 A | 22.8 A |
+| Grid-side max **input** current | 22.8 A | 27.3 A | 34.2 A |
+| Battery charge / discharge max | 220 A | 250 A | 290 A |
+| Max usable PV | 16 kW | 19.2 kW | 24 kW |
+| MPPT input currents | 20 A + 40 A | 20 A + 40 A | 40 A + 40 A |
+
+## Platform facts every installer must know
+
+- **Three-phase 3/N/PE, 220/380 V or 230/400 V**, grid window 323–460 V, 50/60 Hz.
+  {/* CITE: Q-37 §8 p.73(print)/p.77(PDF) */}
+- **Low-voltage battery: 40–60 V DC**, Li-ion or lead-acid, BMS over **CAN** (RS485 supported).
+  {/* CITE: Q-37 §8 battery p.73(print)/p.77(PDF) */}
+- **Backup:** transfer **< 10 ms**, overload **2× rated power for 10 s**, max continuous AC
+  pass-through **50 A**, max phase imbalance 50 %.
+  {/* CITE: Q-37 §8 back-up rows p.74(print)/p.78(PDF) */}
+- **IP66**, operating **−40 °C to +60 °C**, RH 0–95 %, altitude **≤ 4000 m**, smart fan
+  cooling (air in LEFT, out RIGHT), < 65 dB(A), ≤ 42 kg, non-isolated, night
+  self-consumption < 30 W. {/* CITE: Q-37 §8 general data p.75(print)/p.79(PDF); §3.1.1 airflow p.15(print)/p.19(PDF) */}
+- **PV:** max 1000 V, MPPT window 200–850 V, startup 160 V, two MPPTs (up to 3 strings on
+  10/12 kW, 4 on 15 kW). {/* CITE: Q-37 §8 PV rows p.73/77(print) / p.77/81(PDF) */}
+- **GEN port is three-phase** and rated to the inverter's own power/current per model.
+  {/* CITE: Q-37 §8 generator input p.74(print)/p.78(PDF) */}
+
+## Wire box and connection points
+
+<Frame caption="Kent G3 wire box and connection points — figure KNB-G3-CR-01">
+  <img src="/images/g3/wire-box.png" alt="Kent G3 wire box: DC switch, battery input, GEN, backup, grid, PV, COM ports, datalogger, antenna" />
+</Frame>
+
+{/* CITE: Q-37 §1.2 p.2(print)/p.6(PDF) */}
+
+**DC switch** (PV disconnect) · **Battery input** · **GEN port** · **AC Backup port** ·
+**AC Grid port** · **PV inputs** · **COM4/5** (CT conductors) · **COM2/3** (RS485/CAN and
+parallel cables) · **Datalogger stick port** (USB) · **Bluetooth antenna**.
+
+<Info>
+The datalogger stick is fitted physically at installation and is **activated with Kent
+Central Command — documentation to follow**. All commissioning here is written around the
+on-device HMI (screen + 4 keys); no app is required.
+{/* KENT POLICY: no-app rule; Centcom deferral */}
+</Info>
+
+## Status LEDs
+
+{/* CITE: Q-37 §4.1 Table 4.1 p.36(print)/p.40(PDF) */}
+
+<Frame caption="Kent G3 indicator LED states — figure KNB-G3-CR-10">
+  <img src="/images/g3/led-table.png" alt="Kent G3 POWER, OPERATION and ALARM LED state table" />
+</Frame>
+
+| LED | ON | OFF | Flashing |
+|---|---|---|---|
+| POWER | DC power detected | No DC power | — |
+| OPERATION | Fully operational | Stopped | Initializing |
+| ALARM | Emergency fault | No fault | Warning / normal fault |
+
+## What this platform is not
+
+The Kent G3 is not a single-phase machine and is not interchangeable with the Kent M1 —
+torque, menu passwords, DIP positions, TOU units and DG rules all differ. Mixed crews print
+the [Mixed-Fleet Cheat Card](/mixed-fleet/cheat-card).
+
+## When to escalate
+
+<Escalate />
+
+## Related pages
+
+- [Kent G3 Installation](/g3/installation)
+- [Kent G3 Commissioning](/g3/commissioning)
+- [Mixed-Fleet Cheat Card](/mixed-fleet/cheat-card)

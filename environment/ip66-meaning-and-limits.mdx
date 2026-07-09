@@ -1,0 +1,64 @@
+---
+title: "IP66 — Meaning and Limits"
+description: "What the rating on Kent inverters actually protects, and what it never did."
+---
+
+import { SITE_NAME } from '/snippets/site.mdx';
+import { Applicability } from '/snippets/applicability.mdx';
+import { Escalate } from '/snippets/escalation.mdx';
+
+Both Kent hybrid platforms are rated **IP66**. Used right, that is a strength; misread, it is
+the root of half the siting mistakes in the field.
+{/* CITE: Q-38 spec p.17(print)/p.21(PDF) "Ingress Protection IP66" + §4 p.21(print)/p.25(PDF) "designed for outdoor installation (IP 66)"; Q-37 §8 spec p.75(print)/p.79(PDF) IP66 */}
+
+<Applicability labels={["Common", "Kent M1 Hybrid Inverter", "Kent G3 Hybrid Inverter"]} />
+
+## What IP66 means
+
+- **6 —** dust-tight enclosure. Fine dust cannot enter the sealed compartment.
+- **6 —** protected against powerful water jets from any direction.
+
+So yes: monsoon rain on the enclosure will not get in — **through an intact, correctly
+assembled seal system.**
+
+## What IP66 does not mean
+
+| IP66 protects against | IP66 does nothing about |
+|---|---|
+| Dust ingress into the enclosure | Dust **caking the heatsink outside** and derating cooling |
+| Rain and water jets | **Heat** — direct sun still cooks the electronics |
+| Splashes and hosing | **UV** ageing of plastics, labels and cable jackets |
+| — | **Corrosion** — salt mist and ammonia attack metal regardless of IP |
+| — | **Steady drips over years** from a pipe or AC drain above |
+
+That is why the manuals still demand shade and no direct rain path even for an outdoor-rated
+unit — outdoor-rated does not mean carelessly outdoor.
+{/* CITE: Q-37 §3.1 p.14(print)/p.18(PDF); Q-38 §4 p.21(print)/p.25(PDF) */}
+
+## The seal system is only as good as its weakest gland
+
+IP66 assumes: factory gaskets untouched, **every gland correctly sized and torqued**, and
+**every unused port sealed with its bung**. One open knockout turns IP66 into IP-nothing —
+see [Glands & Water Tracking](/environment/glands-and-water-tracking).
+
+## Not every inverter is outdoor-rated
+
+Indoor-only models (IP2x class) exist in the market. Never generalize "inverters are outdoor"
+to other equipment on site, and never assume a customer's old unit can share the Kent unit's
+wall exposure. **Check the IP class on the nameplate before siting anything.**
+
+## Common mistakes
+
+- Quoting "IP66, it can take the sun" — IP is ingress, not thermodynamics.
+- Pressure-washing the unit point-blank during façade cleaning — jets, yes; a directed lance
+  at gasket seams, avoid.
+- Leaving a removed gland open "until the extra cable comes next week" — monsoon does not wait.
+
+## When to escalate
+
+<Escalate />
+
+## Related pages
+
+- [Choosing the Location](/environment/choosing-the-location)
+- [Rain, Dust & Monsoon](/environment/rain-dust-and-monsoon)

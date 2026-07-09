@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="470" viewBox="0 0 800 470" role="img" aria-label="What the Backup port can and cannot run">
+<defs><marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2E9E5B"/></marker><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#C63D3D"/></marker><marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0057A8"/></marker><marker id="ad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#003F7D"/></marker></defs>
+<rect width="800" height="470" fill="#F2F6FB"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<rect x="0" y="0" width="800" height="44" fill="#0057A8"/><text x="400.0" y="29" font-size="19" font-weight="700" fill="#FFFFFF" text-anchor="middle">Backup port — can and cannot</text>
+<rect x="60" y="70" width="330" height="296" rx="12" fill="#F1FAF4" stroke="#2E9E5B" stroke-width="2.4"/>
+<text x="225" y="100" font-size="15.5" font-weight="700" fill="#2E9E5B" text-anchor="middle">CAN carry</text>
+<circle cx="95" cy="132" r="10" fill="#2E9E5B"/><path d="M89,132 l5,5 l8,-10" stroke="#fff" stroke-width="2.6" fill="none"/>
+<text x="120" y="137" font-size="14" font-weight="700" fill="#003F7D" text-anchor="start">Lights</text>
+<circle cx="95" cy="174" r="10" fill="#2E9E5B"/><path d="M89,174 l5,5 l8,-10" stroke="#fff" stroke-width="2.6" fill="none"/>
+<text x="120" y="179" font-size="14" font-weight="700" fill="#003F7D" text-anchor="start">Fans</text>
+<circle cx="95" cy="216" r="10" fill="#2E9E5B"/><path d="M89,216 l5,5 l8,-10" stroke="#fff" stroke-width="2.6" fill="none"/>
+<text x="120" y="221" font-size="14" font-weight="700" fill="#003F7D" text-anchor="start">Wi-Fi router</text>
+<circle cx="95" cy="258" r="10" fill="#2E9E5B"/><path d="M89,258 l5,5 l8,-10" stroke="#fff" stroke-width="2.6" fill="none"/>
+<text x="120" y="263" font-size="14" font-weight="700" fill="#003F7D" text-anchor="start">TV &amp; entertainment</text>
+<circle cx="95" cy="300" r="10" fill="#2E9E5B"/><path d="M89,300 l5,5 l8,-10" stroke="#fff" stroke-width="2.6" fill="none"/>
+<text x="120" y="305" font-size="14" font-weight="700" fill="#003F7D" text-anchor="start">Phone / laptop charging</text>
+<rect x="410" y="70" width="330" height="296" rx="12" fill="#FBF1F1" stroke="#C63D3D" stroke-width="2.4"/>
+<text x="575" y="100" font-size="15.5" font-weight="700" fill="#C63D3D" text-anchor="middle">CANNOT (grid-only)</text>
+<circle cx="445" cy="132" r="10" fill="#C63D3D"/><path d="M440,127 l10,10 M450,127 l-10,10" stroke="#fff" stroke-width="2.6" fill="none"/>
+<text x="470" y="137" font-size="14" font-weight="700" fill="#003F7D" text-anchor="start">Air conditioners</text>
+<circle cx="445" cy="174" r="10" fill="#C63D3D"/><path d="M440,169 l10,10 M450,169 l-10,10" stroke="#fff" stroke-width="2.6" fill="none"/>
+<text x="470" y="179" font-size="14" font-weight="700" fill="#003F7D" text-anchor="start">Geyser / room heater</text>
+<circle cx="445" cy="216" r="10" fill="#C63D3D"/><path d="M440,211 l10,10 M450,211 l-10,10" stroke="#fff" stroke-width="2.6" fill="none"/>
+<text x="470" y="221" font-size="14" font-weight="700" fill="#003F7D" text-anchor="start">Water pumps &amp; motor starts</text>
+<circle cx="445" cy="258" r="10" fill="#C63D3D"/><path d="M440,253 l10,10 M450,253 l-10,10" stroke="#fff" stroke-width="2.6" fill="none"/>
+<text x="470" y="263" font-size="14" font-weight="700" fill="#003F7D" text-anchor="start">Oven / induction hob</text>
+<circle cx="445" cy="300" r="10" fill="#C63D3D"/><path d="M440,295 l10,10 M450,295 l-10,10" stroke="#fff" stroke-width="2.6" fill="none"/>
+<text x="470" y="305" font-size="14" font-weight="700" fill="#003F7D" text-anchor="start">Whole-house wiring</text>
+<rect x="60" y="382" width="680" height="66" rx="10" fill="#FFFFFF" stroke="#0057A8" stroke-width="2.2"/>
+<text x="400" y="408" font-size="13.8" font-weight="700" fill="#003F7D" text-anchor="middle">Backup carries the essential circuits sized at commissioning — battery (plus daytime PV).</text>
+<text x="400" y="430" font-size="12.6" font-weight="400" fill="#003F7D" text-anchor="middle">Heaters and big motor starts stay on the grid side. Capacity is per platform and per model.</text>
+</g></svg>

@@ -1,0 +1,89 @@
+---
+title: "Energy-Flow Test"
+description: "The three witness tests that prove sensing and export control: direction, per-phase, zero-export."
+---
+
+import { SITE_NAME } from '/snippets/site.mdx';
+import { Applicability } from '/snippets/applicability.mdx';
+import { Escalate } from '/snippets/escalation.mdx';
+
+Settings can lie; the utility meter cannot. These are the live tests that prove the sensing
+chain and the export control — run at commissioning and after any CT, meter or export rework.
+
+<Applicability labels={["Common"]} />
+
+<Warning>
+**For trained/authorized installers only.** These tests switch real loads and open real
+breakers — brief the customer before starting.
+</Warning>
+
+## Before you start
+
+- System commissioned to the point of a live display; CT/meter physically per
+  [Direction & Location](/ct-meter/direction-and-location).
+- A steppable heavy load identified (geyser, iron, kettle-class) — per phase on Kent G3.
+- Eyes on both displays: the inverter's screen **and** the utility meter.
+
+<Frame caption="The energy-flow witness test: grid on, PV off must read import — figure KNB-SVG-16">
+  <img src="/images/svg/knb-svg-16-energy-flow-test.svg" alt="Test setup showing grid on and PV off with the display reading import" />
+</Frame>
+
+## Test 1 — Direction (convention-proof)
+
+1. Grid **ON**, PV **OFF** (DC switch open), battery idle.
+2. The display must show **import** — the house drawing from the grid.
+3. Step the heavy load: the grid figure rises, same sign.
+
+**Pass:** import shown, correct sign on load steps. 📷
+**Fail:** sign flipped or nonsense → CT reversed, wrong conductor, or wrong location — fix
+physically first per [Direction & Location](/ct-meter/direction-and-location).
+{/* CITE: workbook T8 CT-sanity check; TP-37 grid-on/PV-off rule; Q-37 fig 3.19 p.31(print)/p.35(PDF); Q-38 §5.6.1.1 p.37(print)/p.41(PDF) */}
+
+## Test 2 — Per-phase mapping (Kent G3)
+
+1. With Test 1 passed, step the known load on **L1 only** — the display's L1 figure responds,
+   L2/L3 stay flat.
+2. Repeat for L2, then L3.
+
+**Pass:** each phase responds on its own reading — and only its own. 📷
+**Fail:** response appears on a different phase → CT-to-phase or lead-to-terminal mismatch —
+see [Meter & Phase Matching](/ct-meter/meter-phase-matching).
+{/* CITE: workbook T8 per-phase check; Q-37 §3.9.1 phase-matching p.26(print)/p.30(PDF) */}
+
+## Test 3 — Zero-export witness (export-limited sites)
+
+1. Export settings configured per the platform page
+   ([Kent M1](/m1/settings-reference) · [Kent G3](/g3/settings-reference)).
+2. Pick the harshest window available: **PV high, site load minimised**.
+3. Watch the **utility meter** — not only the inverter display — through several minutes of
+   that condition, including a sudden load drop.
+
+**Pass:** no sustained export above the set limit on the utility meter; only momentary blips
+on load steps. 📷 **Fail:** sustained export →
+[Troubleshooting: Zero Export Failing](/troubleshooting/zero-export-failing).
+{/* CITE: workbook T8 zero-export witness; blip-vs-sustained per zero-export-concept */}
+[KNB-VAL-07 — on Kent M1 export-limited sites this witness is mandatory before sign-off]
+
+## Record it
+
+Each test gets a line in the commissioning record: condition, reading, photo. The settings
+snapshot then freezes the configuration these tests proved.
+{/* KENT POLICY: settings snapshot + photo evidence per workbook T8 */}
+
+## Common mistakes
+
+- Testing with PV on — solar masks the import and the sign proof evaporates.
+- Watching the inverter display for Test 3 — the DISCOM reads the utility meter, so do you.
+- Per-phase test with the load on a multi-phase outlet — use a known single-phase load.
+- Passing Test 1 and skipping Test 2 on a three-phase site — direction right, phases crossed
+  still fails silently.
+
+## When to escalate
+
+<Escalate />
+
+## Related pages
+
+- [Zero Export — The Concept](/ct-meter/zero-export-concept)
+- [Wrong-CT Symptoms](/ct-meter/wrong-ct-symptoms)
+- [Common Commissioning Checklist](/checklists/common-commissioning)

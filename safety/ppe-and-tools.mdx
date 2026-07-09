@@ -1,0 +1,62 @@
+---
+title: "PPE & Tools"
+description: "What you wear and carry on every Kent New Energy job."
+---
+
+import { SITE_NAME } from '/snippets/site.mdx';
+import { Applicability } from '/snippets/applicability.mdx';
+import { Escalate } from '/snippets/escalation.mdx';
+
+The manuals do not treat PPE as optional, and neither does Kent.
+{/* CITE: Q-37 §2.2 p.12(print)/p.16(PDF): "Installer must wear personal protective equipment during the entire installation process"; Q-38 §2.1 p.4(print)/p.8(PDF): appropriate PPE + insulating tools */}
+
+<Applicability labels={["Common", "Kent Lithium Battery"]} />
+
+## Wear — the whole job
+
+- **Insulating gloves** for any work near live or storable-energy parts, plus mechanical gloves
+  for handling (units weigh 19-42 kg class).
+- **Safety shoes** — rubber-soled for battery work. {/* CITE: Q-38 battery safety p.8(print)/p.12(PDF): "Put on rubber shoes and gloves" */}
+- **Eye protection** when crimping, drilling, or working battery terminals.
+- **No watches, rings or metal jewellery** during battery work — bare metal across 51.2 V at
+  pack currents is an arc-flash event. {/* CITE: Q-38 battery safety p.8(print)/p.12(PDF) item 1 */}
+
+## Carry — the Kent field kit
+
+| Tool | Why it is non-negotiable |
+|---|---|
+| CAT III multimeter | Polarity + verify-dead on every string, battery run and AC port {/* CITE: Q-37 §5.2 Step 1 */} |
+| Clamp ammeter (DC-capable) | Kent G3 DC switch may only be operated below 0.5 A string current {/* CITE: Q-37 §3.6 p.23(print)/p.27(PDF) */} |
+| Insulated hand tools | Battery and DC work {/* CITE: Q-38 p.8(print)/p.12(PDF): "Use insulated tools" */} |
+| Torque driver/wrench | Terminal torques are platform-specific — set to the value on the platform page, never "feel" |
+| Phase-rotation meter | Three-phase Kent G3 grid connection check |
+| Earth tester | Pit resistance measured and photographed at every site |
+| Camera (phone) | The photo checklist is part of commissioning, not decoration |
+| Labels + OEM-style sealing bungs | Port identification and unused-gland sealing |
+
+<Note>
+**Torque values differ by platform and terminal.** They are printed on the platform
+installation pages with their manual citations — a Kent M1 torque on a Kent G3 terminal (or
+the reverse) is a defect, not a shortcut.
+</Note>
+
+## Battery-specific discipline
+
+- No metallic tools resting on packs. {/* CITE: Q-38 p.8(print)/p.12(PDF) item 4 */}
+- Terminals covered until the moment of connection.
+- Lift with the pack's handles and correct manpower — F1 packs are heavy; protect backs and toes.
+
+## Common mistakes
+
+- One "universal" torque for everything — under-torqued DC terminals are a fire path.
+- Using an AC-only clamp meter for the 0.5 A DC check — it reads garbage on DC.
+- Gloves off "just for the fiddly bit" — that is precisely when contact happens.
+
+## When to escalate
+
+<Escalate />
+
+## Related pages
+
+- [Safety First](/safety/safety-first)
+- [Isolation & Shutdown](/safety/isolation-and-shutdown)

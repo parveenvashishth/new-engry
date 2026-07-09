@@ -1,0 +1,63 @@
+---
+title: "PPE और टूल्स"
+description: "हर Kent New Energy job पर आप क्या पहनते हैं और क्या साथ रखते हैं।"
+---
+
+import { SITE_NAME } from '/snippets/site.mdx';
+import { Applicability } from '/snippets/applicability-hi.mdx';
+import { Escalate } from '/snippets/escalation-hi.mdx';
+
+Manuals PPE को optional नहीं मानते, और Kent भी नहीं।
+{/* CITE: Q-37 §2.2 p.12(print)/p.16(PDF): "Installer must wear personal protective equipment during the entire installation process"; Q-38 §2.1 p.4(print)/p.8(PDF): appropriate PPE + insulating tools */}
+
+<Applicability labels={["Common", "Kent Lithium Battery"]} />
+
+## पहनें — पूरे job में
+
+- **Insulating gloves** — live या stored-energy वाले किसी भी हिस्से के पास काम के लिए; साथ में
+  handling के लिए mechanical gloves (units 19-42 kg class के हैं)।
+- **Safety shoes** — battery के काम के लिए rubber-sole वाले। {/* CITE: Q-38 battery safety p.8(print)/p.12(PDF): "Put on rubber shoes and gloves" */}
+- **आँखों की सुरक्षा** — crimping, drilling या battery terminals के काम में।
+- **घड़ी, अँगूठी या कोई metal jewellery नहीं** — battery के काम के दौरान। Pack currents पर
+  51.2 V के आर-पार नंगा metal arc-flash event है। {/* CITE: Q-38 battery safety p.8(print)/p.12(PDF) item 1 */}
+
+## साथ रखें — Kent की field kit
+
+| Tool | यह non-negotiable क्यों है |
+|---|---|
+| CAT III multimeter | हर string, battery run और AC port पर polarity + verify-dead {/* CITE: Q-37 §5.2 Step 1 */} |
+| Clamp ammeter (DC-capable) | Kent G3 का DC switch सिर्फ़ 0.5 A से कम string current पर चलाया जा सकता है {/* CITE: Q-37 §3.6 p.23(print)/p.27(PDF) */} |
+| Insulated hand tools | Battery और DC का काम {/* CITE: Q-38 p.8(print)/p.12(PDF): "Use insulated tools" */} |
+| Torque driver/wrench | Terminal torque platform-specific हैं — platform page पर लिखी value पर set करें, "अंदाज़े" से कभी नहीं |
+| Phase-rotation meter | Three-phase Kent G3 के grid connection की जाँच |
+| Earth tester | हर site पर pit resistance नापी और photo ली जाती है |
+| Camera (phone) | Photo checklist कमीशनिंग का हिस्सा है, सजावट नहीं |
+| Labels + OEM-style sealing bungs | Port की पहचान और खाली glands की sealing |
+
+<Note>
+**Torque values platform और terminal के हिसाब से अलग हैं।** वे अपने manual citations के साथ
+platform installation pages पर छपी हैं — Kent G3 के terminal पर Kent M1 का torque (या उल्टा)
+defect है, shortcut नहीं।
+</Note>
+
+## Battery के लिए ख़ास अनुशासन
+
+- Packs पर कोई metallic tool रखा न रह जाए। {/* CITE: Q-38 p.8(print)/p.12(PDF) item 4 */}
+- Connection के ठीक पहले तक terminals ढके रहें।
+- Pack को उसके handles से और सही manpower के साथ उठाएँ — F1 packs भारी हैं; कमर और पंजों का
+  ध्यान रखें।
+
+## आम गलतियाँ
+
+- हर चीज़ के लिए एक "universal" torque — कम कसे DC terminals आग का रास्ता हैं।
+- 0.5 A वाली DC जाँच के लिए AC-only clamp meter — वह DC पर बकवास पढ़ता है।
+- "बस बारीक काम के लिए" gloves उतारना — contact ठीक उसी वक़्त होता है।
+
+## Escalate कब करें
+
+<Escalate />
+
+## संबंधित पेज
+
+- [सुरक्षा सबसे पहले](/hi/safety/safety-first)
+- [Isolation और Shutdown](/hi/safety/isolation-and-shutdown)

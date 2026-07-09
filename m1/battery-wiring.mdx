@@ -1,0 +1,111 @@
+---
+title: "Kent M1 Battery Wiring"
+description: "Power cables, ferrite ring, the mandatory DC breaker, and pairing the Kent Lithium Battery."
+---
+
+import { SITE_NAME } from '/snippets/site.mdx';
+import { Applicability } from '/snippets/applicability.mdx';
+import { Escalate } from '/snippets/escalation.mdx';
+
+Connecting the battery bank to the Kent M1: power cabling, the ferrite ring, DC protection,
+and the comm-cable rule that makes or breaks the Kent Lithium Battery pairing.
+
+<Applicability labels={["Kent M1 Hybrid Inverter", "Kent Lithium Battery"]} />
+
+<Warning>
+**DANGER — a battery bank cannot be switched off at the source.** Verify polarity before
+closing anything, keep tools insulated, and never work on terminals with the battery breaker
+closed. {/* CITE: Q-38 §5.5 p.35(print)/p.39(PDF) */}
+</Warning>
+
+## Before you start
+
+- Battery bank designed per the [minimum-pack matrix](#pairing-the-kent-lithium-battery)
+  below — undersized banks run the whole system at reduced current.
+- The battery interface accepts **Li-ion or lead-acid, 40–60 V DC**; BMS talks **CAN**.
+  {/* CITE: Q-38 §10 battery data p.82(print)/p.87(PDF) */}
+
+## Power cabling
+
+<Frame caption="Kent M1 battery connection with ferrite fitting — figure KNB-M1-CR-07">
+  <img src="/images/m1/battery-ferrite.png" alt="Kent M1 battery terminals, cable and ferrite ring" />
+</Frame>
+
+- Cable: **16 mm² (6 AWG) on the 3 kW**, **35 mm² (2 AWG) on the 5 and 6 kW**.
+  Terminal torque **4 N·m**. Cable OD range 11–16 mm (3 kW) / 13–18 mm (5–6 kW).
+  {/* CITE: Q-38 §5.5 BAT connector table + figure p.35(print)/p.39(PDF) */}
+- **Ferrite ring:** the accessory magnetic ring goes on the battery input line, **single
+  pass**, secured with a strap. {/* CITE: Q-38 §5.5 note p.35(print)/p.39(PDF) */}
+- Correct polarity between battery and inverter terminals — check twice, close once.
+  {/* CITE: Q-38 §5.5 p.35(print)/p.39(PDF) */}
+
+## The mandatory battery DC breaker
+
+A DC-rated battery breaker is **mandatory**, sized **≥ 60 V DC** and by model:
+**≥ 90 A (3 kW) / ≥ 160 A (5 kW) / ≥ 180 A (6 kW)**.
+{/* CITE: Q-38 §5.7 breaker table p.48(print)/p.53(PDF); DC breaker mandatory note p.47(print)/p.52(PDF) */}
+
+## Pairing the Kent Lithium Battery
+
+The **Kent Lithium Battery (F1 family)** is confirmed compatible and recommended with the
+Kent M1. {/* KENT POLICY: Kent pairing declaration 06-Jul-2026; workbook TP-97 */}
+
+**Minimum packs per model** (charge current is the binding constraint — fewer packs than this
+runs at BMS-limited current, with no fault shown):
+{/* CITE: Kent F1 spec pack (Q-39) charge/discharge limits × Q-38 §10 inverter currents; workbook TP-99 */}
+
+| Battery model | Kent M1 3KW | Kent M1 5KW | Kent M1 6KW |
+|---|---|---|---|
+| F1-5120 (5.12 kWh) | 2 | 3 | 3 |
+| F1-11780 (11.78 kWh) | 1 | 1 (≈96 % charge) or 2 for full | 2 |
+| F1-16080 (16.08 kWh) | 1 | 1 | 1 |
+
+If the installed bank is below the matrix, set the inverter **Max charge / discharge current**
+to packs × pack limit so the system respects the bank.
+{/* CITE: workbook TP-99 rule; setting per Q-38 §6.3.4 p.59(print)/p.64(PDF) */}
+
+<Warning>
+**The comm cable is a 4-5 crossover — a straight RJ45 never communicates.** The Kent battery
+RJ45 carries CAN-L on pin 4 and CAN-H on pin 5; the inverter BMS port expects CAN-H on pin 4
+and CAN-L on pin 5. Use only the **labelled Kent battery comm cable**. Symptom of a straight
+cable: battery comm faults at first power-up. Field fallback: cut one end and re-terminate
+with pins 4 and 5 swapped, exactly as the source manual instructs for pin-sequence mismatches
+— never "fix" it in menus.
+{/* CITE: Q-38 §5.6.2.4 BMS pins p.45(print)/p.49(PDF); Kent F1 spec (Q-39); workbook TP-98 */}
+</Warning>
+
+- Multiple packs parallel at a DC busbar/combiner; up to **16 packs per bank**, DIP/address
+  based, **one master pack's CAN port to the inverter**. Set pack addresses per the battery
+  guide before power-up. {/* CITE: Kent F1 spec (Q-39); workbook TP-100 */}
+
+<Warning>
+**Pending Kent validation.** [KNB-VAL-05]
+The exact Kent M1 on-screen battery-brand label and the F1 cable-kit contents are under
+confirmation. Pairing, the minimum-pack matrix and the 4-5 crossover rule are **confirmed**.
+Until published here: select the Pylon-family entry in the BMS-protocol list per the
+commissioning page and use only the labelled Kent comm cable.
+</Warning>
+
+## Lead-acid banks (where used)
+
+Fit the supplied **PT1000 temperature sensor** on the battery casing — side or top, away from
+the posts — into the TEMP terminals, and set the lead-acid parameters (float / boost /
+equalization, compensation) per [Settings Reference](/m1/settings-reference).
+{/* CITE: Q-38 §5.6.3 p.45(print)/p.50(PDF); §6.3.4 lead-acid page p.60(print)/p.65(PDF) */}
+
+## Common mistakes
+
+- Straight LAN patch lead used as the BMS cable — guaranteed comm failure on this pairing.
+- Bank sized by kWh only, ignoring charge current — chronic derating with no alarm.
+- Ferrite ring left in the box, or looped multiple turns instead of a single pass.
+- Battery breaker skipped or AC-rated — it must be DC-rated and per-model sized.
+
+## When to escalate
+
+<Escalate />
+
+## Related pages
+
+- [Kent M1 Comms & Datalogger](/m1/comms-and-datalogger)
+- [Kent M1 Settings Reference](/m1/settings-reference)
+- [Kent M1 Commissioning](/m1/commissioning)

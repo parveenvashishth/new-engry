@@ -1,0 +1,90 @@
+---
+title: "Kent G3 Battery Wiring"
+description: "The 2+2 battery terminals, per-cable current limits, and pairing the Kent Lithium Battery."
+---
+
+import { SITE_NAME } from '/snippets/site.mdx';
+import { Applicability } from '/snippets/applicability.mdx';
+import { Escalate } from '/snippets/escalation.mdx';
+
+Connecting the battery bank to the Kent G3: the dual-input terminals, the per-cable current
+rule that forces dual cabling on the 15 kW, and the Kent Lithium Battery pairing.
+
+<Applicability labels={["Kent G3 Hybrid Inverter", "Kent Lithium Battery"]} />
+
+<Warning>
+**DANGER — verify the battery is OFF and reads 0 V DC** at the cables before connecting
+anything. Consult the battery guide for its shutdown procedure.
+{/* CITE: Q-37 §3.7 danger note p.24(print)/p.28(PDF) */}
+</Warning>
+
+## Power cabling
+
+<Frame caption="Kent G3 battery terminals — figure KNB-G3-CR-05">
+  <img src="/images/g3/battery-terminals.png" alt="Kent G3 BAT+ and BAT- terminals with dual inputs per pole" />
+</Frame>
+
+- Terminals: **M8 screws ×4**; recommended cable **2 AWG (33.62 mm²) ×4**; strip 13 mm,
+  crimp R-type lugs (do not over-crimp), torque with a torque wrench per the wire-box label.
+  {/* CITE: Q-37 §3.7 steps + terminal spec p.24(print)/p.28(PDF) */}
+- **BAT+ and BAT− each provide 2 inputs, max 200 A per input, ≤ 150 A recommended per
+  cable.** With 290 A max on the 15 kW model, the 15 kW **must run dual cables per pole**.
+  {/* CITE: Q-37 §3.7 input ratings p.24(print)/p.28(PDF); §8 290A p.76(print)/p.80(PDF) */}
+- The battery fuse in the wire box is replaceable **only by Kent-authorized service** — never
+  in the field. {/* CITE: Q-37 §3.7 fuse note p.24(print)/p.28(PDF); KENT POLICY: Kent service only */}
+
+## Pairing the Kent Lithium Battery
+
+The **Kent Lithium Battery (F1 family)** is confirmed compatible and recommended with the
+Kent G3; on the battery-model screen, select the **LV Pylon-family entry (PYLON_LV)** — never
+the HV entry. {/* KENT POLICY: Kent pairing declaration 06-Jul-2026; CITE: Q-37 §5.7 battery-setting screen (figure) via workbook TP-97 (official) */}
+
+**Minimum packs per model** (charge current is the binding constraint — fewer packs runs the
+system at BMS-limited current with no fault shown):
+{/* CITE: Kent F1 spec pack (Q-39) × Q-37 §8 inverter currents; workbook TP-99 */}
+
+| Battery model | Kent G3 10KW | Kent G3 12KW | Kent G3 15KW |
+|---|---|---|---|
+| F1-5120 (5.12 kWh) | 5 | 5 | 6 |
+| F1-11780 (11.78 kWh) | 2 | 3 | 3 |
+| F1-16080 (16.08 kWh) | 2 | 2 | 2 |
+
+- Below the matrix, set the inverter **Max charge/discharge current** to packs × pack limit.
+  {/* CITE: workbook TP-99 rule; setting per Q-37 §5.13.3 Step 5 p.64(print)/p.68(PDF) */}
+- Multiple packs parallel at a DC busbar/combiner, **up to 16 packs per bank**, DIP/address
+  based; the **master pack's CAN port connects to the inverter**. Keep each inverter cable at
+  ≤ 150 A across the 2 inputs per pole — **2× F1-16080 on a Kent G3 15KW maps 1:1 onto the
+  2+2 terminals at ≤ 145 A per cable**.
+  {/* CITE: Kent F1 spec (Q-39); workbook TP-99/TP-100; Q-37 §3.7 input ratings p.24(print)/p.28(PDF) */}
+
+<Warning>
+**The comm cable is a 4-5 crossover — a straight RJ45 never communicates.** The Kent battery
+RJ45 carries CAN-L on pin 4 and CAN-H on pin 5; the inverter BMS port expects **CAN-H on
+pin 4, CAN-L on pin 5**. Use only the labelled Kent battery comm cable. Symptom of a straight
+cable: battery CAN failure alarm at power-up. Field fallback: cut one end and re-terminate
+with pins 4 and 5 swapped — the source manual's own instruction for pin-sequence mismatches.
+Never "fix" it in menus.
+{/* CITE: Q-37 §3.10.3 BMS pin definition + pin-mismatch instruction p.29(print)/p.33(PDF); Kent F1 spec (Q-39); workbook TP-98 */}
+</Warning>
+
+- Route the BMS cable through **COM1 or COM2** to the BMS RJ45 terminal.
+  {/* CITE: Q-37 §3.10.3 p.29(print)/p.33(PDF) */}
+- In parallel-inverter systems, one shared battery bank is used and its **BMS connects to the
+  master inverter**. {/* CITE: Q-37 §3.10.7 p.33(print)/p.37(PDF) */}
+
+## Common mistakes
+
+- Single cable per pole on a 15 kW — 290 A over one 150 A-class cable cooks lugs.
+- Straight LAN patch lead as the BMS cable — guaranteed CAN failure on this pairing.
+- Bank sized by kWh only; charge current is what sets the pack count.
+- Field "repair" of the wire-box battery fuse.
+
+## When to escalate
+
+<Escalate />
+
+## Related pages
+
+- [Kent G3 Comms & Parallel](/g3/comms-and-parallel)
+- [Kent G3 Settings Reference](/g3/settings-reference)
+- [Kent G3 Commissioning](/g3/commissioning)

@@ -1,0 +1,78 @@
+---
+title: "Essential Loads"
+description: "घर को backup और grid-only में छाँटना — essential sub-panel सही तरीके से।"
+---
+
+import { SITE_NAME } from '/snippets/site.mdx';
+import { Applicability } from '/snippets/applicability-hi.mdx';
+import { Escalate } from '/snippets/escalation-hi.mdx';
+
+Backup की quality DB में तय होती है, inverter में नहीं: essential panel पर आपने जो wire किया,
+customer outage में रात 9 बजे उसी के साथ जीता है।
+
+<Applicability labels={["Common"]} />
+
+<Warning>
+**सिर्फ़ trained/authorized installers के लिए।** Circuits बाँटना live DB का काम है —
+[Isolation और Shutdown](/hi/safety/isolation-and-shutdown) से isolate करें।
+</Warning>
+
+<Frame caption="Essential बनाम non-essential loads: Backup port पर क्या आता है — figure KNB-SVG-11">
+  <img src="/images/svg/essential-loads-split.svg" alt="Essential backup panel और grid-only circuits में बँटा distribution board" />
+</Frame>
+
+## छँटाई का नियम
+
+**Essential (backup) panel पर:** बत्तियाँ, पंखे, router/networking, TV, phone/laptop
+charging, alarm/CCTV, एक refrigerator — *जहाँ platform की motor-start capability उसे उठाती
+हो* — Kent M1 पर इसका मतलब है सिर्फ़ rated power पर sizing। [KNB-VAL-02]
+
+**Grid-only, हमेशा:** air conditioners, geysers/water heaters, ovens और induction, washing
+machines और dryers, बड़े pumps, EV charging, welding-class कुछ भी।
+{/* CITE: sizing discipline per Q-38 §10 backup table p.83(print)/p.88(PDF); Q-37 §8 p.74(print)/p.78(PDF); workbook T7 */}
+
+हिसाब यह: essential panel का असल एक-साथ draw platform की backup rating —
+[Backup क्या कर सकता है, क्या नहीं](/hi/handover/backup-can-and-cant) — के आराम से भीतर रहे,
+शाम की असली खपत को ध्यान में रखते हुए, nameplate की fantasy को नहीं।
+
+<Frame caption="साफ़-सुथरा labelled essential sub-panel — photo KNB-PH-06">
+  <img src="/images/placeholder-pending.svg" alt="Label किए हुए essential loads के distribution board की site photo" />
+</Frame>
+
+## Wiring का अनुशासन
+
+- Essential panel **Backup port की अपनी protected branch** से feed होता है, platform के AC
+  page के हिसाब से — grid और backup circuits downstream wiring कभी share नहीं करते।
+  {/* CITE: m1/ac-wiring + g3/ac-wiring backup branch */}
+- **हर चीज़ label करें**: panel ("BACKUP — ESSENTIAL LOADS"), हर way, और दरवाज़े पर DO/DON'T
+  card। अगला electrician इसे दस सेकंड में समझ जाए। 📷
+  {/* KENT POLICY: labelling per workbook T8 */}
+- Kent G3 वाले three-phase घरों में essentials को phases पर फैलाएँ — एक लदा phase सबसे पहले
+  per-phase ceiling छूता है। {/* CITE: Q-37 §5.5.1 unbalanced note p.43-44(print)/p.47-48(PDF) */}
+
+## साबित करें, फिर हैंडओवर
+
+**असली essential panel के साथ black-start test** चलाएँ: grid breaker खुला, essentials चलते
+रहें, भारी grid-only loads बंद रहें, साफ़ वापसी। Panel और test की photo लें। 📷 फिर customer
+को समझाएँ *कौन-से switches backup हैं* — वही उनका mental map बन जाता है।
+{/* CITE: workbook T8 black-start */}
+
+## आम गलतियाँ
+
+- "अभी के लिए" पूरा घर backup पर — पहली outage, पहला overload trip।
+- Customer की ज़िद पर fridge plus AC essentials पर — मना करें तो लिखकर, न कर पाएँ तो
+  escalation में।
+- बिना label का बँटवारा — अगला AC installer नई 2-ton unit के लिए backup panel में tap कर देता
+  है।
+- Kent G3 पर सारे essentials एक phase पर — वादे के आधे पर ही per-phase ceiling आ जाती है।
+
+## Escalate कब करें
+
+<Escalate />
+
+## संबंधित पेज
+
+- [Backup क्या कर सकता है, क्या नहीं](/hi/handover/backup-can-and-cant)
+- [Troubleshooting: Backup काम नहीं कर रहा](/hi/troubleshooting/backup-not-working)
+- [Kent M1 AC Wiring](/m1/ac-wiring)
+- [Kent G3 AC Wiring](/g3/ac-wiring)

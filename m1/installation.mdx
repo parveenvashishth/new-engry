@@ -1,0 +1,83 @@
+---
+title: "Kent M1 Installation — Start Here"
+description: "The order of work, unboxing checks, storage rules and the full system wiring picture."
+---
+
+import { SITE_NAME } from '/snippets/site.mdx';
+import { Applicability } from '/snippets/applicability.mdx';
+import { Escalate } from '/snippets/escalation.mdx';
+
+This page is the hub for a Kent M1 installation: the order of work, what is in the box, and
+the rules that apply before the first hole is drilled.
+
+<Applicability labels={["Kent M1 Hybrid Inverter"]} />
+
+<Warning>
+**For trained/authorized installers only.** Complete [Safety First](/safety/safety-first) and
+[Isolation & Shutdown](/safety/isolation-and-shutdown) before any work.
+</Warning>
+
+## Order of work
+
+1. Confirm the site per [Choosing the Location](/environment/choosing-the-location) and the
+   M1 limits (altitude ≤ 2000 m, clearances). {/* CITE: Q-38 §4.4 p.21(print)/p.25(PDF) */}
+2. [Mount the unit](/m1/mounting).
+3. [Earth it — both PE points](/m1/earthing-and-rcd). Earthing comes before any other wiring.
+   {/* CITE: Q-38 §5.2 p.27(print)/p.31(PDF) — PE connection is mandatory */}
+4. [PV wiring](/m1/pv-wiring) → [Battery wiring](/m1/battery-wiring) →
+   [AC wiring](/m1/ac-wiring) → [CT & meter](/m1/ct-and-meter) →
+   [Comms & datalogger](/m1/comms-and-datalogger) → [GEN port](/m1/gen-port) if used.
+5. Run the [Kent M1 Commissioning](/m1/commissioning) flow, then the
+   [M1 Commissioning Checklist](/checklists/m1-commissioning).
+
+## Before you start
+
+- **Check before signing.** Inspect packaging for damage, verify the model against the order,
+  count deliverables. Any problem: do not unpack, photograph, contact your Kent channel.
+  {/* CITE: Q-38 §4.2 p.19(print)/p.23(PDF) */}
+- **Packing list** — 1× inverter, 1× mounting plate, 3× M6×50 expansion screws, 1× L-wrench,
+  1× WiFi dongle, 1× ferrite core, 1× CT, 1× PT1000 temperature sensor (lead-acid use),
+  1× cable, 2× PV male connectors, certificate, quick guide.
+  {/* CITE: Q-38 §4.3 packing list p.20(print)/p.24(PDF) */}
+- **Tools.** Impact drill (Φ10 bit class, Φ8 for anchors), torque screwdriver and socket
+  wrench, multimeter, PV crimping pliers, wire strippers, level, marker, PV plug unlocking
+  tool, PPE (gloves, goggles, dust mask, safety shoes).
+  {/* CITE: Q-38 §4.4.2 p.23(print)/p.27(PDF) */}
+- **Handling.** Two people; keep the unit level; never rest it on its connection sockets.
+  {/* CITE: Q-38 §4.5.1 p.24(print)/p.28(PDF) */}
+
+## If units are stored before installation
+
+- Storage SOC-neutral rules for the inverter: keep the original packaging, desiccant intact,
+  stack per the carton markings, and check monthly on long storage; a professional check is
+  required before a long-stored unit enters service.
+  {/* CITE: Q-38 §4.1 p.18-19(print)/p.22-23(PDF) */}
+- Storage temperature windows: **−20 to 35 °C for 12 months, to 45 °C for 3 months, to 55 °C
+  for 1 month**; humidity 0–100 % non-condensing; transport −10 to 40 °C under UN3481 rules.
+  {/* CITE: Q-38 §4.1 p.18(print)/p.22(PDF) */}
+
+## The full wiring picture
+
+<Frame caption="Kent M1 system wiring diagram (India-applicable variant) — figure KNB-M1-CR-11">
+  <img src="/images/m1/system-wiring.png" alt="Kent M1 system wiring diagram with PV, battery, grid, backup, RCDs and CT" />
+</Frame>
+
+India installs use the **separate N and PE** wiring variant: N and PE in the main panel are
+wired separately, never combined at the inverter.
+{/* CITE: Q-38 §5.7 p.47(print)/p.52(PDF) — 'other areas except Australia, New Zealand' variant; N and PE wired separately */}
+
+## Common mistakes
+
+- Unpacking a damaged carton instead of photographing and reporting it first.
+- Skipping the mounting-plate anchor check because "the wall looked solid".
+- Wiring AC before earthing — the PE points come first on this platform.
+
+## When to escalate
+
+<Escalate />
+
+## Related pages
+
+- [Kent M1 Mounting](/m1/mounting)
+- [Kent M1 Earthing & RCD](/m1/earthing-and-rcd)
+- [Site Photo Checklist](/environment/site-photo-checklist)

@@ -1,0 +1,280 @@
+{
+  "$schema": "https://mintlify.com/docs.json",
+  "theme": "mint",
+  "name": "Kent New Energy Knowledge Base",
+  "colors": {
+    "primary": "#0057A8",
+    "light": "#3E8DDD",
+    "dark": "#003F7D"
+  },
+  "logo": {
+    "light": "/logo/light.svg",
+    "dark": "/logo/dark.svg"
+  },
+  "favicon": "/favicon.svg",
+  "navbar": {
+    "links": [
+      {
+        "label": "kent.co.in",
+        "href": "https://www.kent.co.in"
+      }
+    ]
+  },
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "English",
+        "groups": [
+          {
+            "group": "Start Here",
+            "pages": [
+              "index",
+              "start-here/who-this-is-for",
+              "start-here/installer-path",
+              "start-here/service-tech-path",
+              "start-here/how-to-use",
+              "start-here/public-vs-partner"
+            ]
+          },
+          {
+            "group": "Safety",
+            "pages": [
+              "safety/safety-first",
+              "safety/electrical-basics",
+              "safety/isolation-and-shutdown",
+              "safety/ppe-and-tools",
+              "safety/earthing-and-protection",
+              "safety/authorized-only-actions"
+            ]
+          },
+          {
+            "group": "Environment & Siting",
+            "pages": [
+              "environment/choosing-the-location",
+              "environment/ip66-meaning-and-limits",
+              "environment/heat-sun-and-ventilation",
+              "environment/rain-dust-and-monsoon",
+              "environment/glands-and-water-tracking",
+              "environment/mounting-and-service-access",
+              "environment/site-photo-checklist"
+            ]
+          },
+          {
+            "group": "Kent M1 Hybrid Inverter",
+            "pages": [
+              "m1/overview",
+              "m1/installation",
+              "m1/mounting",
+              "m1/earthing-and-rcd",
+              "m1/pv-wiring",
+              "m1/battery-wiring",
+              "m1/ac-wiring",
+              "m1/ct-and-meter",
+              "m1/comms-and-datalogger",
+              "m1/gen-port",
+              "m1/commissioning",
+              "m1/settings-reference"
+            ]
+          },
+          {
+            "group": "Kent G3 Hybrid Inverter",
+            "pages": [
+              "g3/overview",
+              "g3/installation",
+              "g3/mounting",
+              "g3/earthing",
+              "g3/pv-wiring",
+              "g3/battery-wiring",
+              "g3/ac-wiring",
+              "g3/ct-and-meter",
+              "g3/comms-and-parallel",
+              "g3/gen-and-smart-port",
+              "g3/commissioning",
+              "g3/settings-reference"
+            ]
+          },
+          {
+            "group": "Mixed Fleet",
+            "pages": [
+              "mixed-fleet/cheat-card"
+            ]
+          },
+          {
+            "group": "Commissioning Checklists",
+            "pages": [
+              "checklists/index",
+              "checklists/common-commissioning",
+              "checklists/m1-commissioning",
+              "checklists/g3-commissioning"
+            ]
+          },
+          {
+            "group": "Battery & BMS",
+            "pages": [
+              "battery/safety",
+              "battery/bms-comms-basics",
+              "battery/cable-checks",
+              "battery/soc-mismatch",
+              "battery/not-charging-discharging"
+            ]
+          },
+          {
+            "group": "CT, Meter & Zero Export",
+            "pages": [
+              "ct-meter/ct-basics",
+              "ct-meter/direction-and-location",
+              "ct-meter/meter-phase-matching",
+              "ct-meter/zero-export-concept",
+              "ct-meter/energy-flow-test",
+              "ct-meter/wrong-ct-symptoms"
+            ]
+          },
+          {
+            "group": "Troubleshooting",
+            "pages": [
+              "troubleshooting/not-starting",
+              "troubleshooting/battery-not-charging",
+              "troubleshooting/battery-not-discharging",
+              "troubleshooting/backup-not-working",
+              "troubleshooting/zero-export-failing",
+              "troubleshooting/display-wrong-flow",
+              "troubleshooting/grid-fault",
+              "troubleshooting/comm-fault",
+              "troubleshooting/nuisance-tripping",
+              "troubleshooting/when-to-escalate"
+            ]
+          },
+          {
+            "group": "Customer Handover",
+            "pages": [
+              "handover/explaining-the-system",
+              "handover/backup-can-and-cant",
+              "handover/essential-loads",
+              "handover/battery-expectations",
+              "handover/display-walkthrough",
+              "handover/warranty-safe-usage",
+              "handover/handover-form"
+            ]
+          },
+          {
+            "group": "Downloads",
+            "pages": [
+              "downloads/index"
+            ]
+          },
+          {
+            "group": "Certification Quiz",
+            "pages": [
+              "quiz/index",
+              "quiz/safety",
+              "quiz/environment",
+              "quiz/m1",
+              "quiz/g3",
+              "quiz/battery-bms",
+              "quiz/ct-zero-export",
+              "quiz/troubleshooting",
+              "quiz/handover",
+              "quiz/mixed-fleet"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "हिन्दी",
+        "groups": [
+          {
+            "group": "यहाँ से शुरू करें",
+            "pages": [
+              "hi/index",
+              "hi/start-here/who-this-is-for",
+              "hi/start-here/installer-path",
+              "hi/start-here/service-tech-path",
+              "hi/start-here/how-to-use",
+              "hi/start-here/public-vs-partner"
+            ]
+          },
+          {
+            "group": "सुरक्षा",
+            "pages": [
+              "hi/safety/safety-first",
+              "hi/safety/electrical-basics",
+              "hi/safety/isolation-and-shutdown",
+              "hi/safety/ppe-and-tools",
+              "hi/safety/earthing-and-protection",
+              "hi/safety/authorized-only-actions"
+            ]
+          },
+          {
+            "group": "जगह और वातावरण",
+            "pages": [
+              "hi/environment/choosing-the-location",
+              "hi/environment/ip66-meaning-and-limits",
+              "hi/environment/heat-sun-and-ventilation",
+              "hi/environment/rain-dust-and-monsoon",
+              "hi/environment/glands-and-water-tracking",
+              "hi/environment/mounting-and-service-access",
+              "hi/environment/site-photo-checklist"
+            ]
+          },
+          {
+            "group": "कमीशनिंग चेकलिस्ट",
+            "pages": [
+              "hi/checklists/index",
+              "hi/checklists/common-commissioning",
+              "hi/checklists/m1-commissioning",
+              "hi/checklists/g3-commissioning"
+            ]
+          },
+          {
+            "group": "बैटरी और BMS",
+            "pages": [
+              "hi/battery/safety",
+              "hi/battery/bms-comms-basics",
+              "hi/battery/cable-checks",
+              "hi/battery/soc-mismatch",
+              "hi/battery/not-charging-discharging"
+            ]
+          },
+          {
+            "group": "CT, मीटर और Zero Export",
+            "pages": [
+              "hi/ct-meter/ct-basics",
+              "hi/ct-meter/direction-and-location",
+              "hi/ct-meter/meter-phase-matching",
+              "hi/ct-meter/zero-export-concept",
+              "hi/ct-meter/energy-flow-test",
+              "hi/ct-meter/wrong-ct-symptoms"
+            ]
+          },
+          {
+            "group": "ट्रबलशूटिंग",
+            "pages": [
+              "hi/troubleshooting/not-starting",
+              "hi/troubleshooting/battery-not-charging",
+              "hi/troubleshooting/battery-not-discharging",
+              "hi/troubleshooting/backup-not-working",
+              "hi/troubleshooting/zero-export-failing",
+              "hi/troubleshooting/display-wrong-flow",
+              "hi/troubleshooting/grid-fault",
+              "hi/troubleshooting/comm-fault",
+              "hi/troubleshooting/nuisance-tripping",
+              "hi/troubleshooting/when-to-escalate"
+            ]
+          },
+          {
+            "group": "कस्टमर हैंडओवर",
+            "pages": [
+              "hi/handover/explaining-the-system",
+              "hi/handover/backup-can-and-cant",
+              "hi/handover/essential-loads",
+              "hi/handover/battery-expectations",
+              "hi/handover/display-walkthrough",
+              "hi/handover/warranty-safe-usage",
+              "hi/handover/handover-form"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

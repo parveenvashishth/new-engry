@@ -1,0 +1,98 @@
+---
+title: "Zero Export — कॉन्सेप्ट"
+description: "Export limiting असल में क्या है, क्या वादा कर सकती है, और per-platform setting stacks।"
+---
+
+import { SITE_NAME } from '/snippets/site.mdx';
+import { Applicability } from '/snippets/applicability-hi.mdx';
+import { Escalate } from '/snippets/escalation-hi.mdx';
+
+Zero export एक control loop है, दीवार नहीं। DISCOM-clean meter का वादा करने से पहले समझें कि
+यह असल में करता क्या है — और sign-off से पहले हमेशा witness करें।
+
+<Applicability labels={["Common"]} />
+
+<Warning>
+**सिर्फ़ trained/authorized installers के लिए।** Export की settings partner-gated menus के
+पीछे रहती हैं और compliance के नतीजे रखती हैं।
+</Warning>
+
+## Zero export है क्या
+
+<Frame caption="Zero export: grid connection पर feed-in को limit में रखने वाला CT feedback loop — figure KNB-SVG-15">
+  <img src="/images/svg/knb-svg-15-zero-export-loop.svg" alt="Grid connection के CT से inverter तक लौटता control loop, जो export को set limit पर रोकता है" />
+</Frame>
+
+Grid connection पर बैठा CT (या meter) export report करता है; inverter PV output घटाता है —
+और फ़ालतू को battery में मोड़ता है — ताकि export set limit पर रुके। Zero export का मतलब है
+**limit zero पर set है**, यह नहीं कि electrons कोई contract sign करते हैं:
+
+- Loop measurement के बाद react करता है — **अचानक load गिरने पर export की छोटी झलकें
+  (blips) physics हैं**, और फ़ालतू को battery का सोखना ही "near-zero" को सचमुच near zero
+  बनाता है।
+  {/* KENT POLICY: expectation-setting per workbook TP-42; behaviour anchored by the witness test */}
+- Loop को सिर्फ़ वही दिखता है जो CT को दिखता है — हर zero-export failure की जाँच
+  [CT की दिशा और जगह](/hi/ct-meter/direction-and-location) से शुरू होती है।
+
+## दो setting stacks — कभी मिलते नहीं
+
+Parameter के नाम platforms में पूरी तरह अलग हैं; सिर्फ़ अपने platform के page से काम करें।
+
+### Kent M1
+
+*Solar Sell* (zero-export की मंशा हो तो **OFF** छोड़ें) · *Max sell power* (feed-in की
+सीमा; meter/CT ज़रूरी) · *Sell offset* (metering error की भरपाई ताकि anti-backflow कभी
+over-sell न करे)। Breach होने पर LCD पर **E105** उठता है। पूरी table:
+[Kent M1 Settings Reference](/m1/settings-reference)।
+{/* CITE: Q-38 §6.3.3 p.57-58(print)/p.62-63(PDF); §9.5 E105 p.78(print)/p.83(PDF) */}
+
+<Warning>
+**Kent validation pending — witness test अनिवार्य।** [KNB-VAL-07]
+Kent M1 पर "Max sell power = 0" के exact zero-feed behaviour की bench पुष्टि चल रही है। जब
+तक यहाँ publish न हो, हर export-limited Kent M1 site पर sign-off से पहले
+[zero-export witness test](/hi/ct-meter/energy-flow-test) होगा।
+</Warning>
+
+### Kent G3
+
+*Allow Export* (जहाँ feed-in नहीं चाहिए वहाँ OFF) · **feed-in allowed न हो तो *Max export
+power* 0 पर set करें** · *Export calibration* (−500 से +500 W; छोटी negative value बची-खुची
+export को पीछे खींचती है — true zero enforce करने का manual-anchored तरीक़ा)। पूरी table:
+[Kent G3 Settings Reference](/g3/settings-reference)।
+{/* CITE: Q-37 §5.13.3 Step 3 p.62(print)/p.66(PDF); §5.5.1 p.43-44(print)/p.47-48(PDF) */}
+
+## Zero export क्या वादा नहीं कर सकता
+
+- **Third-party grid-tie inverters पर control।** बिना comm link वाली AC-coupled on-grid unit
+  generate करती रहती है — Kent hybrid उसे meter कर सकता है, throttle नहीं। मौजूदा GT plants
+  वाले retrofits का survey करें और ईमानदारी से quote करें।
+  {/* KENT POLICY: retrofit expectation per workbook TP-44 */}
+- **Zero blips।** Sustained export fault है; load steps पर पल-भर के spikes loop का काम करना
+  है। फ़र्क़ export trace की shape में दिखता है — देखें
+  [Troubleshooting: Zero Export फेल हो रहा है](/hi/troubleshooting/zero-export-failing)।
+
+## Witness test configuration का हिस्सा है
+
+कोई भी export-limited site सिर्फ़ settings पर sign-off नहीं होती: PV high और site load कम से
+कम रखते हुए **utility meter** पर limit से ऊपर कोई sustained export नहीं दिखना चाहिए।
+Procedure और pass criteria: [Energy-Flow टेस्ट](/hi/ct-meter/energy-flow-test)। 📷
+{/* CITE: workbook T8 zero-export witness check */}
+
+## आम गलतियाँ
+
+- Configure किया, कभी witness नहीं — DISCOM-penalty की classic कहानी।
+- Settings किसी और brand के video से खोजी गईं — यहाँ के menus platform-exact हैं।
+  {/* CITE: workbook T7 cross-brand settings mistake */}
+- Zero-export की "failure" जो शुरू से उल्टा CT थी।
+- Grid side पर third-party GT inverter वाली retrofit site को 0 W का वादा।
+
+## Escalate कब करें
+
+<Escalate />
+
+## संबंधित पेज
+
+- [Energy-Flow टेस्ट](/hi/ct-meter/energy-flow-test)
+- [Troubleshooting: Zero Export फेल हो रहा है](/hi/troubleshooting/zero-export-failing)
+- [Kent M1 Settings Reference](/m1/settings-reference)
+- [Kent G3 Settings Reference](/g3/settings-reference)

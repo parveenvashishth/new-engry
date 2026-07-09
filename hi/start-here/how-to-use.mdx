@@ -1,0 +1,60 @@
+---
+title: "Knowledge Base कैसे इस्तेमाल करें"
+description: "Applicability badges, validation blocks, citations और page की बनावट।"
+---
+
+import { SITE_NAME } from '/snippets/site.mdx';
+import { Applicability } from '/snippets/applicability-hi.mdx';
+import { Escalate } from '/snippets/escalation-hi.mdx';
+
+तीन छोटी conventions इस site को field में भरोसेमंद बनाती हैं। एक बार सीख लें।
+
+<Applicability labels={["Common"]} />
+
+## 1. Applicability badges
+
+हर page की शुरुआत में **लागू होता है:** वाला box होता है, जिसमें सिर्फ़ ये badges आते हैं:
+
+<Applicability labels={["Common", "Kent M1 Hybrid Inverter", "Kent G3 Hybrid Inverter", "Kent Lithium Battery"]} />
+
+अगर आपके product का badge page पर नहीं है, तो उस page के numbers **आपकी unit के लिए नहीं हैं** —
+platforms कभी एक instruction path पर नहीं मिलाए जाते।
+
+## 2. Validation blocks
+
+जहाँ कोई value अभी Kent से confirm हो रही है, वहाँ number की जगह ऐसा block दिखेगा:
+
+<Warning>
+**Kent validation pending — field में configure न करें।** [KNB-VAL-02]
+Kent M1 की backup surge capacity confirm हो रही है।
+जब तक यहाँ publish न हो, backup loads सिर्फ़ rated power तक रखें
+(3300 / 5500 / 6600 VA) और motor-start headroom का कोई वादा न करें।
+</Warning>
+
+इसे ऐसे पढ़ें: *यह रहा safe interim नियम; confirmed आँकड़ा आकर इस block की जगह लेगा।*
+`KNB-VAL` ID उस item को internally track करती है — Kent से सवाल उठाएँ तो यही ID quote करें।
+इन pages पर आपको कभी खाली जगह या "TBD" नहीं मिलेगा।
+
+## 3. यहाँ का हर number traceable है
+
+Platform page की हर setting, torque, voltage और menu path उसी platform के official manual से
+निकाली गई है और page के अंदर ही उसका अदृश्य source citation मौजूद है। अगर कभी इस site और
+unit पर छपे label में फ़र्क़ दिखे, तो **रुकें और Kent service को report करें** — अंदाज़ा न लगाएँ।
+
+## Page की बनावट
+
+हर page एक ही ढाँचे में चलता है: एक-line intro → applicability → safety callout (जहाँ ज़रूरी
+हो) → *शुरू करने से पहले* → numbered steps या checklist → *आम गलतियाँ* → *Escalate कब करें* →
+*संबंधित पेज*। एक बार ढाँचा समझ लें, तो कुछ भी सेकंडों में मिल जाएगा — offline printable packs
+में भी (Downloads section में आ रहे हैं)।
+
+## Monitoring
+
+यहाँ की सारी commissioning और troubleshooting **on-device display** से होती है। Datalogger
+stick installation के समय सिर्फ़ physically लगाई जाती है और *Kent Central Command से activate
+होती है — documentation to follow*। किसी Kent procedure में कोई third-party app कभी नहीं आता।
+
+## संबंधित पेज
+
+- [Public बनाम Partner कंटेंट](/hi/start-here/public-vs-partner)
+- [कमीशनिंग चेकलिस्ट](/hi/checklists)

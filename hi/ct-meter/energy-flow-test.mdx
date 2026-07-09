@@ -1,0 +1,91 @@
+---
+title: "Energy-Flow टेस्ट"
+description: "Sensing और export control साबित करने वाले तीन witness tests: direction, per-phase, zero-export।"
+---
+
+import { SITE_NAME } from '/snippets/site.mdx';
+import { Applicability } from '/snippets/applicability-hi.mdx';
+import { Escalate } from '/snippets/escalation-hi.mdx';
+
+Settings झूठ बोल सकती हैं; utility meter नहीं। ये वे live tests हैं जो sensing chain और
+export control साबित करते हैं — कमीशनिंग पर, और CT, meter या export के किसी भी rework के बाद
+चलाएँ।
+
+<Applicability labels={["Common"]} />
+
+<Warning>
+**सिर्फ़ trained/authorized installers के लिए।** ये tests असली loads switch करते हैं और असली
+breakers खोलते हैं — शुरू करने से पहले customer को बताएँ।
+</Warning>
+
+## शुरू करने से पहले
+
+- सिस्टम live display तक commissioned; CT/meter physically
+  [CT की दिशा और जगह](/hi/ct-meter/direction-and-location) के हिसाब से।
+- Step करने लायक एक भारी load पहचान लें (geyser, iron, kettle-class) — Kent G3 पर हर phase
+  के लिए।
+- दोनों displays पर नज़र: inverter की screen **और** utility meter।
+
+<Frame caption="Energy-flow witness टेस्ट: grid on, PV off पर import दिखना चाहिए — figure KNB-SVG-16">
+  <img src="/images/svg/knb-svg-16-energy-flow-test.svg" alt="Grid on और PV off वाला test setup, display import पढ़ती हुई" />
+</Frame>
+
+## Test 1 — Direction (convention-proof)
+
+1. Grid **ON**, PV **OFF** (DC switch खुला), battery idle।
+2. Display को **import** दिखाना चाहिए — घर grid से खींच रहा है।
+3. भारी load step करें: grid का आँकड़ा बढ़े, वही sign।
+
+**Pass:** import दिखा, load steps पर sign सही। 📷
+**Fail:** sign उल्टा या बेतुका → CT reversed, ग़लत conductor, या ग़लत जगह — पहले physically
+ठीक करें, [CT की दिशा और जगह](/hi/ct-meter/direction-and-location) के हिसाब से।
+{/* CITE: workbook T8 CT-sanity check; TP-37 grid-on/PV-off rule; Q-37 fig 3.19 p.31(print)/p.35(PDF); Q-38 §5.6.1.1 p.37(print)/p.41(PDF) */}
+
+## Test 2 — Per-phase mapping (Kent G3)
+
+1. Test 1 pass होने के बाद, known load सिर्फ़ **L1** पर step करें — display का L1 आँकड़ा
+   respond करे, L2/L3 सपाट रहें।
+2. L2 के लिए दोहराएँ, फिर L3।
+
+**Pass:** हर phase अपनी ही reading पर respond करे — और सिर्फ़ अपनी पर। 📷
+**Fail:** response किसी दूसरे phase पर दिखे → CT-से-phase या lead-से-terminal mismatch —
+देखें [Meter और Phase मैचिंग](/hi/ct-meter/meter-phase-matching)।
+{/* CITE: workbook T8 per-phase check; Q-37 §3.9.1 phase-matching p.26(print)/p.30(PDF) */}
+
+## Test 3 — Zero-export witness (export-limited sites)
+
+1. Export settings platform page के हिसाब से configured
+   ([Kent M1](/m1/settings-reference) · [Kent G3](/g3/settings-reference))।
+2. सबसे कड़ी window चुनें: **PV high, site load कम से कम**।
+3. **Utility meter** देखें — सिर्फ़ inverter display नहीं — उस condition के कई मिनट, अचानक
+   load drop समेत।
+
+**Pass:** utility meter पर set limit से ऊपर कोई sustained export नहीं; load steps पर सिर्फ़
+पल-भर के blips। 📷 **Fail:** sustained export →
+[Troubleshooting: Zero Export फेल हो रहा है](/hi/troubleshooting/zero-export-failing)।
+{/* CITE: workbook T8 zero-export witness; blip-vs-sustained per zero-export-concept */}
+[KNB-VAL-07 — export-limited Kent M1 sites पर यह witness sign-off से पहले अनिवार्य है]
+
+## Record करें
+
+हर test की एक line कमीशनिंग record में: condition, reading, photo। फिर settings snapshot उस
+configuration को freeze करता है जिसे इन tests ने साबित किया।
+{/* KENT POLICY: settings snapshot + photo evidence per workbook T8 */}
+
+## आम गलतियाँ
+
+- PV चालू रखकर test — solar import को ढक देता है और sign का सबूत उड़ जाता है।
+- Test 3 में inverter display देखना — DISCOM utility meter पढ़ता है, तो आप भी वही पढ़ें।
+- Per-phase test multi-phase outlet के load से — known single-phase load इस्तेमाल करें।
+- Three-phase site पर Test 1 pass करके Test 2 छोड़ना — direction सही, phases crossed — फिर भी
+  चुपचाप fail।
+
+## Escalate कब करें
+
+<Escalate />
+
+## संबंधित पेज
+
+- [Zero Export — कॉन्सेप्ट](/hi/ct-meter/zero-export-concept)
+- [गलत CT के लक्षण](/hi/ct-meter/wrong-ct-symptoms)
+- [Common कमीशनिंग चेकलिस्ट](/hi/checklists/common-commissioning)

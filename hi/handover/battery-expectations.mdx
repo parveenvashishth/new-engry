@@ -1,0 +1,75 @@
+---
+title: "बैटरी से उम्मीदें"
+description: "SOC, autonomy, reserve behaviour और battery-friendly आदतों के बारे में customer को क्या बताएँ।"
+---
+
+import { SITE_NAME } from '/snippets/site.mdx';
+import { Applicability } from '/snippets/applicability-hi.mdx';
+import { Escalate } from '/snippets/escalation-hi.mdx';
+
+ज़्यादातर battery शिकायतें उम्मीदों का हक़ीक़त से टकराना हैं। Handover के पाँच मिनट में उन्हें
+सही set करें और phone शांत रहता है।
+
+<Applicability labels={["Common", "Kent Lithium Battery"]} />
+
+## पाँच बातें जो हर customer को सुननी चाहिए
+
+**1. Percentage ही fuel gauge है।**
+"Screen का वह number आपकी battery है। हफ़्ते-भर देखिए और आपको अपने घर की rhythm पता चल
+जाएगी।" Number कहाँ रहता है: [Display का टूर](/hi/handover/display-walkthrough)।
+
+**2. घंटे इस पर निर्भर हैं कि क्या चल रहा है।**
+"Battery एक बाल्टी है — बड़े loads उसे जल्दी खाली करते हैं। हमने जो essentials wire किए वे
+आपकी शाम निकाल देते हैं; एक heater जोड़िए और वह उसका एक हिस्सा रह जाती है।" कोई पक्के घंटे
+promise नहीं; load तय करता है।
+{/* KENT POLICY: autonomy expectation-setting per handover pack */}
+
+**3. यह जान-बूझकर रुक सकती है — वह protection है, failure नहीं।**
+"सिस्टम battery के नीचे एक floor रखता है। Grid पर वह outages के लिए कुछ charge reserve में रख
+सकता है, और एक low floor पर ख़ुद को बचाने के लिए discharge रोक देता है — फिर recharge करता
+है। वह ठहराव design है, defect नहीं।" (इस वाक्य के पीछे के thresholds platform settings page
+से configure होते हैं — बताएँ कि *यह* site किस पर set है।)
+{/* CITE: reserve/overdischarge concepts per Q-37 §5.13.3 Step 3 p.62(print)/p.66(PDF) + §5.3 Step 4.2 p.40(print)/p.44(PDF); Q-38 §6.3.4 p.59-60(print)/p.64-65(PDF) */}
+
+**4. Grid से charging सिर्फ़ तब जब हम set करें।**
+"Default में यह सिस्टम solar को तरजीह देता है। Outage-भरी शामों से पहले battery grid से भरवाना
+चाहते हैं, तो वह हम जान-बूझकर enable करते हैं — हमें बताइए और Kent configure कर देगा।"
+(Kent M1 पर grid-charge **disabled** ship होता है — उसे enable करना सोचा-समझा design का
+फ़ैसला है।) {/* CITE: Q-38 §6.3.4 grid-charge default via workbook TP-88 (official) */}
+
+**5. लंबे outage के बाद उसे सँभलने दें।**
+"कोई लंबी कटौती battery को उसके floor तक ले जाए, तो सिस्टम को उसे जल्दी recharge करने दीजिए —
+दिनों तक खाली न छोड़िए, और खाली battery के साथ सिस्टम बंद न कीजिए।"
+[KNB-VAL-20 — confirmed recharge window publish होगी; तब तक: जल्दी]
+
+## Battery-friendly आदतें (card वाला version)
+
+- कभी-कभार SOC देख लें; अपनी शाम का number जानें।
+- Battery का alarm photo के साथ report करें — बार-बार power-cycle न करें।
+- Pack से सटाकर कार्टन न रखें, उसका ventilation block न करें।
+- हफ़्तों के लिए घर छोड़ रहे हैं? Kent को बताएँ — उसके लिए सही idle configuration मौजूद है।
+  {/* CITE: wake/idle functions per Q-37 §5.8 p.50(print)/p.54(PDF) + Q-38 §6.3.4 Activate Bat p.59(print)/p.64(PDF); KENT POLICY: configuration via Kent */}
+
+## क्या promise न करें
+
+- **पक्के backup घंटे** — load तय करता है; उसकी जगह lights-and-fans वाला उदाहरण दें।
+- **"यह कभी नहीं रुकेगी"** — protection floors ठीक इसीलिए हैं कि वह रुके, थोड़ी देर को।
+- **DIY settings का टूर** — thresholds installer/Kent का इलाक़ा हैं; customer का control है
+  phone call। {/* CITE: safety/authorized-only-actions */}
+
+## आम गलतियाँ
+
+- Reserve floors को अनदेखा कर nameplate kWh को हर रात usable बताना।
+- Outage-first घर पर grid-charge default पर छोड़ना और customer को यह न बताना कि पहली शाम की
+  कटौती पर battery खाली मिल सकती है।
+- Thresholds को percent-jargon में समझाना, "यह emergencies के लिए कुछ बचा कर रखती है" की जगह।
+
+## Escalate कब करें
+
+<Escalate />
+
+## संबंधित पेज
+
+- [चार्ज / डिस्चार्ज नहीं हो रही](/hi/battery/not-charging-discharging)
+- [Backup क्या कर सकता है, क्या नहीं](/hi/handover/backup-can-and-cant)
+- [Display का टूर](/hi/handover/display-walkthrough)

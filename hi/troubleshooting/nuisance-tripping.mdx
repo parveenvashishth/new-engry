@@ -1,0 +1,65 @@
+---
+title: "बेवजह Tripping"
+description: "Outage, सुबह या backup test के आसपास RCD/ELCB या breaker के trips — triage flow।"
+---
+
+import { SITE_NAME } from '/snippets/site.mdx';
+import { Applicability } from '/snippets/applicability-hi.mdx';
+import { Escalate } from '/snippets/escalation-hi.mdx';
+
+**लक्षण:** site का RCD/ELCB (या कोई breaker) trip करता है — हर grid outage पर, ओस वाली
+सुबहों में, backup test के दौरान, या बेतरतीब।
+
+<Applicability labels={["Common"]} />
+
+<Warning>
+**"चालू करके देने" के लिए RCD को कभी bypass, bridge या remove न करें।** Protection circuit
+में रहती है, बस। Trip एक जानकारी है — उसे पढ़ें।
+{/* CITE: safety/authorized-only-actions never-list */}
+</Warning>
+
+## सबसे पहले जाँचें
+
+1. **Trip ठीक कब होता है?** Outage से जुड़ा → backup में neutral–earth behaviour। ओस वाली
+   सुबहें → PV insulation। किसी एक appliance पर → वही appliance। बेतरतीब → नापें, अंदाज़ा
+   नहीं। {/* CITE: workbook T9 RCD flow */}
+2. **कौन-सा device trip करता है** — main RCD, sub-circuit का RCD, या कोई MCB? MCB overcurrent
+   है, leakage नहीं — flow अलग है ([Backup काम नहीं कर रहा](/hi/troubleshooting/backup-not-working))।
+3. **Site का N–E voltage record करें** — grid और backup दोनों states में — Kent service यही
+   माँगेगी। [KNB-VAL-04]
+
+## कारण
+
+| कारण | कैसे confirm करें | Fix |
+|---|---|---|
+| Backup के दौरान neutral–earth behaviour | Trip **सिर्फ़** grid गिरने या लौटने पर; backup में N–E voltage बदलता है | Bonding scheme Kent से confirm हो रही है [KNB-VAL-04] — दोनों states की N–E readings record करें, backup earth ठीक platform के AC page से wire करें, pattern readings के साथ escalate करें {/* CITE: Q-38 §5.7 backup-PE mandate p.46(print)/p.51(PDF) */} |
+| नमी में PV insulation low | Trips/faults ओस या बारिश की सुबहों पर जमा; Kent M1 **E304 (leakage current)** / **E305 (rainy-day ISO)** · Kent G3 **ILeak-PRO / PV ISO-PRO** | Strings का insulation-test; गीला connector/छिला cable ढूँढें; सूखने वाले case की guidance E305 ख़ुद देता है {/* CITE: Q-38 §9.5 p.79(print)/p.84(PDF); Q-37 §7 p.70-71(print)/p.74-75(PDF) */} |
+| Inverter circuits के लिए RCD का type/rating mismatch | Trips बिना नापने लायक leakage के; device की nameplate बनाम Kent guide | Kent SKU के हिसाब से approved RCD types/ratings confirm हो रहे हैं [KNB-VAL-04] — protection को ad hoc न बदलें; device की nameplate photo के साथ escalate करें |
+| किसी load circuit पर असली leakage | Sectionalising पर trips एक circuit/appliance पर सिमटें | वह appliance/circuit ठीक करें — inverter का मामला नहीं |
+| Overcurrent, leakage नहीं | Trip करने वाला device MCB है; clamp confirm करे | Sizing/load का flow — [Backup काम नहीं कर रहा](/hi/troubleshooting/backup-not-working) |
+
+<Warning>
+**Kent validation pending.** [KNB-VAL-04]
+Backup में neutral–earth bonding scheme और Kent SKU के हिसाब से approved RCD types/ratings
+Kent engineering से confirm हो रहे हैं। जब तक यहाँ publish न हो: PE और backup earth ठीक
+platform के AC pages से wire करें, **हर affected site पर grid और backup states में N–E
+voltage record करें**, कोई protection device ad hoc न बदलें, और outage से जुड़ी टिकाऊ tripping
+उन readings के साथ escalate करें।
+</Warning>
+
+## Escalate करें जब
+
+- Platform के AC pages के मुताबिक ठीक wired site पर outage से जुड़ी tripping बनी रहे — N–E
+  readings, RCD की nameplate photo और trip log भेजें। [KNB-VAL-04]
+- Strings insulation-test में साफ़ और connectors verified सूखे/सही होने के बाद भी
+  leakage-class faults बने रहें।
+- कोई भी "अभी के लिए" RCD के बिना चलाने की बात करे — वह stop-work है, workaround नहीं।
+
+<Escalate />
+
+## संबंधित पेज
+
+- [Kent M1 AC Wiring](/m1/ac-wiring)
+- [Kent G3 AC Wiring](/g3/ac-wiring)
+- [Backup काम नहीं कर रहा](/hi/troubleshooting/backup-not-working)
+- [Escalate कब करें](/hi/troubleshooting/when-to-escalate)

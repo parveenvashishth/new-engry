@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450" role="img" aria-label="Kent G3 mounting clearances and fan airflow">
+<defs><marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2E9E5B"/></marker><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#C63D3D"/></marker><marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0057A8"/></marker><marker id="ad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#003F7D"/></marker></defs>
+<rect width="800" height="450" fill="#F2F6FB"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<rect x="0" y="0" width="800" height="44" fill="#0057A8"/><text x="400.0" y="29" font-size="19" font-weight="700" fill="#FFFFFF" text-anchor="middle">Kent G3 — clearances and fan airflow</text>
+<rect x="70" y="70" width="660" height="320" rx="0" fill="#FFFFFF" stroke="#8A97A6" stroke-width="1.5"/>
+<text x="100" y="94" font-size="13" font-weight="400" fill="#8A97A6" text-anchor="start">Wall</text>
+<rect x="170" y="160" width="150" height="116" rx="10" fill="#FFFFFF" stroke="#0057A8" stroke-width="2.6"/>
+<rect x="184" y="172" width="122" height="30" rx="4" fill="#E8EFF7" stroke="#003F7D" stroke-width="1.6"/>
+<circle cx="194" cy="218" r="4" fill="#2E9E5B"/><circle cx="210" cy="218" r="4" fill="#E8A13A"/>
+<text x="245.0" y="254" font-size="13.5" font-weight="700" fill="#003F7D" text-anchor="middle">Kent G3</text>
+<text x="245.0" y="269" font-size="12" font-weight="400" fill="#8A97A6" text-anchor="middle">unit 1</text>
+<rect x="480" y="160" width="150" height="116" rx="10" fill="#FFFFFF" stroke="#0057A8" stroke-width="2.6"/>
+<rect x="494" y="172" width="122" height="30" rx="4" fill="#E8EFF7" stroke="#003F7D" stroke-width="1.6"/>
+<circle cx="504" cy="218" r="4" fill="#2E9E5B"/><circle cx="520" cy="218" r="4" fill="#E8A13A"/>
+<text x="555.0" y="254" font-size="13.5" font-weight="700" fill="#003F7D" text-anchor="middle">Kent G3</text>
+<text x="555.0" y="269" font-size="12" font-weight="400" fill="#8A97A6" text-anchor="middle">unit 2</text>
+<line x1="328" y1="218" x2="472" y2="218" stroke="#0057A8" stroke-width="2.6" marker-end="url(#ab)"/>
+<line x1="472" y1="218" x2="328" y2="218" stroke="#0057A8" stroke-width="2.6" marker-end="url(#ab)"/>
+<text x="400" y="208" font-size="13.5" font-weight="700" fill="#0057A8" text-anchor="middle">≥ 700 mm</text>
+<line x1="245" y1="150" x2="245" y2="100" stroke="#0057A8" stroke-width="2.6" marker-end="url(#ab)"/>
+<line x1="245" y1="100" x2="245" y2="150" stroke="#0057A8" stroke-width="2.6" marker-end="url(#ab)"/>
+<text x="245" y="92" font-size="12.5" font-weight="700" fill="#0057A8" text-anchor="middle">≥ 300 mm to objects</text>
+<line x1="162" y1="218" x2="96" y2="218" stroke="#0057A8" stroke-width="2.6" marker-end="url(#ab)"/>
+<line x1="96" y1="218" x2="162" y2="218" stroke="#0057A8" stroke-width="2.6" marker-end="url(#ab)"/>
+<text x="129" y="208" font-size="12.5" font-weight="700" fill="#0057A8" text-anchor="middle">≥ 300</text>
+<line x1="555" y1="286" x2="555" y2="376" stroke="#0057A8" stroke-width="2.6" marker-end="url(#ab)"/>
+<line x1="555" y1="376" x2="555" y2="286" stroke="#0057A8" stroke-width="2.6" marker-end="url(#ab)"/>
+<text x="555" y="336" font-size="12.5" font-weight="700" fill="#0057A8" text-anchor="middle">≥ 500 mm</text>
+<text x="555" y="352" font-size="11.5" font-weight="400" fill="#0057A8" text-anchor="middle">above ground</text>
+<line x1="120" y1="250" x2="165" y2="250" stroke="#2E9E5B" stroke-width="4" marker-end="url(#ag)"/>
+<text x="120" y="272" font-size="12" font-weight="700" fill="#2E9E5B" text-anchor="start">air IN (left)</text>
+<line x1="325" y1="250" x2="370" y2="250" stroke="#C63D3D" stroke-width="4" marker-end="url(#ar)"/>
+<text x="332" y="272" font-size="12" font-weight="700" fill="#C63D3D" text-anchor="start">air OUT (right)</text>
+<rect x="70" y="398" width="660" height="40" rx="8" fill="#FFFFFF" stroke="#0057A8" stroke-width="1.8"/>
+<text x="400" y="424" font-size="13.5" font-weight="700" fill="#003F7D" text-anchor="middle">Front access ≥ 500 mm · fans need the left-in / right-out path free · vertical ±5°</text>
+</g></svg>

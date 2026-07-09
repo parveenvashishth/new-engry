@@ -1,0 +1,91 @@
+---
+title: "Battery Safety"
+description: "Handling, storage, terminal work and emergency rules for the Kent Lithium Battery."
+---
+
+import { SITE_NAME } from '/snippets/site.mdx';
+import { Applicability } from '/snippets/applicability.mdx';
+import { Escalate } from '/snippets/escalation.mdx';
+
+A lithium bank is the one part of a Kent system that can never be switched off at the source.
+These rules apply before, during and after every battery task.
+
+<Applicability labels={["Common", "Kent Lithium Battery"]} />
+
+<Warning>
+**DANGER — a battery is always live.** Terminals carry full pack voltage at all times.
+Verify polarity before closing anything, keep tools insulated, remove metal jewellery, and
+never work on terminals with the battery breaker closed.
+{/* CITE: Q-38 §5.5 battery caution p.35(print)/p.39(PDF); handling rules per safety/electrical-basics */}
+</Warning>
+
+## Before you start
+
+- Isolation order for any battery work: **battery first** — per
+  [Isolation & Shutdown](/safety/isolation-and-shutdown).
+- Torque and cable sizes are **platform items**: take them from
+  [Kent M1 Battery Wiring](/m1/battery-wiring) or [Kent G3 Battery Wiring](/g3/battery-wiring),
+  never from memory.
+- PPE per [PPE & Tools](/safety/ppe-and-tools): insulated gloves and tools for all terminal work.
+
+## Handling and moving packs
+
+- Packs are heavy — use mechanical handling and correct lifting technique; never drag a pack
+  by its cables or terminals. {/* CITE: Q-38 §4.1 handling p.18(print)/p.22(PDF) */}
+- Do not stack loose packs during a move; keep the pack upright and protected from impact.
+- Lithium transport falls under dangerous-goods rules (UN3481 class) — packs travel in their
+  packaging, by the book. {/* CITE: Q-38 §4.1 transportation p.18(print)/p.22(PDF) */}
+
+## Storage rules (warehouse, dealer stock, site delays)
+
+{/* CITE: Q-38 §4.1 storage p.18(print)/p.22(PDF) */}
+
+- **State of charge before storage: 30 % to 60 %.** Never store a pack full or empty.
+- Storage life is temperature-tiered: **12 months at −20 to 35 °C · 3 months at −20 to
+  45 °C · 1 month at −20 to 55 °C.**
+- Store ventilated, clean, dry, dust-protected, no condensation, **no direct sunlight** on
+  the equipment.
+
+<Warning>
+**Pending Kent validation.** [KNB-VAL-20]
+The maximum window for recharging a pack after a full discharge is under confirmation with
+the Kent battery team. Until published here: **recharge as soon as practical after any deep
+discharge or long outage — never leave a pack flat, and never put a flat pack into storage.**
+</Warning>
+
+## Damaged, leaking or misbehaving packs
+
+{/* CITE: Q-38 §2.8 battery disposal rules p.12(print)/p.16(PDF) */}
+
+- A pack that is **swollen, dented, leaking, hissing or smells burnt** is out of service on
+  the spot: isolate the bank if safe to reach, keep people away, and call Kent service.
+- **Faulty batteries are never reused** and never sent as normal freight — disposal goes
+  through Kent's channel.
+- Keep used or damaged packs away from high temperature, direct sun, humidity and corrosive
+  environments while they await collection.
+
+## What no one opens in the field
+
+Cells, BMS boards and the pack's internal protection are factory territory — there are no
+field-serviceable parts inside a pack, and the inverter's battery-circuit fuse is not
+field-replaceable either. Escalate, do not open.
+{/* CITE: Q-37 §3.7 internal battery fuse note p.24(print)/p.28(PDF); KENT POLICY per safety/authorized-only-actions */}
+
+## Common mistakes
+
+- Storing "spare" packs full "so they're ready" — the storage band is 30–60 % SOC.
+- Working on terminals with rings or a metal watch strap still on.
+- Treating a swollen pack as "still works, still ships" — it is a hazard, not stock.
+- Jump-charging a dead pack from a bench supply — wake it the official way; see
+  [Not Charging / Not Discharging](/battery/not-charging-discharging).
+
+## When to escalate
+
+<Escalate />
+
+## Related pages
+
+- [BMS Comms Basics](/battery/bms-comms-basics)
+- [Isolation & Shutdown](/safety/isolation-and-shutdown)
+- [Kent M1 Battery Wiring](/m1/battery-wiring)
+- [Kent G3 Battery Wiring](/g3/battery-wiring)

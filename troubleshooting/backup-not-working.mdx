@@ -1,0 +1,61 @@
+---
+title: "Backup Not Working"
+description: "Outage comes, backup doesn't — dead backup port, overload trips, or loads that don't ride through."
+---
+
+import { SITE_NAME } from '/snippets/site.mdx';
+import { Applicability } from '/snippets/applicability.mdx';
+import { Escalate } from '/snippets/escalation.mdx';
+
+**Symptom:** the grid fails and the essential loads go dark — or the backup trips within
+seconds of every outage.
+
+<Applicability labels={["Common", "Kent Lithium Battery"]} />
+
+<Warning>
+**For trained/authorized installers only.** Simulated-outage testing opens live breakers
+with the customer's loads attached — brief them first.
+</Warning>
+
+## Check first
+
+1. **What was on the backup at the moment of failure?** Peak load history and the customer's
+   account — one appliance too many is the leading cause.
+   {/* CITE: workbook T9 backup-overload flow */}
+2. **Battery state at the time** — an empty or threshold-parked bank has nothing to give;
+   that branch is [Battery Not Discharging](/troubleshooting/battery-not-discharging).
+3. **Which device tripped** — inverter alarm, backup MCB, or an RCD? An RCD points to
+   [Nuisance Tripping](/troubleshooting/nuisance-tripping).
+
+## Causes
+
+| Cause | How to confirm | Fix |
+|---|---|---|
+| Backup overloaded | Kent M1 **E202 (off-grid overload)** / **E405 (battery output overload)** · Kent G3 **Over-Load / OV-ILLC**; clamp-meter while switching loads | Move heavy loads to the grid side; resize the essential panel per [Essential Loads](/handover/essential-loads) {/* CITE: Q-38 §9.5 p.79-80(print)/p.84-85(PDF); Q-37 §7 p.69(print)/p.73(PDF) + §9 FAQ Q5 p.85(print)/p.89(PDF) */} |
+| Motor start beyond capability | Trips only when a compressor/pump starts | **Kent M1:** size to rated power only — no motor-start headroom is promised [KNB-VAL-02] · **Kent G3:** overload capability is 2× rated for 10 s — verify the real inrush fits {/* CITE: Q-37 §8 p.74(print)/p.78(PDF); Q-38 §10 backup p.83(print)/p.88(PDF) */} |
+| Battery empty / parked by thresholds | SOC at cut-off when the outage hit | Reserve strategy per the platform settings page; enable Kent M1 grid-charge deliberately on outage-first homes {/* CITE: Q-38 §6.3.4 p.59(print)/p.64(PDF); Q-37 §5.13.3 p.62(print)/p.66(PDF) */} |
+| One phase overloaded (Kent G3) | Trip correlates with a single heavy phase | Per-phase limit is 50 % of total rating with unbalanced output ON — rebalance the phases [KNB-VAL-06 — do not promise beyond 100 % of per-phase rating] {/* CITE: Q-37 §5.5.1 p.43-44(print)/p.47-48(PDF) */} |
+| Loads drop during transfer, then return | Sensitive loads reset at every outage | Pass criterion is "loads ride through" — verify with the black-start test; publish no milliseconds figure for Kent M1 [KNB-VAL-03] {/* CITE: Q-37 §8 switch time p.74(print)/p.78(PDF); workbook T8 black-start */} |
+| Grid landed on the Backup port | Wiring trace; history of a "worked once then died" transfer | Installation fault with hardware consequences — isolate and escalate; never re-energise as-is {/* CITE: workbook T7 grid-on-backup mistake */} |
+| Backup voltage fault | Kent M1 **E200/E201** (off-grid output V high/low) | E201 usually = source exhausted (PV+battery low); check settings and energy state per the code's guidance {/* CITE: Q-38 §9.5 p.79(print)/p.84(PDF) */} |
+
+## Prove the fix
+
+Re-run the **black-start test** with the real essential loads: open the grid breaker, loads
+ride through, clean return on restore, no RCD trip. 📷
+{/* CITE: workbook T8 black-start check */}
+
+## Escalate when
+
+- Overload trips repeat with measured load inside the platform's ratings — hardware check.
+  {/* CITE: workbook T9 escalation trigger */}
+- Any suspicion the Grid supply ever reached the Backup port.
+- Transfer behaviour is erratic after the above causes are cleared.
+
+<Escalate />
+
+## Related pages
+
+- [Backup Can & Can't](/handover/backup-can-and-cant)
+- [Essential Loads](/handover/essential-loads)
+- [Nuisance Tripping](/troubleshooting/nuisance-tripping)

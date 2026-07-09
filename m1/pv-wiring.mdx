@@ -1,0 +1,94 @@
+---
+title: "Kent M1 PV Wiring"
+description: "String limits, the 500 V ceiling, connector assembly and PV DC protection."
+---
+
+import { SITE_NAME } from '/snippets/site.mdx';
+import { Applicability } from '/snippets/applicability.mdx';
+import { Escalate } from '/snippets/escalation.mdx';
+
+Wiring the PV array into the Kent M1: the electrical envelope the strings must sit in, the
+connector procedure, and the DC protection that goes with it.
+
+<Applicability labels={["Kent M1 Hybrid Inverter"]} />
+
+<Warning>
+**DANGER — PV strings are live in daylight.** Meter every string and verify polarity before
+any connector goes in. Wrong current, voltage or polarity can destroy the inverter and
+endanger people. {/* CITE: Q-38 §5.3 p.29(print)/p.33(PDF) */}
+</Warning>
+
+## The PV envelope
+
+{/* CITE: Q-38 §10 PV input p.82(print)/p.87(PDF) + remark [1] p.84(print)/p.89(PDF) */}
+
+| Parameter | Value |
+|---|---|
+| Max string open-circuit voltage | **500 V** (never exceed — damage risk) |
+| Operating MPPT window | 125–425 V (startup 125 V, rated 370 V) |
+| Full-power operation | below 480 V (480–540 V = limited power) |
+| Max input current per MPPT | 18 A (short-circuit 27 A) |
+| MPPTs / strings | 2 MPPTs, **1 string per MPPT** |
+| Voltage difference between the two MPPTs | keep **< 250 V** |
+| Recommended max PV | 4800 / 8000 / 9600 Wp (3 / 5 / 6 kW) |
+
+<Warning>
+**Pending Kent validation — do not use for string design.** [KNB-VAL-09]
+The full-power MPPT band per Kent M1 model is under OEM confirmation. Until published here,
+design strings to sit comfortably inside the operating window at record cold **and** hot site
+temperatures, and log the Voc calculation in the design pack.
+</Warning>
+
+## Rules before the first connector
+
+- **Polarity:** string positive to **PV+**, negative to **PV−**; verify with a multimeter
+  before plugging in. {/* CITE: Q-38 §5.3 p.29(print)/p.33(PDF); step 4 p.30(print)/p.34(PDF) */}
+- **PV conductors are never earthed** — non-isolated topology. Module frames are earthed;
+  PV+ / PV− are not. {/* CITE: Q-38 §10 non-isolated p.84(print)/p.89(PDF); workbook TP-64 */}
+- **One module type per string, one orientation per string** — no mixed makes, tilts or
+  azimuths in a string or MPPT. {/* CITE: Q-38 §5.3 p.29(print)/p.33(PDF) */}
+- **Use only the PV connectors supplied in the accessory kit.** Mixed-brand or off-spec
+  connectors void warranty coverage for resulting damage.
+  {/* CITE: Q-38 §5.3 p.29(print)/p.33(PDF) */}
+- **Do not open the PV DC switch under load** — shut the machine down first.
+  {/* CITE: Q-38 §5.3 p.29(print)/p.33(PDF) */}
+
+## Connector assembly
+
+<Frame caption="Kent M1 PV connector assembly — figure KNB-M1-CR-05">
+  <img src="/images/m1/pv-connector.png" alt="Kent M1 PV connector crimping and assembly steps" />
+</Frame>
+
+1. Use outdoor PV cable, **4–6 mm²**, rated for the string Voc and short-circuit current.
+2. Strip **7–8 mm** and crimp the PV terminal with the proper crimping tool.
+3. Assemble the connector, meter the string voltage (≤ 500 V) and confirm polarity.
+4. Plug into the inverter PV input until it **clicks**.
+5. Fit the supplied **waterproof covers on unused PV inputs** — an open PV socket breaks the
+   IP66 rating.
+{/* CITE: Q-38 §5.3 steps p.30-31(print)/p.34-35(PDF); waterproof cover notice p.30(print)/p.34(PDF) */}
+
+## PV DC protection
+
+- **PV DC breaker/isolator: ≥ 32 A / ≥ 500 V, DC-rated.**
+  {/* CITE: Q-38 breaker table p.48(print)/p.53(PDF) */}
+- The inverter carries built-in Type II DC surge protection, PV insulation-resistance
+  detection, PV reverse-polarity protection and DC-arc detection (AFCI); external DC SPD per
+  the site's surge exposure is still good Kent practice.
+  {/* CITE: Q-38 §10 protection p.83(print)/p.88(PDF) */}
+
+## Common mistakes
+
+- Designing Voc at 25 °C and forgetting winter-morning cold — the 500 V ceiling is absolute.
+- Paralleling two strings into one MPPT "because they fit" — one string per MPPT.
+- Hand-tightened or mixed-brand PV connectors — a documented fire cause.
+- Leaving the second PV input open to the weather on single-string sites.
+
+## When to escalate
+
+<Escalate />
+
+## Related pages
+
+- [Kent M1 Battery Wiring](/m1/battery-wiring)
+- [Isolation & Shutdown](/safety/isolation-and-shutdown)
+- [Kent M1 Commissioning Checklist](/checklists/m1-commissioning)

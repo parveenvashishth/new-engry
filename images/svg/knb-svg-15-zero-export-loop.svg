@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450" role="img" aria-label="Zero export: the CT feedback loop capping feed-in at the grid connection">
+<defs><marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2E9E5B"/></marker><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#C63D3D"/></marker><marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0057A8"/></marker><marker id="ad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#003F7D"/></marker></defs>
+<rect width="800" height="450" fill="#F2F6FB"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<rect x="0" y="0" width="800" height="44" fill="#0057A8"/><text x="400.0" y="29" font-size="19" font-weight="700" fill="#FFFFFF" text-anchor="middle">Zero export — the CT feedback loop</text>
+<rect x="70" y="96" width="76" height="48" rx="3" fill="#FFFFFF" stroke="#003F7D" stroke-width="2"/>
+<line x1="70" y1="112.0" x2="146" y2="112.0" stroke="#8A97A6" stroke-width="1.2"/>
+<line x1="70" y1="128.0" x2="146" y2="128.0" stroke="#8A97A6" stroke-width="1.2"/>
+<line x1="89.0" y1="96" x2="89.0" y2="144" stroke="#8A97A6" stroke-width="1.2"/>
+<line x1="108.0" y1="96" x2="108.0" y2="144" stroke="#8A97A6" stroke-width="1.2"/>
+<line x1="127.0" y1="96" x2="127.0" y2="144" stroke="#8A97A6" stroke-width="1.2"/>
+<text x="108.0" y="161" font-size="13" font-weight="700" fill="#003F7D" text-anchor="middle">PV</text>
+<line x1="150" y1="122" x2="236" y2="160" stroke="#003F7D" stroke-width="2.5" marker-end="url(#ad)"/>
+<rect x="240" y="120" width="160" height="104" rx="10" fill="#FFFFFF" stroke="#0057A8" stroke-width="2.6"/>
+<rect x="254" y="132" width="132" height="30" rx="4" fill="#E8EFF7" stroke="#003F7D" stroke-width="1.6"/>
+<circle cx="264" cy="178" r="4" fill="#2E9E5B"/><circle cx="280" cy="178" r="4" fill="#E8A13A"/>
+<text x="320.0" y="202" font-size="13.5" font-weight="700" fill="#003F7D" text-anchor="middle">Kent Hybrid</text>
+<text x="320.0" y="217" font-size="12" font-weight="400" fill="#8A97A6" text-anchor="middle">Inverter</text>
+<g transform="translate(490,190) scale(1.15)" stroke="#003F7D" stroke-width="2.4" fill="#FFFFFF"><path d="M-26,2 L0,-22 L26,2 Z"/><rect x="-19" y="2" width="38" height="26"/><rect x="-6" y="12" width="12" height="16" fill="#F2F6FB"/></g><text x="490" y="242.9" font-size="13" font-weight="700" fill="#003F7D" text-anchor="middle">House loads</text>
+
+<line x1="402" y1="176" x2="452" y2="186" stroke="#003F7D" stroke-width="2.8" marker-end="url(#ad)"/>
+<line x1="540" y1="186" x2="638" y2="186" stroke="#003F7D" stroke-width="2.8"/>
+<g stroke="#003F7D" stroke-width="2.4" fill="none" transform="translate(700,186) scale(1.05)"><path d="M-16,38 L-5,-30 L5,-30 L16,38 M-12,20 L12,20 M-14,30 L14,30 M-9,0 L9,0 M-5,-30 L9,0 M5,-30 L-9,0 M-9,0 L14,30 M9,0 L-14,30"/><path d="M-22,-18 L22,-18 M-18,-18 L-14,-8 M18,-18 L14,-8"/></g><text x="700" y="246.9" font-size="14" font-weight="700" fill="#003F7D" text-anchor="middle">GRID</text>
+
+<rect x="576" y="170" width="28" height="32" rx="5" fill="#FFFFFF" stroke="#003F7D" stroke-width="2.6"/>
+<circle cx="590" cy="186" r="7" fill="none" stroke="#003F7D" stroke-width="2.2"/>
+<line x1="606" y1="186" x2="636" y2="186" stroke="#C63D3D" stroke-width="4" marker-end="url(#ar)"/>
+<text x="590" y="216" font-size="12.5" font-weight="700" fill="#003F7D" text-anchor="middle">CT / meter</text>
+<text x="590" y="148" font-size="11.5" font-weight="400" fill="#8A97A6" text-anchor="middle">grid connection point</text>
+<path d="M 590 226 C 590 320, 330 320, 322 232" fill="none" stroke="#0057A8" stroke-width="3" stroke-dasharray="8 6" marker-end="url(#ab)"/>
+<text x="455" y="318" font-size="12.6" font-weight="700" fill="#0057A8" text-anchor="middle">live export reading fed back to the inverter</text>
+<rect x="70" y="356" width="660" height="66" rx="10" fill="#FFFFFF" stroke="#0057A8" stroke-width="2.2"/>
+<text x="400" y="382" font-size="13.8" font-weight="700" fill="#003F7D" text-anchor="middle">The inverter throttles PV so feed-in never exceeds the set limit (0 for zero export).</text>
+<text x="400" y="404" font-size="12.6" font-weight="400" fill="#003F7D" text-anchor="middle">The loop only works when the CT/meter sits at the grid connection with the arrow toward the grid.</text>
+</g></svg>

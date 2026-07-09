@@ -1,0 +1,112 @@
+---
+title: "Not Charging / Not Discharging"
+description: "The legitimate reasons a healthy Kent battery sits idle — limits, thresholds, windows and wake state."
+---
+
+import { SITE_NAME } from '/snippets/site.mdx';
+import { Applicability } from '/snippets/applicability.mdx';
+import { Escalate } from '/snippets/escalation.mdx';
+
+Most "battery not working" calls are a healthy system obeying its design. Learn the built-in
+reasons first; the fault-finding flows then start from the right place.
+
+<Applicability labels={["Common", "Kent Lithium Battery"]} />
+
+## The bank's own current limits
+
+Every Kent battery model has a hard charge/discharge ceiling, and the bank's total is
+**packs × pack limit**: {/* CITE: Q-39 Kent F1 spec pack */}
+
+| Battery model | Max charge | Max discharge |
+|---|---|---|
+| F1-5120 | 50 A | 60 A |
+| F1-11780 | 115 A | 138 A |
+| F1-16080 | 157 A | 188 A |
+
+A bank below the [minimum-pack matrix](/m1/battery-wiring#pairing-the-kent-lithium-battery)
+runs the whole system at **BMS-limited current — no fault shown, just less power both ways.**
+That is design, not defect; the fix is pack count (or setting the inverter's max currents to
+the bank's real capability). {/* CITE: workbook TP-99 rule; settings per platform pages */}
+
+## Thresholds that stop charge or discharge on purpose
+
+Both platforms hold SOC thresholds that park the battery by design — the values and names
+are **platform items**, never carried across:
+
+- **Kent M1** — *Shutdown / Warn / Restart SOC* govern low-battery behaviour; **charging
+  from the grid is disabled by default** and must be deliberately enabled (with a max
+  grid-charge current) on outage-first sites. Details:
+  [Kent M1 Settings Reference](/m1/settings-reference).
+  {/* CITE: Q-38 §6.3.4 p.59-60(print)/p.64-65(PDF) */}
+- **Kent G3** — *Battery reserve* stops on-grid discharge below its set point (default
+  80 %); *Overdischarge* and *Force-charge SOC* bound the low end; grid charging happens
+  only where *Allow grid charging* permits. Details:
+  [Kent G3 Settings Reference](/g3/settings-reference).
+  {/* CITE: Q-37 §5.13.3 Step 3 p.62(print)/p.66(PDF); §5.3 Step 4.2 p.40(print)/p.44(PDF) */}
+- **TOU windows rule the clock** on both platforms — a battery told to idle until 22:00
+  will. Slot logic and units differ per platform (that difference lives on the
+  [cheat card](/mixed-fleet/cheat-card)).
+  {/* CITE: Q-38 §6.3.3 p.58(print)/p.63(PDF); Q-37 §5.6 p.48(print)/p.52(PDF) */}
+
+<Note>
+**Kent G3 ECO function:** with PV under 100 W and SOC below the overdischarge point, the
+inverter deliberately draws standby power from the **grid instead of the battery** — a
+protective behaviour, not a fault.
+{/* CITE: Q-37 §5.8 ECO function p.50(print)/p.54(PDF) */}
+</Note>
+
+## Dormant packs and wake-up
+
+A deeply discharged pack drops into a dormant state and will not respond until woken —
+**the official way, never by jump-charging:**
+
+- **Kent G3:** the **Battery Wakeup switch** (professional Function Settings) wakes a
+  dormant battery from PV or grid and charges it back above the overdischarge point.
+  {/* CITE: Q-37 §5.8 Battery Wakeup p.50(print)/p.54(PDF) */}
+- **Kent M1:** **Activate Bat** provides the timed wake-up that prevents deep discharge on
+  idle systems. {/* CITE: Q-38 §6.3.4 p.59(print)/p.64(PDF) */}
+
+<Warning>
+**Pending Kent validation — do not configure in the field.** [KNB-VAL-18]
+The Kent G3 manual's printed wake-up **voltage** range is inconsistent with the platform's
+battery window (documentation errata). Until Kent publishes the confirmed range: use the
+**Battery Wakeup switch only**, never key in wake-up voltage values from manual text, and
+leave voltage/time at factory values.
+{/* CITE: Q-37 §5.8 p.50(print)/p.54(PDF) vs §8 battery window p.73(print)/p.77(PDF); workbook C-17/TP-59 */}
+</Warning>
+
+<Warning>
+**Pending Kent validation.** [KNB-VAL-21]
+The Kent battery's own pack-side wake procedure and front-panel indications are under
+confirmation with the Kent battery team. Until published here: wake a dormant bank through
+the **inverter's official function above**; if the pack still does not respond, that is a
+Kent battery-service case — never jump-charge a pack from a bench supply or another battery.
+</Warning>
+
+## Temperature protection
+
+Charging and discharging are curtailed outside the pack's temperature window and resume on
+their own when temperature normalises — on the Kent M1 the LCD flags these states explicitly
+(over-temperature and low-temperature protection codes). Persistent temperature blocks in a
+sensibly-sited system are an escalation, not a settings hunt.
+{/* CITE: Q-38 §9.5 E409/E410 p.80(print)/p.85(PDF) */}
+
+## Common mistakes
+
+- Selling a one-pack system as "full power" when the matrix says two — see the pairing
+  matrix on the platform battery-wiring pages.
+- Leaving M1 grid-charge at its default (off) on a backup-first home — the battery is empty
+  when the first cut comes. {/* CITE: Q-38 §6.3.4 grid-charge default via workbook TP-88 (official) */}
+- Reading G3 reserve behaviour as a fault — on-grid discharge stops at the reserve by design.
+- Waking packs with improvised chargers instead of the platform's official function.
+
+## When to escalate
+
+<Escalate />
+
+## Related pages
+
+- [Troubleshooting: Battery Not Charging](/troubleshooting/battery-not-charging)
+- [Troubleshooting: Battery Not Discharging](/troubleshooting/battery-not-discharging)
+- [SOC Mismatch](/battery/soc-mismatch)
+- [Mixed-Fleet Cheat Card](/mixed-fleet/cheat-card)

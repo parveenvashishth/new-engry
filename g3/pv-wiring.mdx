@@ -1,0 +1,85 @@
+---
+title: "Kent G3 PV Wiring"
+description: "The 1000 V envelope, the asymmetric MPPT rule, connector assembly and the 0.5 A DC-switch arc rule."
+---
+
+import { SITE_NAME } from '/snippets/site.mdx';
+import { Applicability } from '/snippets/applicability.mdx';
+import { Escalate } from '/snippets/escalation.mdx';
+
+Wiring PV into the Kent G3: the electrical envelope, which string lands on which MPPT, and
+the arc-safety rule that is printed in bold in the source manual for a reason.
+
+<Applicability labels={["Kent G3 Hybrid Inverter"]} />
+
+<Warning>
+**DANGER — PV strings are live in daylight.** Verify string open-circuit voltage is within
+the platform limit and polarity matches DC+ / DC− before any connector goes in.
+{/* CITE: Q-37 §3.6 p.21(print)/p.25(PDF) */}
+</Warning>
+
+## The PV envelope
+
+{/* CITE: Q-37 §8 PV rows p.73(print)/p.77(PDF) 10K + p.76-77(print)/p.80-81(PDF) 12/15K */}
+
+| Parameter | Kent G3 10KW | Kent G3 12KW | Kent G3 15KW |
+|---|---|---|---|
+| Max input voltage | 1000 V | 1000 V | 1000 V |
+| MPPT window (startup 160 V) | 200–850 V | 200–850 V | 200–850 V |
+| Full-load MPPT range | 266–850 V | 320–850 V | 300–850 V |
+| MPPT input currents (Isc) | 20 A + 40 A (30/50 A) | 20 A + 40 A (30/50 A) | 40 A + 40 A (50/50 A) |
+| MPPTs / max strings | 2 / 3 | 2 / 3 | 2 / 4 |
+| Max usable PV | 16 kW | 19.2 kW | 24 kW |
+
+<Warning>
+**The MPPT inputs are asymmetric on the 10 and 12 kW models: 20 A + 40 A.** High-current or
+paralleled strings **must** land on the 40 A MPPT. The string plan names the MPPT for every
+string, and commissioning checks it. {/* CITE: Q-37 §8 max input current rows p.73/76(print); workbook TP-65 */}
+</Warning>
+
+## Connector assembly
+
+1. Use approved PV cable, **4–6 mm², 4 mm² (12 AWG) recommended**; strip **7 ± 0.5 mm**.
+2. Crimp the metal terminal with the DC crimping tool; assemble nut → waterproof collar →
+   terminal until it **clicks**; pull gently to confirm engagement.
+3. Meter the string voltage and confirm polarity with a multimeter.
+4. Insert into the inverter PV input until it clicks.
+{/* CITE: Q-37 §3.6 steps 1-7 p.21-23(print)/p.25-27(PDF) */}
+
+## The 0.5 A DC-switch arc rule
+
+If DC inputs are reverse-connected or the inverter is faulty, **do not turn off the DC
+switch** until string current is below **0.5 A**:
+
+1. Measure string current with a clip-on DC ammeter.
+2. Above 0.5 A → wait for irradiance to fall until it reads below 0.5 A.
+3. Only then open the DC switch — and **unplug the PV strings afterwards** so the array
+   cannot re-energize the fault next morning.
+
+Damage from wrong operation here is **excluded from warranty**. A clip-on DC ammeter belongs
+in every Kent G3 commissioning kit.
+{/* CITE: Q-37 §3.6 caution p.23(print)/p.27(PDF) */}
+
+## PV DC protection
+
+DC reverse-polarity protection, insulation-resistance detection and DC surge protection are
+built in; a DC isolator is part of the design and external DC SPD per the site's surge
+exposure remains good Kent practice.
+{/* CITE: Q-37 §8 protection rows p.75(print)/p.79(PDF) */}
+
+## Common mistakes
+
+- A paralleled string landed on the 20 A MPPT of a 10/12 kW unit.
+- Opening the DC switch under fault current — the exact arc scenario the 0.5 A rule prevents.
+- Strings designed to 850 V at STC that exceed 1000 V Voc on a cold morning.
+- Mixed-brand PV connectors on the supplied counterparts.
+
+## When to escalate
+
+<Escalate />
+
+## Related pages
+
+- [Kent G3 Battery Wiring](/g3/battery-wiring)
+- [Isolation & Shutdown](/safety/isolation-and-shutdown)
+- [Kent G3 Commissioning Checklist](/checklists/g3-commissioning)

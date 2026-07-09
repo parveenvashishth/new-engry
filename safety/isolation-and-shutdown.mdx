@@ -1,0 +1,105 @@
+---
+title: "Isolation & Shutdown"
+description: "The only safe order to power Kent systems down — and back up."
+---
+
+import { SITE_NAME } from '/snippets/site.mdx';
+import { Applicability } from '/snippets/applicability.mdx';
+import { Escalate } from '/snippets/escalation.mdx';
+
+Both Kent platforms power **ON grid-first** and **OFF battery-first** — the exact reverse.
+Learn the order once; it is the same logic on every Kent hybrid.
+{/* CITE: Q-38 §7.2 p.72(print)/p.77(PDF) figure-verified + §9.1 p.75(print); Q-37 §5.2 p.38(print) + §5.4 p.41(print) */}
+
+<Applicability labels={["Common", "Kent M1 Hybrid Inverter", "Kent G3 Hybrid Inverter"]} />
+
+<Warning>
+**DANGER — stored energy.** After the last switch opens, the inverter still holds residual
+voltage and needs **5 minutes to discharge. Wait 5 minutes before opening any cover.**
+{/* CITE: Q-38 §2 p.6(print)/p.10(PDF) */}
+</Warning>
+
+## Before you start
+
+- Tell the customer backup power will stop — printers, routers, medical devices.
+- Have your multimeter and (for any PV work on Kent G3) a clamp ammeter ready.
+- Identify every isolator: grid breaker, backup breaker, inverter DC switch, battery breaker,
+  battery switch/button.
+
+## Power OFF — battery first
+
+<Steps>
+  <Step title="Stop the battery">
+    **Kent M1:** battery button OFF, and switch off any generator source on the GEN port.
+    **Kent G3:** battery breaker OFF.
+    {/* CITE: Q-38 §9.1 p.75(print): battery button + GEN source first; Q-37 §5.4 p.41(print) */}
+  </Step>
+  <Step title="Open the AC side">
+    Grid breaker OFF (and backup breaker OFF if fitted).
+    {/* CITE: Q-38 §9.1 p.75(print) AC after battery */}
+  </Step>
+  <Step title="Open the PV DC side">
+    **Kent G3:** confirm string current is **below 0.5 A** with a clamp ammeter — if higher,
+    wait for irradiance to fall — then turn the DC switch OFF.
+    **Kent M1:** inverter DC isolator OFF.
+    {/* CITE: Q-37 §3.6 p.23(print)/p.27(PDF) 0.5 A rule; Q-38 §9.1 p.75(print) */}
+  </Step>
+  <Step title="Wait 5 minutes, then verify dead">
+    Wait the full labelled 5 minutes, then meter-verify no dangerous voltage remains before
+    touching conductors or opening covers.
+    {/* CITE: Q-38 §2 p.6(print)/p.10(PDF) 5-minute discharge */}
+  </Step>
+</Steps>
+
+<Warning>
+**Pending Kent validation.** [KNB-VAL-15]
+The exact verify-dead voltage threshold for Kent M1 is under confirmation. Until published
+here: wait the full 5 minutes **and** meter-verify no dangerous voltage on the DC bus and
+terminals before any contact — never rely on the wait alone.
+</Warning>
+
+## Power ON — AC first
+
+<Steps>
+  <Step title="Close the grid AC breaker first">
+    {/* CITE: Q-38 §7.2 p.72(print)/p.77(PDF) step 1; Q-37 §5.2 p.38(print) */}
+  </Step>
+  <Step title="PV DC on">
+    Inverter PV DC switch ON. {/* CITE: Q-38 §7.2 step 2 */}
+  </Step>
+  <Step title="Battery last">
+    **Kent M1:** battery breaker ON → battery switch ON → battery button ON.
+    **Kent G3:** battery breaker ON (after first-time HMI setup on a new install).
+    {/* CITE: Q-38 §7.2 steps 3-5; Q-37 §5.2/§5.3 */}
+  </Step>
+  <Step title="Watch the boot">
+    A clean boot shows no sequence faults; any alarm on Kent G3 → power off and wait 5 minutes
+    before restarting once. {/* CITE: Q-37 §7 p.72(print)/p.76(PDF) */}
+  </Step>
+</Steps>
+
+<Frame caption="Power ON = AC first; power OFF = battery first — figures KNB-SVG-02 (Kent M1) and KNB-SVG-03 (Kent G3)">
+  <img src="/images/svg/m1-power-on-off.svg" alt="Kent M1 power on and off sequence" />
+  <img src="/images/svg/g3-power-on-off.svg" alt="Kent G3 power on and off sequence" />
+</Frame>
+
+<Note>
+Older notes and some videos teach **battery-first power-on. That order is wrong for Kent
+units** — both official sequences are AC-first. If a site card disagrees with this page,
+the card is outdated; report it. {/* CITE: workbook C-18 resolved against both manuals */}
+</Note>
+
+## Common mistakes
+
+- Opening the Kent G3 DC switch with string current above 0.5 A — it arcs.
+- Skipping the 5-minute wait because "it's only a quick look" inside.
+- Leaving the battery ON while working the AC side — the backup port stays live.
+
+## When to escalate
+
+<Escalate />
+
+## Related pages
+
+- [Safety First](/safety/safety-first)
+- [Commissioning Checklists](/checklists)

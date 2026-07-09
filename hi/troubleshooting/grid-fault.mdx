@@ -1,0 +1,72 @@
+---
+title: "Grid Fault"
+description: "Grid voltage/frequency के alarms — कमज़ोर grid और कमज़ोर connection का फ़र्क़, compliant तरीक़े से।"
+---
+
+import { SITE_NAME } from '/snippets/site.mdx';
+import { Applicability } from '/snippets/applicability-hi.mdx';
+import { Escalate } from '/snippets/escalation-hi.mdx';
+
+**लक्षण:** grid-class alarms — over/under-voltage, over/under-frequency, no-grid — कभी आँधी
+में एक बार, कभी हर दोपहर घड़ी की तरह।
+
+<Applicability labels={["Common"]} />
+
+<Warning>
+**Grid protection points कोई tuning knob नहीं हैं।** ये सिर्फ़ utility की सहमति और Kent के
+निर्देश से बदलते हैं — nuisance trip चुप कराने के लिए कभी नहीं। Kent G3 पर protection levels
+चुने गए grid code से load होते हैं; इन्हें हाथ से edit न करें।
+{/* CITE: Q-38 §9.5 E101/E102 utility-consent rule p.78(print)/p.83(PDF); Q-37 §5.13.3 Step 6 p.65(print)/p.69(PDF) */}
+</Warning>
+
+## सबसे पहले जाँचें
+
+1. **कभी-कभार या हर रोज़?** Grid disturbance वाला one-off design से ख़ुद clear होता है; रोज़
+   का pattern नाप माँगता है। {/* CITE: Q-38 §9.5 E101 guidance p.78(print)/p.83(PDF) */}
+2. **समस्या वाली window में inverter के AC terminals पर नापें** — inverter जो देखता है वह
+   terminal का voltage है, DB का नहीं।
+3. **Terminations कसी हैं?** ढीली AC terminations हर load step पर ख़राब grid की नक़ल करती हैं।
+
+## कारण
+
+| कारण | कैसे confirm करें | Fix |
+|---|---|---|
+| सचमुच की grid excursion (transient) | Alarm ख़ुद clear; नाप पर grid सामान्य | कुछ नहीं — grid range में लौटते ही inverter अपने आप reconnect करता है {/* CITE: Q-38 §9.5 E101/E102 p.78(print)/p.83(PDF); Q-37 §7 grid-class rows p.69(print)/p.73(PDF) */} |
+| हमेशा band से बाहर grid | Peak hours में terminal readings log में range से बाहर | DISCOM का मामला: Kent सबूत जमा करता है; protection में बदलाव सिर्फ़ ऊपर वाले utility-consent नियम से {/* CITE: workbook T9 grid-OV flow */} |
+| ढीला/छोटा AC connection | Load steps पर terminals का voltage बैठता है; गर्मी के निशान | Platform के AC page के हिसाब से re-terminate/torque; पूरे दिन दोबारा जाँचें {/* CITE: Q-38 §9.5 E101 item 3 p.78(print)/p.83(PDF) */} |
+| ग़लत grid code चुना गया | कमीशनिंग record बनाम Kent parameter sheet | Grid code सिर्फ़ Kent parameter sheet से set करें [KNB-VAL-01] {/* CITE: platform commissioning pages */} |
+| Grid detect ही नहीं हुई | Kent M1 **E100** · Kent G3 **NO-Grid**; upstream breaker/phase | AC का रास्ता बहाल करें — देखें [स्टार्ट नहीं हो रहा](/hi/troubleshooting/not-starting) |
+| Unbalanced/distorted grid (Kent G3) | नापों के साथ **G-PHASE / GRID-INTF02** class | Grid और AC cabling confirm करें; एक restart; बना रहे → escalate {/* CITE: Q-37 §7 p.69(print)/p.73(PDF) + p.71(print)/p.75(PDF) */} |
+
+<Note>
+**Alarm के नाम platform के हिसाब से अलग हैं।** Kent M1 इस्तेमाल करता है **E101 (grid
+voltage) / E102 (grid frequency) / E108 (other grid abnormalities)**; Kent G3 इस्तेमाल करता
+है **OV-G-V / UN-G-V / OV-G-F / UN-G-F** families। Triage एक, शब्दावली अलग — exact string
+record करें।
+{/* CITE: Q-38 §9.5 p.78(print)/p.83(PDF); Q-37 §7 p.69(print)/p.73(PDF) */}
+</Note>
+
+<Warning>
+**Kent validation pending — field में configure न करें।** [KNB-VAL-01]
+दोनों platforms के लिए India grid-code parameter set (V/F windows, reconnect, PF) confirm हो
+रहा है। जब तक यहाँ publish न हो: grid code सिर्फ़ site के DISCOM के लिए Kent-issued parameter
+sheet से set करें, और protection values कभी अंदाज़े से न भरें।
+</Warning>
+
+## Escalate करें जब
+
+- Logged नापों पर grid हमेशा band से बाहर हो — DISCOM की चिट्ठी Kent लिखवाता है; readings,
+  timestamps और photos साथ लाएँ।
+  {/* CITE: workbook T9 DISCOM trigger */}
+- Verified-healthy grid और कसी terminations के बावजूद grid alarms बने रहें।
+- कोई भी "बस limits थोड़ी चौड़ी कर दो" की फ़रमाइश आए — वह रास्ता utility consent और Kent से
+  होकर जाता है, या जाता ही नहीं।
+
+<Escalate />
+
+## संबंधित पेज
+
+- [स्टार्ट नहीं हो रहा](/hi/troubleshooting/not-starting)
+- [Kent M1 AC Wiring](/m1/ac-wiring)
+- [Kent G3 AC Wiring](/g3/ac-wiring)
+- [Escalate कब करें](/hi/troubleshooting/when-to-escalate)

@@ -1,0 +1,92 @@
+---
+title: "Kent G3 Commissioning Checklist"
+description: "Three-phase platform additions — run after the Common checklist."
+---
+
+import { SITE_NAME } from '/snippets/site.mdx';
+import { Applicability } from '/snippets/applicability.mdx';
+import { Escalate } from '/snippets/escalation.mdx';
+
+Additions for the Kent G3 Hybrid Inverter (10 / 12 / 15 kW three-phase). Run the
+[Common checklist](/checklists/common-commissioning) first; this list never applies to Kent M1.
+
+<Applicability labels={["Kent G3 Hybrid Inverter", "Kent Lithium Battery"]} />
+
+<Warning>
+**For trained/authorized installers only.**
+</Warning>
+
+## Platform pre-checks
+
+- [ ] **Altitude** — site at or below **4000 m**. **Pass:** confirmed.
+      {/* CITE: Q-37 §8 spec p.75(print)/p.79(PDF) */}
+- [ ] **Mounting angle** — vertical within **±5°**; clearances per the G3 figures including
+      bottom **≥ 500 mm** above ground and fan sides (left in, right out) clear.
+      **Pass:** measured and photographed. 📷
+      {/* CITE: Q-37 §3.3 p.17(print)/p.21(PDF); §3.1.1 p.15(print)/p.19(PDF) */}
+- [ ] **Grounding** — external grounding conductor and heat-sink ground terminal connected per
+      the manual figure. **Pass:** both landed, photographed. 📷
+      {/* CITE: Q-37 §3.5 p.19-20(print)/p.23-24(PDF), fig 3.7 */}
+- [ ] **Phase rotation** — rotation meter at the grid terminals; terminals matched to utility
+      L1-L2-L3. **Pass:** rotation correct, no phase alarm at boot.
+      {/* CITE: Q-37 AC connection — terminal-label matching per workbook T8 (official) */}
+
+## Power-up & first configuration (on-device HMI)
+
+- [ ] **DC switch discipline** — the DC switch is operated only with string current below
+      **0.5 A** (clamp-ammeter check). **Pass:** rule followed at every operation.
+      {/* CITE: Q-37 §3.6 p.23(print)/p.27(PDF) */}
+- [ ] **Power ON in the G3 sequence** — grid AC ON first; complete first-time setup; then PV DC
+      switch and battery breaker ON. Power-off is the reverse, battery first.
+      **Pass:** clean boot. {/* CITE: Q-37 §5.2 p.38(print) + §5.4 p.41(print) */}
+- [ ] **Advanced settings only via the partner-gated password** — day-to-day commissioning
+      uses the standard HMI menus; the professional menu is opened only by authorized crews
+      (password partner-gated, never shared). **Pass:** no unauthorized professional-menu
+      changes. {/* CITE: Q-37 §5.5.4 p.47(print)/p.51(PDF); KENT POLICY: partner gating */}
+- [ ] **Quick Setting completed in the HMI order** — **Time → Meter/CT → Grid code →
+      Storage mode → Battery setting**. **Pass:** each step confirmed and photographed. 📷
+      {/* CITE: Q-37 §5.13.1 p.57-59(print)/p.61-63(PDF) */}
+- [ ] **Battery model = the actual Kent battery entry** — select the LV battery-brand protocol
+      family (Kent F1 pairs via the Kent comm cable); selecting nothing or the wrong model
+      raises a battery-name failure. **Pass:** model set, live SOC shown. 📷
+      {/* CITE: Q-37 §5.3 Step 4.2 + §5.7 battery settings p.49(print) via TP-77/TP-97 */}
+- [ ] **Grid code set per Kent parameter sheet** for the site's DISCOM.
+      [KNB-VAL-01 — never improvise grid parameters]
+
+## Three-phase behaviour
+
+- [ ] **Per-phase load test** — step a known load on each phase; each phase must feed its own
+      load with correct CT mapping. **Pass:** per-phase readings correct.
+      {/* CITE: workbook T8 unbalanced-output check */}
+
+<Warning>
+**Pending Kent validation.** [KNB-VAL-06]
+The shipped-firmware default for per-phase (unbalanced) output and the 150% unbalanced-load
+figure are under bench confirmation. Until published here: do not promise more than 100% of
+the per-phase rating on any single phase, and record the per-phase test results.
+</Warning>
+
+- [ ] **Backup transition** — open the grid breaker with real essential loads.
+      **Pass:** loads ride through; clean return. {/* CITE: Q-37 §8 EPS spec p.75(print) */}
+
+## Alarm handling rule
+
+- [ ] If any alarm shows at boot: power off, **wait 5 minutes**, restart once; if it persists,
+      stop and escalate — do not cycle repeatedly. **Pass:** rule followed and code recorded. 📷
+      {/* CITE: Q-37 §7 p.72(print)/p.76(PDF) */}
+
+## Common mistakes
+
+- Operating the DC switch under load "because it clicked fine last time" — the 0.5 A rule is
+  an arc-prevention rule.
+- Skipping the Installer login and configuring from a user session.
+- Carrying Kent M1 habits (menu password, parallel DIP positions) onto this platform.
+
+## When to escalate
+
+<Escalate />
+
+## Related pages
+
+- [Common Commissioning Checklist](/checklists/common-commissioning)
+- [Heat, Sun & Ventilation](/environment/heat-sun-and-ventilation)

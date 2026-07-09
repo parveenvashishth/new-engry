@@ -1,0 +1,91 @@
+---
+title: "Kent M1 Comms & Datalogger"
+description: "The 16-way strip, DIP switches, parallel ports, DRM, and fitting the datalogger stick."
+---
+
+import { SITE_NAME } from '/snippets/site.mdx';
+import { Applicability } from '/snippets/applicability.mdx';
+import { Escalate } from '/snippets/escalation.mdx';
+
+Everything on the Kent M1's communication side: the terminal strip, the DIP switches, the
+parallel and BMS ports, and the physical datalogger fitting.
+
+<Applicability labels={["Kent M1 Hybrid Inverter", "Kent Lithium Battery"]} />
+
+<Warning>
+**For trained/authorized installers only.**
+</Warning>
+
+## The 16-way terminal strip
+
+<Frame caption="Kent M1 communication strip and DIP switches — figure KNB-M1-CR-08">
+  <img src="/images/m1/comm-strip-dip.png" alt="Kent M1 16-way communication terminal strip and 3-way DIP switch" />
+</Frame>
+
+{/* CITE: Q-38 §5.6.1 interface table p.36(print)/p.40(PDF) */}
+
+| Terminals | Function |
+|---|---|
+| METER (A) / (B) | Energy-meter RS485 |
+| LCD (A) / (B) | Reserved comm interface |
+| TEMP | Battery temperature sensor (lead-acid PT1000) |
+| CT+ / CT− | CT current sampling |
+| DI4 | Diesel-generator ATS status feedback |
+| DO4 | Diesel-generator start/stop dry contact |
+| DO3 | Heat-pump start/stop control |
+| DI1 / DI2 / DO1 / DO2 | Reserved |
+
+## RJ45 ports and pinouts
+
+- **BMS port:** CAN-H on **pin 4**, CAN-L on **pin 5** (other pins unused). The Kent battery
+  needs the labelled 4-5 crossover cable — see
+  [Battery Wiring](/m1/battery-wiring#pairing-the-kent-lithium-battery).
+  {/* CITE: Q-38 §5.6.2.4 p.45(print)/p.49(PDF) */}
+- **Parallel 1 / Parallel 2:** inverter-to-inverter CAN. Pin 3 = Para-CAN-H, pin 6 =
+  Para-CAN-L. {/* CITE: Q-38 §5.6.2.1 p.43(print)/p.47(PDF) */}
+- **DRM:** demand-response dry-contact port (regulatory feature for specific export markets;
+  leave unused in India unless a Kent parameter sheet says otherwise).
+  {/* CITE: Q-38 §5.6.2.2 p.44(print)/p.48(PDF) */}
+
+## DIP switches
+
+3-way DIP beside the strip: **single inverter = all three switches down (off)**. In parallel
+systems, **switches 1 & 3 are enabled on both the first and the last inverter** in the chain
+(bus termination). {/* CITE: Q-38 §5.6.1 DIP note p.36(print)/p.40(PDF) */}
+
+## Parallel systems
+
+Daisy-chain Parallel 1/2 between units; one unit is Primary (holds the CT), others Secondary;
+enable the parallel switch, unit count and master/slave role in the Advanced menu at
+commissioning. Each inverter keeps its own AC breakers and battery DC breaker per the
+[breaker schedule](/m1/ac-wiring#breaker-schedule).
+{/* CITE: Q-38 §5.9 parallel diagram p.49(print)/p.54(PDF); §6.3.7 parallel settings p.65(print)/p.70(PDF) */}
+
+<Warning>
+**Pending Kent validation — do not design beyond published examples.** [KNB-VAL-11]
+The maximum Kent M1 parallel unit count is under confirmation. Until published here, do not
+design Kent M1 parallel beyond the source manual's published examples.
+</Warning>
+
+## Datalogger stick
+
+Plug the supplied WiFi datalogger into its port on the unit; do not remove the soft rubber
+SETTING button on the dongle body. That is the whole field job — the stick is **activated
+with Kent Central Command — documentation to follow**.
+{/* CITE: Q-38 §5.6.4 p.46(print)/p.51(PDF); KENT POLICY: Centcom deferral */}
+
+## Common mistakes
+
+- DIP 1 & 3 forgotten on the chain ends — parallel comm faults that "come and go".
+- BMS cable and parallel cable swapped — both are RJ45; label them.
+- Configuring anything from an app — this platform commissions fully from the LCD.
+
+## When to escalate
+
+<Escalate />
+
+## Related pages
+
+- [Kent M1 Battery Wiring](/m1/battery-wiring)
+- [Kent M1 Commissioning](/m1/commissioning)
+- [Kent M1 GEN Port](/m1/gen-port)

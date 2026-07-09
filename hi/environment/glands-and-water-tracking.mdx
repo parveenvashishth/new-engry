@@ -1,0 +1,69 @@
+---
+title: "Glands और पानी की ट्रैकिंग"
+description: "Gland plate ही IP की सीमा है। Drip loops उसे मानसून से बचाते हैं।"
+---
+
+import { SITE_NAME } from '/snippets/site.mdx';
+import { Applicability } from '/snippets/applicability-hi.mdx';
+import { Escalate } from '/snippets/escalation-hi.mdx';
+
+पानी enclosure तोड़कर लगभग कभी नहीं घुसता — वह आपकी cables के सहारे चलकर अंदर आता है। कीड़े
+और छिपकलियाँ भी वही दरवाज़े इस्तेमाल करते हैं।
+
+<Applicability labels={["Common", "Kent M1 Hybrid Inverter", "Kent G3 Hybrid Inverter"]} />
+
+## तीन नियम
+
+<Steps>
+  <Step title="सही gland, सही torque">
+    हर cable सही **size** की gland से, इतनी torqued कि seal jacket को पकड़े — उँगली से कसा हुआ
+    sealed नहीं है। Tape से "काम चलाई गई" बड़ी glands leak का रास्ता हैं।
+  </Step>
+  <Step title="हर खाली port को उसकी bung">
+    इस्तेमाल न हुई entries साथ आईं sealing bungs से sealed — खुला knockout कीड़ों का highway
+    और capillary से पानी का inlet है।
+  </Step>
+  <Step title="हर नीचे की entry से पहले drip loop">
+    हर cable पर entry के नीचे **U-bend** बनाएँ, ताकि cable के सहारे चलता पानी jacket पकड़कर
+    gland में जाने की बजाय loop के तल पर टपक जाए। Conduit के ऊपरी सिरे seal करें ताकि conduit
+    ख़ुद plate तक पानी न पहुँचाए।
+  </Step>
+</Steps>
+
+<Frame caption="सही ढंग से बनी gland plate और बना हुआ drip loop — figures KNB-PH-03 and KNB-PH-04">
+  <img src="/images/placeholder-pending.svg" alt="Torque की हुई glands, खाली ports में sealing bungs, और नीचे की cable entry से पहले drip loop" />
+</Frame>
+
+## ऊपर से कुछ नहीं टपकेगा — Kent की siting policy
+
+Unit के ऊपर पानी के pipes, AC की drain lines, vents या window sills नहीं। सालों की लगातार
+टपकन और condensation उन gasket assumptions को हरा देती है जो बारिश के jets के लिए लिखी गई
+थीं, धीमे नल के लिए नहीं।
+
+<Warning>
+**Kent validation pending.** [KNB-VAL-16]
+ऊपर के drip sources के लिए manual की formal शब्दावली re-verify हो रही है। जब तक यहाँ publish
+न हो, इसे **अनिवार्य Kent siting policy** मानें: unit के ऊपर टपक सकने वाली कोई चीज़ नहीं —
+pipes, AC drains, window sills — और कमीशनिंग record के लिए unit के ऊपर की जगह की photo लें।
+</Warning>
+
+## कमीशनिंग का सबूत
+
+[साइट फोटो चेकलिस्ट](/hi/environment/site-photo-checklist) gland plate के close-ups और कम से
+कम एक drip loop माँगती है। ये photos trunking का cover चढ़ने से पहले लें।
+
+## आम गलतियाँ
+
+- एक gland से दो cables "क्योंकि seal ठीक लग रहा था" — seal को एक गोल jacket चाहिए।
+- Entry के **ऊपर** बना drip loop (उल्टा U) — वह funnel है, loop नहीं।
+- ग़लत size की gland पर silicone पोत देना — silicone बूढ़ा होता है; gland का seal ही असली
+  system है।
+
+## Escalate कब करें
+
+<Escalate />
+
+## संबंधित पेज
+
+- [बारिश, धूल और मानसून](/hi/environment/rain-dust-and-monsoon)
+- [साइट फोटो चेकलिस्ट](/hi/environment/site-photo-checklist)

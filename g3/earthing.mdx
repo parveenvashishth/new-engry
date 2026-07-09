@@ -1,0 +1,74 @@
+---
+title: "Kent G3 Earthing"
+description: "The external grounding conductor, the wire-box PE bar, and the parallel-system ground rule."
+---
+
+import { SITE_NAME } from '/snippets/site.mdx';
+import { Applicability } from '/snippets/applicability.mdx';
+import { Escalate } from '/snippets/escalation.mdx';
+
+Grounding the Kent G3 comes before any PV, battery or AC wiring: the external chassis ground
+terminal, the system ground through the wire box, and the one extra rule for parallel fleets.
+
+<Applicability labels={["Kent G3 Hybrid Inverter"]} />
+
+<Warning>
+**For trained/authorized installers only.** An unearthed inverter is a shock hazard and an
+SPD without a path to ground protects nothing.
+</Warning>
+
+## Before you start
+
+- Earth pit measured and photographed per
+  [Earthing & Protection](/safety/earthing-and-protection). [KNB-VAL-14 — measure and record;
+  escalate poor soil before energising]
+- PE conductor for the AC side prepared at **10 mm² (6 AWG)** per the AC table.
+  {/* CITE: Q-37 §3.8 PE cross-section p.25(print)/p.29(PDF) */}
+
+## External grounding conductor
+
+<Frame caption="Kent G3 external grounding conductor connection — figure KNB-G3-CR-04">
+  <img src="/images/g3/grounding.png" alt="Kent G3 external ground terminal with M5 OT lug" />
+</Frame>
+
+1. External ground points are provided on **both sides** of the inverter; use the right-side
+   terminal as standard.
+2. Crimp an **M5 OT ring terminal** onto copper earth wire (solid or stranded; size per local
+   code and the AC PE figure).
+3. Fit to the chassis ground terminal and torque to **3.3 N·m**.
+{/* CITE: Q-37 §3.5 p.20(print)/p.24(PDF), fig 3.7-3.8 */}
+
+## System ground
+
+Run the grounding conductor from the main service panel's ground bar to the **ground bar
+inside the inverter wire box**, alongside the AC PE terminations.
+{/* CITE: Q-37 §3.4 ground cables row p.19(print)/p.23(PDF); §3.8 PE terminals p.25(print)/p.29(PDF) */}
+
+## Parallel systems
+
+**All paralleled inverters connect to the same ground point** — eliminating any voltage
+potential between inverter grounds.
+{/* CITE: Q-37 §3.5 IMPORTANT note p.20(print)/p.24(PDF) */}
+
+<Warning>
+**Pending Kent validation — do not configure in the field.** [KNB-VAL-04]
+Backup N-E bond-relay behaviour and the approved RCD scheme (both platforms) are under
+written confirmation. Until published here: follow the Kent N-E test in the commissioning
+checklist and never improvise an external N-E bond.
+</Warning>
+
+## Common mistakes
+
+- Grounding "through the mounting bracket" — the M5 terminal with a crimped lug is the path.
+- Two paralleled inverters on two different earth pits.
+- SPDs fitted with long, looping earth leads that defeat their clamping.
+
+## When to escalate
+
+<Escalate />
+
+## Related pages
+
+- [Earthing & Protection](/safety/earthing-and-protection)
+- [Kent G3 AC Wiring](/g3/ac-wiring)
+- [Kent G3 Commissioning Checklist](/checklists/g3-commissioning)

@@ -1,0 +1,81 @@
+---
+title: "Heat, Sun & Ventilation"
+description: "Clearances and airflow — the numbers, per platform."
+---
+
+import { SITE_NAME } from '/snippets/site.mdx';
+import { Applicability } from '/snippets/applicability.mdx';
+import { Escalate } from '/snippets/escalation.mdx';
+
+Convection is the only free cooling these units get. Give them the manual's air, or they will
+take your output.
+
+<Applicability labels={["Common", "Kent M1 Hybrid Inverter", "Kent G3 Hybrid Inverter"]} />
+
+## Before you start
+
+Confirm which platform you are siting — the clearance figures differ. Never enclose either
+platform in a tight, unventilated cabinet.
+
+## Kent M1 clearances
+
+| Direction | Minimum |
+|---|---|
+| Above | **≥ 300 mm** |
+| Left | **≥ 300 mm** |
+| Right | **≥ 300 mm** |
+| Below | **≥ 500 mm** |
+
+{/* CITE: Q-38 §4 clearance figure p.21(print)/p.25(PDF) — figure verified */}
+
+Kent M1 cools by **natural convection** (fanless, under 35 dB) — blocked convection is blocked
+cooling. {/* CITE: Q-38 §10 spec p.84(print) */}
+
+## Kent G3 clearances
+
+| Requirement | Minimum |
+|---|---|
+| To surrounding objects | **≥ 300 mm** |
+| Between inverters | **≥ 700 mm** |
+| Clear space in front | **≥ 500 mm** |
+| Bottom above floor/ground | **≥ 500 mm** |
+
+Kent G3 uses fan cooling with **air intake on the LEFT and exhaust on the RIGHT** — never
+block either side, and never park two units exhaust-to-intake.
+{/* CITE: Q-37 §3.1.1 p.15(print)/p.19(PDF) — figure verified */}
+
+<Frame caption="Clearance figures — KNB-SVG-04 (Kent M1) and KNB-SVG-05 (Kent G3)">
+  <img src="/images/svg/m1-clearances.svg" alt="Minimum clearances around the Kent M1 inverter" />
+  <img src="/images/svg/g3-clearances.svg" alt="Minimum clearances and fan airflow around the Kent G3 inverter" />
+</Frame>
+
+## Sun and derating
+
+Direct sunlight is a derating condition on both platforms — output falls exactly on the hot
+afternoons the customer needs it. Shade is a performance feature, not cosmetics.
+{/* CITE: Q-38 §8.x derating factors p.71(print)/p.76(PDF): "direct sunlight, high temperature"; Q-37 §3.1 p.14(print)/p.18(PDF) */}
+
+Hot-surface reminder while you plan access: the Kent G3 heat-sink can reach **75 °C** in
+operation. {/* CITE: Q-37 §3.1 p.15(print)/p.19(PDF) */}
+
+## Ventilation don'ts
+
+- No sealed niches, meter cupboards or decorative boxes around the unit.
+- No curtains, creepers or storage growing into the clearance zone over time — photograph the
+  clear zone at commissioning and tell the owner it must stay clear.
+
+## Common mistakes
+
+- Measuring clearance to the wall paint, not to the shelf the owner adds next month — brief
+  the owner that the zone stays empty.
+- Stacking two Kent G3 units 300 mm apart because "that's the object rule" — **between
+  inverters is 700 mm.**
+
+## When to escalate
+
+<Escalate />
+
+## Related pages
+
+- [Choosing the Location](/environment/choosing-the-location)
+- [Mounting & Service Access](/environment/mounting-and-service-access)

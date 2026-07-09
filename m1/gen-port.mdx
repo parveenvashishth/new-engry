@@ -1,0 +1,85 @@
+---
+title: "Kent M1 GEN Port — Generator, AC-Couple, Smart Load"
+description: "One port, three exclusive roles: single-phase DG, AC-coupled PV, or a smart load."
+---
+
+import { SITE_NAME } from '/snippets/site.mdx';
+import { Applicability } from '/snippets/applicability.mdx';
+import { Escalate } from '/snippets/escalation.mdx';
+
+The Kent M1's GEN port takes **one of three exclusive roles**: diesel generator input,
+AC-coupled third-party PV inverter, or smart-load output. The role is selected on the LCD —
+and the selected access location must match the wiring, or the system misbehaves.
+{/* CITE: Q-38 §6.3.3 EXP port p.58(print)/p.63(PDF); §6.3.5 note p.61(print)/p.66(PDF) */}
+
+<Applicability labels={["Kent M1 Hybrid Inverter"]} />
+
+<Warning>
+**For trained/authorized installers only.**
+</Warning>
+
+## Port limits
+
+**6600 VA / 30 A max input, 220/230 V single-phase**, on all three Kent M1 models.
+{/* CITE: Q-38 §10 GEN port p.83(print)/p.88(PDF) */}
+
+## Role 1 — Diesel generator (single-phase)
+
+The Kent M1 accepts a **single-phase DG** — the natural pairing for single-phase homes.
+{/* CITE: Q-38 §5.8 p.48(print)/p.53(PDF); §10 GEN spec p.83(print)/p.88(PDF) */}
+
+<Frame caption="Kent M1 diesel-generator wiring with DO4 start/stop — source Q-38 §5.8">
+  <img src="/images/placeholder-pending.svg" alt="Kent M1 GEN port DG wiring with remote start signal" />
+</Frame>
+
+- Size the DG within the port rating (≤ 6600 VA / 30 A).
+- **DO4** is the DG start/stop dry contact — it closes (voltage-free) when the "GEN signal"
+  is active. **DI4** takes the ATS status feedback.
+  {/* CITE: Q-38 §5.8 DO4 note p.48(print)/p.53(PDF); §5.6.1 DI4 p.36(print)/p.40(PDF) */}
+- LCD settings: DG enable, **connection-port selection** (must match the physical wiring),
+  Max Input Power, max DG charge current, DG rated power, **Auto** (start at the low-SOC
+  threshold, stop at the high-SOC threshold) or **Manual**, maximum single runtime, and
+  forced cooling time. {/* CITE: Q-38 §6.3.5 p.61(print)/p.66(PDF) */}
+- Never let a hybrid backfeed a running DG, and never combine a DG with a grid-tied inverter
+  on the same system. {/* CITE: workbook TP-24 (official-anchored) */}
+
+## Role 2 — AC-couple (third-party PV inverter)
+
+- Set the cut-off and reconnect SOC for the coupled PV inverter; the Kent M1 shifts frequency
+  linearly toward the disconnect threshold and stops the coupled inverter at the configured
+  stop frequency. {/* CITE: Q-38 smart-load/AC-couple table p.62(print)/p.67(PDF) */}
+- The access location is selectable as **GEN port or BACKUP port** — the LCD selection must
+  match the wiring. {/* CITE: Q-38 §6.3 AC-couple location p.62(print)/p.67(PDF) */}
+- Metering for AC-coupled sites uses the 3-CT (single-phase) or 6-CT (three-phase supply)
+  meter schemes — see [CT & Meter](/m1/ct-and-meter).
+
+<Warning>
+**Pending Kent validation — do not configure in the field.** [KNB-VAL-10]
+AC-couple-on-BACKUP behaviour is under bench confirmation. Until published here, do not
+configure AC-coupling on the backup side; where AC-couple is required, use the GEN-port
+location only.
+</Warning>
+
+## Role 3 — Smart load
+
+- "Always on when on grid" switch, plus cut-off and reconnect SOC thresholds that shed and
+  restore the smart load on battery level.
+  {/* CITE: Q-38 smart-load table p.62(print)/p.67(PDF) */}
+- Good use: a non-critical geyser or pump that should only run on surplus energy.
+
+## Common mistakes
+
+- Role wired one way, selected another — the manual is explicit that the wrong access
+  location disturbs system operation.
+- DG sized to the house instead of the port — 30 A is the ceiling.
+- Promising DG auto-start without wiring DO4.
+
+## When to escalate
+
+<Escalate />
+
+## Related pages
+
+- [Kent M1 AC Wiring](/m1/ac-wiring)
+- [Kent M1 Settings Reference](/m1/settings-reference)
+- [Kent M1 Commissioning](/m1/commissioning)

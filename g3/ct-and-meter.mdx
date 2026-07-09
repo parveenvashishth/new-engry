@@ -1,0 +1,97 @@
+---
+title: "Kent G3 CT & Meter"
+description: "The in-box CT kit, arrow-to-grid rule, 16-pin wiring colours, meter scheme and CT ratios."
+---
+
+import { SITE_NAME } from '/snippets/site.mdx';
+import { Applicability } from '/snippets/applicability.mdx';
+import { Escalate } from '/snippets/escalation.mdx';
+
+The Kent G3 senses grid flow with three CTs (or the meter scheme). Placement, direction,
+phase mapping and ratio all have exact rules — and the ratio depends on **which kit shipped**.
+
+<Applicability labels={["Kent G3 Hybrid Inverter"]} />
+
+<Warning>
+**For trained/authorized installers only.** Isolate the AC conductors before clamping CTs.
+{/* CITE: Q-37 §3.9 caution p.26(print)/p.30(PDF) */}
+</Warning>
+
+## The CT rule
+
+<Frame caption="Kent G3 CT installation — arrow toward the grid — figure KNB-G3-CR-07">
+  <img src="/images/g3/ct-figures.png" alt="Kent G3 CT on the grid hot line with arrow pointing to the grid" />
+</Frame>
+
+1. The in-box CT set is **compulsory** for a hybrid installation (unless the meter scheme is
+   used).
+2. Clamp each CT on its phase's **hot line at the system grid connection point** — never on a
+   load branch.
+3. The **arrow on the CT points toward the grid** — the universal Kent rule. The source
+   manual is blunt: installed in the wrong direction, the hybrid cannot work normally.
+4. Each CT on its **matching phase**: the L1 CT on the L1 conductor, and its leads on the
+   CT-L1 terminals — likewise L2 and L3.
+{/* CITE: Q-37 §3.9.1 p.26(print)/p.30(PDF); fig 3.19 note p.31(print)/p.35(PDF) */}
+
+## Wiring the CTs to the 16-pin block
+
+Lead the CT wires through **COM3** (2 mm holes) to the 16-pin terminal block: **WHITE (S1) to
+pins 1 / 3 / 5** and **BLACK (S2) to pins 2 / 4 / 6**, for CT-L1 / CT-L2 / CT-L3
+respectively. Strip 9 mm, spring-clamp, and tug-test every conductor.
+{/* CITE: Q-37 §3.10.8.1 p.34(print)/p.38(PDF); §3.10.8 steps p.33(print)/p.37(PDF) */}
+
+## Which kit — and which ratio
+
+{/* CITE: Q-37 §1.3 note p.3(print)/p.7(PDF); §3.9.1 CT model p.26(print)/p.30(PDF); §3.10.4 p.30(print)/p.34(PDF) */}
+
+| Kit | Contents | CT ratio |
+|---|---|---|
+| CT scheme (box) | 100 A/50 mA CTs, 2.3 mm² × 1 m leads | **2000** |
+| Meter scheme | Three-phase meter + 120 A/40 mA CTs | **3000 — set on the meter** |
+| Parallel > 3 units | Separate kit: meter + 300 A/5 A CTs | per kit nameplate |
+
+<Warning>
+**Pending Kent validation.** [KNB-VAL-08]
+The shipped CT scheme and ratio per Kent SKU are under confirmation. Until published here:
+**read the ratio off the shipped CT's nameplate and set exactly that.** The HMI's "default
+3000" text belongs to the meter-scheme CT — the box-kit CT is ratio 2000. Never assume.
+{/* CITE: Q-37 §5.13.1 CT ratio text p.57(print)/p.61(PDF) vs §1.3/§3.9 in-box CT — workbook C-16 handling */}
+</Warning>
+
+## Meter scheme wiring
+
+- Meter RS485 lands on the inverter **Meter RJ45: RS485A on pin 1, RS485B on pin 2**; on the
+  meter side, **pin 13 = RS485B and pin 14 = RS485A**.
+  {/* CITE: Q-37 §3.10.4 p.30(print)/p.34(PDF) */}
+- If CTs are connected, the smart meter is not essential — choose one scheme per site.
+  {/* CITE: Q-37 §1.5 note p.5(print)/p.9(PDF) */}
+- Meter installation location is selected at commissioning (Grid side / Load side / Grid+PV
+  inverter) — see [Commissioning](/g3/commissioning).
+  {/* CITE: Q-37 §5.13.1 p.57(print)/p.61(PDF) */}
+
+## Wrong-CT symptoms
+
+- Import/export signs flipped or the display showing fast power fluctuation → check CT
+  direction first. {/* CITE: Q-37 §9 FAQ p.85(print)/p.89(PDF) */}
+- One phase importing while another discharges → CT-phase mismatch (L1 CT on L2, etc.).
+- Load reads 0 W → CT around two conductors at once. {/* CITE: workbook T7 mistakes bank */}
+
+**Witness test at commissioning:** grid on, PV off → import on all three phases; then step a
+known load per phase and watch each phase respond. 📷
+
+## Common mistakes
+
+- Ratio 3000 typed in for the box-kit 2000 CT — power wrong by a large factor. [KNB-VAL-08]
+- CTs on the right phases but leads landed on the wrong CT-L terminals.
+- CT leads extended with random cable beyond the supplied 1 m design.
+- Meter A/B swapped — meter comm fault, no grid data.
+
+## When to escalate
+
+<Escalate />
+
+## Related pages
+
+- [Kent G3 Commissioning](/g3/commissioning)
+- [Kent G3 AC Wiring](/g3/ac-wiring)
+- [Kent G3 Settings Reference](/g3/settings-reference)

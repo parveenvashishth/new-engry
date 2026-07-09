@@ -1,0 +1,100 @@
+---
+title: "Meter और Phase मैचिंग"
+description: "Meter schemes, RS485 polarity, और three-phase का अनुशासन: हर CT अपने ही phase पर।"
+---
+
+import { SITE_NAME } from '/snippets/site.mdx';
+import { Applicability } from '/snippets/applicability-hi.mdx';
+import { Escalate } from '/snippets/escalation-hi.mdx';
+
+Meter वह कर देता है जो अकेला CT नहीं कर सकता — और three-phase sensing एक ऐसा अनुशासन जोड़ती
+है जिसकी single-phase इंस्टॉलर को कभी ज़रूरत नहीं पड़ी: phase matching।
+
+<Applicability labels={["Common"]} />
+
+<Warning>
+**सिर्फ़ trained/authorized installers के लिए।** Meter की wiring live-side का काम है; पहले
+isolate करें।
+</Warning>
+
+## CT की जगह (या साथ में) meter कब
+
+Supported energy meter अपने CTs रखता है और inverter को **RS485** पर report करता है — यह रास्ता
+तब है जब grid connection point CT lead की पहुँच से बाहर हो [KNB-VAL-23], जब scheme उसी तरह
+ship हुई हो, या AC-coupled metering के लिए। एक site पर एक ही sensing scheme।
+{/* CITE: Q-37 §1.5 note p.5(print)/p.9(PDF); Q-38 §5.6.1.2 p.38(print)/p.42(PDF) */}
+
+<Frame caption="Kent M1 meter wiring के विकल्प — figure KNB-M1-CR-10">
+  <img src="/images/m1/meter-wiring.png" alt="Kent M1 platform के supported meter wiring विकल्प" />
+</Frame>
+
+- **Kent M1** के supported meters, terminal mapping और AC-couple की CT schemes (single-phase
+  घरों पर 3-CT, three-phase supply पर 6-CT) —
+  [Kent M1 CT & Meter](/m1/ct-and-meter) पर।
+  {/* CITE: Q-38 §5.6.1.2 p.38-42(print)/p.42-46(PDF) */}
+- **Kent G3** की meter scheme, pin map और kit ratios —
+  [Kent G3 CT & Meter](/g3/ct-and-meter) पर; meter की installation location (Grid side /
+  Load side / Grid + PV inverter) कमीशनिंग पर चुनी जाती है।
+  {/* CITE: Q-37 §3.10.4 p.30(print)/p.34(PDF); §5.13.1 p.57(print)/p.61(PDF) */}
+
+## RS485 polarity — A यानी A, B यानी B
+
+Meter की comms सबसे ज़्यादा उलटी polarity पर मरती है। **A को A पर और B को B पर** — बिल्कुल
+platform के pin map के हिसाब से उतारें — Kent G3 पर ध्यान दें कि meter सिरे और inverter सिरे
+पर एक ही pair के pin नंबर अलग हैं, तो pin की आदत से नहीं, signal के नाम से wire करें।
+{/* CITE: Q-37 §3.10.4 meter pin map p.30(print)/p.34(PDF); Q-38 §5.6.1.2 meter pin callouts p.38(print)/p.42(PDF) */}
+
+Swap या मरी हुई meter supply का लक्षण: **meter comm fault, grid का data नहीं** — flow
+[Troubleshooting: Comm Fault](/hi/troubleshooting/comm-fault) पर है।
+{/* CITE: Q-37 §9 FAQ MET-SLT-Fail p.85(print)/p.89(PDF) */}
+
+## Three-phase अनुशासन: सब कुछ match करें, हर phase पर
+
+Kent G3 पर तीन CTs को तीन conductors **और** तीन terminal pairs — दोनों से मिलना है:
+
+1. **L1 का CT L1 के conductor पर, उसकी leads CT-L1 terminals पर** — वैसे ही L2 और L3।
+   Phases सही पर leads crossed — फिर भी ग़लत है।
+   {/* CITE: Q-37 §3.9.1 p.26(print)/p.30(PDF); §3.10.8.1 terminal map p.34(print)/p.38(PDF) */}
+2. हर CT का **arrow grid की तरफ़** — universal नियम।
+   {/* CITE: Q-37 fig 3.19 p.31(print)/p.35(PDF) */}
+3. **हर phase पर साबित करें:** बारी-बारी हर phase पर known load step करें और देखें कि display
+   पर वही phase — और सिर्फ़ वही — respond करे। 📷
+   {/* CITE: workbook T8 CT-sanity per-phase check */}
+
+Mismatch की classic पहचान: एक ही display पर **एक phase import करता और दूसरा discharge**। वह
+साबित होने तक phase-mapping की गलती ही है।
+{/* CITE: workbook T7 L1/L2/L3 mismatch pattern */}
+
+## AC-coupled और multi-source sites
+
+जहाँ site पर पहले से कोई grid-tie PV inverter हो, metering को उसे देखना ही है — Kent M1
+manual की AC-couple schemes एक CT grid पर **और** एक मौजूदा solar inverter पर लगाती हैं;
+Kent G3 उसी idea के लिए *Grid + PV inverter* meter placement देता है।
+{/* CITE: Q-38 §5.6.1.2 AC-couple metering p.40-42(print)/p.44-46(PDF); Q-37 §5.13.1 p.57(print)/p.61(PDF) */}
+
+<Note>
+**Retrofit की उम्मीद:** grid side पर बैठे third-party grid-tie inverter तक Kent hybrid का कोई
+control channel नहीं है — सिस्टम उसे meter कर सकता है, command नहीं। Export behaviour उसी
+हिसाब से plan करें और multi-meter retrofits quote करने से पहले Kent service के साथ design
+करें।
+{/* KENT POLICY: retrofit expectation per workbook TP-44 */}
+</Note>
+
+## आम गलतियाँ
+
+- A/B सिर्फ़ एक सिरे पर swapped — ऐसा comm fault जो continuity की beep में "ठीक" test होता है।
+- Meter ऐसे circuit से powered जो backup test के दौरान dead है — grid data ठीक तब ग़ायब होता
+  है जब आप देख रहे होते हैं।
+- जल्दी में clip हुए तीन CTs: दिशाएँ सही, phases ग़लत।
+- Mixed sensing: "safe रहने के लिए" CTs **और** meter दोनों wired — एक site, एक scheme।
+
+## Escalate कब करें
+
+<Escalate />
+
+## संबंधित पेज
+
+- [CT की बेसिक्स](/hi/ct-meter/ct-basics)
+- [Energy-Flow टेस्ट](/hi/ct-meter/energy-flow-test)
+- [Kent M1 CT & Meter](/m1/ct-and-meter)
+- [Kent G3 CT & Meter](/g3/ct-and-meter)
